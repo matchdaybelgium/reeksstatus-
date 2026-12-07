@@ -379,7 +379,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
   </nav>
   <div class="band"><div class="wrap" style="display:grid;gap:clamp(40px,6vw,72px)">
     <section class="blk" id="s-per">
-      <div class="head"><div><h2 id="p-title">Spelers van de week per reeks</h2><p class="note">Top 3 op aantal goals in elke reeks. Evenveel goals = gedeelde plaats. De week wisselt zondag om 22u, de maand op de 1e.</p></div>
+      <div class="head"><div><h2 id="p-title">Spelers van de week per reeks</h2><p class="note">Top 3 op aantal goals in elke reeks. Evenveel goals = gedeelde plaats. De week wisselt zondag om 22u. De maand telt van de 1e tot de laatste dag, ook de lopende maand.</p></div>
         <div class="stepper"><button type="button" id="p-prev" aria-label="Vorige periode">‹</button><span id="p-lbl"></span><button type="button" id="p-next" aria-label="Volgende periode">›</button></div></div>
       <div class="tools"><button class="chip" type="button" data-kind="w" aria-pressed="true">Speler van de week</button><button class="chip" type="button" data-kind="m" aria-pressed="false">Speler van de maand</button></div>
       <div class="tools" id="p-chips"></div>
@@ -548,7 +548,7 @@ function renderPer() {
   if (!B.per || !kl.includes(B.per)) B.per = kl[0];
   const i = kl.indexOf(B.per);
   $('#p-prev').disabled = i >= kl.length - 1; $('#p-next').disabled = i <= 0;
-  $('#p-lbl').textContent = B.kind === 'w' ? weekLbl(B.per) : monthLbl(B.per);
+  $('#p-lbl').textContent = perLbl(B.kind, B.per);
   const lv = [...new Set(D.series.map(s => s[2]))].sort((a, b) => a - b);
   if (B.plvl == null) { const mine = D.series.find(s => s[0] === (store.get('rs-sid') || DEFAULT_SID)); B.plvl = mine ? mine[2] : lv[0]; }
   $('#p-chips').innerHTML = lv.map(l => `<button class="chip" type="button" data-plvl="${l}" aria-pressed="${B.plvl === l}">${esc(LV_SHORT[l])}</button>`).join('');
@@ -761,8 +761,10 @@ function lastWeekKey(now) {
   return new Date(Date.UTC(y, m - 1, d - 7)).toISOString().slice(0, 10);
 }
 function lastMonthKey(now) { now = now || new Date(); const d = new Date(now.getFullYear(), now.getMonth() - 1, 1); return ymd(d).slice(0, 7); }
-function closedKeys(keys, kind) { // afgesloten periodes, nieuwste eerst; de laatste afgesloten periode staat er altijd in
-  const last = kind === 'w' ? lastWeekKey() : lastMonthKey();
+function curMonthKey(now) { return ymd(now || new Date()).slice(0, 7); }
+const perLbl = (kind, k) => kind === 'w' ? weekLbl(k) : monthLbl(k) + (k === curMonthKey() ? ' (loopt nog)' : '');
+function closedKeys(keys, kind) { // periodes, nieuwste eerst: week = laatste afgesloten week (wisselt zondag 22u), maand = lopende maand (live vanaf de 1e)
+  const last = kind === 'w' ? lastWeekKey() : curMonthKey();
   return [...new Set([last, ...keys.filter(k => k <= last)])].sort().reverse();
 }
 function livePeriods(kind) {
@@ -786,15 +788,15 @@ function renderRPer(kind) {
   const prop = kind === 'w' ? 'wper' : 'mper';
   if (!S[prop] || !keys.includes(S[prop])) S[prop] = keys[0];
   const i = keys.indexOf(S[prop]), key = S[prop], list = per.get(key) || [];
-  const lbl = kind === 'w' ? weekLbl(key) : monthLbl(key);
+  const lbl = perLbl(kind, key);
   const rk = r => 1 + list.filter(x => x.g > r.g).length;
   const places = [1, 2, 3].map(n => list.filter(r => rk(r) === n));
   const card = n => { const ps = places[n - 1]; if (!ps.length) return '';
     return `<article class="rcard p${n}"><div class="mini m${n}">${n}</div><div class="nm">${ps.slice(0, 3).map(r => esc(r.n)).join('<br>')}${ps.length > 3 ? `<div class="note">+ ${ps.length - 3} anderen</div>` : ''}</div>
       <div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
-  view.innerHTML = `<div class="head"><p class="note">${kind === 'w' ? 'Meeste goals van maandag tot zondag. Wisselt elke zondag om 22u.' : 'Meeste goals in de volledige maand. Wisselt op de 1e van elke maand.'} Evenveel goals = gedeelde plaats.</p>
+  view.innerHTML = `<div class="head"><p class="note">${kind === 'w' ? 'Meeste goals van maandag tot zondag. Wisselt elke zondag om 22u.' : (key === curMonthKey() ? 'Telt van de 1e tot de laatste dag van de maand en loopt nu nog: dit is de stand van vandaag.' : 'Meeste goals van de 1e tot de laatste dag van de maand.') + ' Met ‹ zie je vorige maanden.'} Evenveel goals = gedeelde plaats.</p>
       <div class="stepper"><button type="button" data-ps="1" ${i >= keys.length - 1 ? 'disabled' : ''} aria-label="Vorige">‹</button><span>${esc(lbl)}</span><button type="button" data-ps="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Volgende">›</button></div></div>` +
-    (!list.length ? empty(kind === 'w' ? 'Geen goals in deze week (of niet gespeeld).' : 'Geen goals in deze maand.') :
+    (!list.length ? empty(kind === 'w' ? 'Geen goals in deze week (of niet gespeeld).' : (key === curMonthKey() ? 'Nog geen goals deze maand.' : 'Geen goals in deze maand.')) :
     `<div class="big3">${card(1)}${card(2)}${card(3)}</div>
     <h3 style="margin:8px 0 10px">Alle doelpuntenmakers · ${esc(lbl)}</h3>
     <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
