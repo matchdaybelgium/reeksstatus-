@@ -1124,7 +1124,8 @@ function renderSpeler() {
     <h2 class="sec-t" style="margin-top:clamp(28px,4vw,44px)">${ICO('i-score')}Matchen van ${esc(n.split(' ')[0])}</h2>
     ${ms.length ? `<ol class="list">${ms.map(m => { const pl = m.p.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()), home = m.h[0] === String(t), opp = home ? m.a : m.h;
       const ev = pl.e.map(([ty, mi]) => ({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty] ? `<span title="${esc(mi)}'">${({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty]}</span>` : '').join(' ');
-      const sc = m.sc && m.sc[0] != null ? (home ? `${m.sc[0]}-${m.sc[1]}` : `${m.sc[1]}-${m.sc[0]}`) : '';
+      const cm = S.cal.find(x => String(x.id) === String(m.id)), o = (cm && cm.outcome) || {};
+      const sc = o.homeTeamGoals != null ? (home ? `${o.homeTeamGoals}-${o.awayTeamGoals}` : `${o.awayTeamGoals}-${o.homeTeamGoals}`) : '';
       return `<li class="sp-m"><span class="d">${esc(fmtDate(String(m.d).slice(0, 10)))}</span><span class="who"><b>${home ? 'tegen' : 'op'} ${esc(S.tname(opp[0]) || opp[1])}</b><span>${[sc, minutes(pl) + ' min' + (pl.s ? '' : ' (invaller)')].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ev">${ev}</span></li>`; }).join('')}</ol>` : empty('Nog geen matchen gespeeld dit seizoen.')}`;
 }
 async function loadSpExtra(sid, t, n, pid) {
