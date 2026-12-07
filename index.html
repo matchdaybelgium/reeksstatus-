@@ -253,6 +253,13 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.susp{grid-column:1/-1;margin-top:2px;border-radius:12px;background:var(--card);border:2px solid var(--red);padding:8px 12px 10px;display:grid;gap:6px}
+.susp-t{display:flex;align-items:center;justify-content:center;gap:6px;font:800 12.5px/1 Inter,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.susp-t .i{width:16px;height:16px}
+.susp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px}
+.susp-g>div{display:grid;gap:5px;align-content:start}.susp-g>.sh{justify-items:end;text-align:right}
+.sp{display:grid;line-height:1.2}.sp b{font-weight:700;font-size:14.5px;color:var(--ink)}.sp small{font-size:12px;color:var(--mute)}
+.sp b .card{margin:0 5px 0 0}.susp-g>.sh .sp b .card{margin:0 0 0 5px}
 [hidden]{display:none!important}
 .find.big .sbox input{border:0;border-radius:0;min-height:52px;padding:0;background:transparent;font-size:17px}
 .seg button{white-space:nowrap}
@@ -824,7 +831,14 @@ function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
   return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
     <span class="t h">${esc(m.homeTeam && m.homeTeam.name)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${esc(m.awayTeam && m.awayTeam.name)}</span>
-    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · klik voor goals en kaarten' : ''}</span>${open ? matchDetails(m) : ''}</li>`;
+    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · klik voor goals en kaarten' : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
+}
+function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgende match na de kaart)
+  const L = (S.susByMatch && S.susByMatch.get(String(m.id))) || [];
+  if (!L.length) return '';
+  const cards = x => x.red ? '<span class="card cr"></span>' : /2× geel/.test(x.why) ? '<span class="card cy"></span><span class="card cr"></span>' : '<span class="card cy"></span>';
+  const side = (t, home) => L.filter(x => x.t === String(t && t.id)).map(x => `<span class="sp"><b>${home ? '' : cards(x)}${esc(x.n)}${home ? cards(x) : ''}</b><small>${esc(x.why)}</small></span>`).join('');
+  return `<div class="susp"><div class="susp-t">${ICO('i-ban')}Geschorst</div><div class="susp-g"><div class="sh">${side(m.homeTeam, true)}</div><div>${side(m.awayTeam, false)}</div></div></div>`;
 }
 function dayList(list) {
   let lastDay = '', html = '';
@@ -836,6 +850,9 @@ function dayList(list) {
   return html + (lastDay ? '</ol>' : '');
 }
 function renderUitslagen() {
+  let limit = 3; try { limit = +localStorage.getItem('rs-limit') || 3; } catch (e) { /* standaard */ }
+  S.susByMatch = new Map();
+  for (const x of suspensions(limit).list) if (x.status === 'open' && x.next) { const k = String(x.next.id); if (!S.susByMatch.has(k)) S.susByMatch.set(k, []); S.susByMatch.get(k).push(x); }
   const all = S.cal.filter(m => m.startTime).slice().sort((a, b) => a.startTime.localeCompare(b.startTime));
   const seg = `<div class="tools">${[['week', 'Per week'], ['alles', 'Alle matchen'], ['ploeg', 'Matchen van ' + (S.tname ? S.tname(S.team) : 'mijn ploeg')]].map(([k, l]) => `<button class="chip" type="button" data-um="${k}" aria-pressed="${S.umode === k}">${esc(l)}</button>`).join('')}</div>`;
   if (!all.length) { $('#v-r-uitslagen').innerHTML = seg + empty('Geen matchen gevonden.'); return; }
