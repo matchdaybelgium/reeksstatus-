@@ -29,6 +29,39 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    function validPlayer(d) {
+      return d.keys().hasOnly(['owner', 'n', 't', 's', 'tn', 'h', 'w', 'nr', 'pos', 'foot', 'at'])
+        && d.owner == request.auth.uid
+        && d.n is string && d.n.size() > 0 && d.n.size() < 80
+        && d.t is string && d.t.size() > 0 && d.t.size() < 20
+        && d.s is string && d.s.size() < 40
+        && d.tn is string && d.tn.size() < 80
+        && (!('h' in d) || (d.h is int && d.h >= 120 && d.h <= 230))
+        && (!('w' in d) || (d.w is int && d.w >= 35 && d.w <= 180))
+        && (!('nr' in d) || (d.nr is int && d.nr >= 1 && d.nr <= 99))
+        && (!('pos' in d) || d.pos in ['Doelman', 'Verdediger', 'Middenvelder', 'Aanvaller'])
+        && (!('foot' in d) || d.foot in ['Rechts', 'Links', 'Beide'])
+        && d.at == request.time;
+    }
+
+    // Spelersprofielen: iedereen mag lezen; 1 profiel per account (via claims), alleen de eigenaar past aan
+    match /players/{pid} {
+      allow read: if true;
+      allow create: if signedIn() && validPlayer(request.resource.data)
+        && !exists(/databases/$(database)/documents/claims/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/claims/$(request.auth.uid)).data.p == pid;
+      allow update: if signedIn() && resource.data.owner == request.auth.uid && validPlayer(request.resource.data);
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+    }
+    match /claims/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['p']) && request.resource.data.p is string
+        && getAfter(/databases/$(database)/documents/players/$(request.resource.data.p)).data.owner == uid;
+      allow delete: if signedIn() && uid == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/players/$(resource.data.p));
+    }
+
     // MVP-stemmen: 1 stem per account per match, alleen zolang het stemmen open is
     match /votes/{vid} {
       allow read: if true;

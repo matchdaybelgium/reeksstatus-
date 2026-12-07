@@ -255,7 +255,7 @@ var Collector = (function () {
   }
   function buildPages(series, matchesBySeries, rankings, meta) {
     const base = meta.base.replace(/\/?$/, '/'), season = meta.season || '', date = new Date(meta.generated || Date.now()).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
-    const files = [], links = [];
+    const files = [], links = [], IDX = { v: 1, season, s: [], t: [], p: [] };
     series.forEach((s, si) => {
       const T = new Map();
       for (const m of matchesBySeries[si] || []) {
@@ -275,6 +275,9 @@ var Collector = (function () {
       const name = s.name, file = 'reeks/' + slug(name) + '.html', url = base + file;
       const clubs = teamIds.map(tname).filter(Boolean);
       const tfile = id => 'ploeg/' + (slug(tname(id)) || 'ploeg') + '-' + id + '.html';
+      // spelersindex voor zoeken op naam
+      IDX.s.push([s.id, name]);
+      teamIds.forEach(id => { const t = T.get(id); if (!t) return; const ti = IDX.t.push([id, tname(id), IDX.s.length - 1]) - 1; for (const p of t.P.values()) IDX.p.push([p.n, ti, p.mp, p.g]); });
       const body = `<p class="kick">${escH(LV[s.lvl] || '')} · seizoen ${escH(season)}</p>\n<h1>${escH(name)}</h1>\n` +
         `<p>Klassement, topscorers en alle spelers van ${escH(name)}. Bijgewerkt op ${escH(date)}.</p>\n<a class="btn" href="../?reeks=${encodeURIComponent(s.id)}#r-ploeg">Bekijk alles live: uitslagen, scheidsrechters, schorsingen</a>\n` +
         (rk.length ? `<h2>Klassement</h2>\n<div class="scroll"><table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">W</th><th class="n">G</th><th class="n">V</th><th class="n">Doelsaldo</th><th class="n">Punten</th></tr></thead><tbody>` +
@@ -317,6 +320,7 @@ var Collector = (function () {
     const today = new Date(meta.generated || Date.now()).toISOString().slice(0, 10);
     files.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       [base, base + 'reeks/', ...links.map(l => l.url)].map(u => `  <url><loc>${escH(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n' });
+    files.push({ path: 'spelers.json', content: JSON.stringify(IDX) });
     files.push({ path: 'robots.txt', content: `User-agent: *\nAllow: /\nDisallow: /update.html\nSitemap: ${base}sitemap.xml\n` });
     return files;
   }

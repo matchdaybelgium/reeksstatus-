@@ -208,7 +208,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .welcome .lead{margin:12px auto 24px}
 .welcome .lines{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,140vw);color:var(--red);opacity:.05;pointer-events:none}
 .finder{max-width:600px;margin:0 auto;text-align:left}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:6px;border-radius:18px;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--soft);padding:6px;border-radius:18px;margin-bottom:12px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:13px;background:transparent;color:var(--mute);font-weight:700;font-size:16px;cursor:pointer;padding:0 8px}
 .seg button .i{width:22px;height:22px}
 .seg button[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:var(--shadow)}
@@ -253,6 +253,26 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.plink{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.18);text-underline-offset:3px}
+.plink:hover{text-decoration-color:var(--red)}
+.sp-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.sp-av{width:92px;height:92px;border-radius:26px;background:linear-gradient(135deg,#e0213a,#7d0d20);display:grid;place-items:center;color:#fff;font:900 40px/1 Archivo,Inter,sans-serif;position:relative;box-shadow:var(--shadow)}
+.sp-av .club{position:absolute;right:-8px;bottom:-8px}
+.sp-av .club .tlogo{width:36px;height:36px;border-radius:10px}
+.sp-name{font-size:clamp(28px,5vw,46px)}
+.sp-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--mute);margin-top:6px}
+.sp-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sp-b{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.sp-b .i{width:18px;height:18px;color:var(--red)}.sp-b small{color:var(--mute);font-weight:600;font-size:13px}
+.sp-b.ok{border-color:rgba(95,211,148,.4);color:#5fd394}.sp-b.ok .i{color:#5fd394}
+.sp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sp-stats .stat b{font-size:clamp(26px,4vw,36px)}
+.sp-m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.sp-m .d{color:var(--mute);font-size:13px;min-width:52px}
+.sp-m .ev{display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700}
+.grid-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){.seg.three .pre{display:none}.seg.three .short{display:inline}.sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-av{width:76px;height:76px;font-size:32px;border-radius:22px}.seg.three button{font-size:13px;gap:4px;padding:0 4px}.seg.three button .i{width:18px;height:18px}}
 .acct{display:inline-flex;align-items:center;gap:8px;margin-left:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px 5px 6px;min-height:40px;font-weight:700;cursor:pointer;font-size:14px}
 .acct .av{width:30px;height:30px;border-radius:50%;background:var(--red-fill);color:#fff;display:grid;place-items:center;font:800 13px/1 Archivo,Inter,sans-serif}
 .acct .av .i{width:17px;height:17px}
@@ -335,6 +355,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
 [hidden]{display:none!important}
 .find.big .sbox input{border:0;border-radius:0;min-height:52px;padding:0;background:transparent;font-size:17px}
 .seg button{white-space:nowrap}
+.seg .short{display:none}
 @media(max-width:900px){.spots{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){
   .top .navbtn{display:none}.top .wrap{min-height:56px}.sub{top:56px}html{scroll-padding-top:120px}
@@ -369,7 +390,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/><path d="M12 1.8v5.4M15.3 9.6l5-1.6M14 13.5l3 4.2M10 13.5l-3 4.2M8.7 9.6l-5-1.6" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/></symbol><symbol id="i-vote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.8 4M9.8 14L7 18M8.5 10L3.9 8.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-calstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.6l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol><symbol id="i-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 10l1-1v6M15 9h2.5v6H15z"/></symbol><symbol id="i-podium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="9" height="13" rx="1.5" transform="rotate(-10 8 11)"/><rect x="11" y="7" width="9" height="13" rx="1.5" fill="currentColor" fill-opacity=".3" transform="rotate(10 15.5 13.5)"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/></symbol><symbol id="i-vote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3z"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4M7 17l-2-2M10 14l-1.5-1.5M13 11l-2-2M16 8l-1.5-1.5"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0L13 12"/></symbol><symbol id="i-boot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6l1 6 8 2c1.5.4 2 1.4 2 2.5V18H4z"/><path d="M4 15h17"/></symbol><symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-check2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.8 4M9.8 14L7 18M8.5 10L3.9 8.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-calstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.6l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol><symbol id="i-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 10l1-1v6M15 9h2.5v6H15z"/></symbol><symbol id="i-podium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="9" height="13" rx="1.5" transform="rotate(-10 8 11)"/><rect x="11" y="7" width="9" height="13" rx="1.5" fill="currentColor" fill-opacity=".3" transform="rotate(10 15.5 13.5)"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></symbol>
 </svg>
 
 <header class="top">
@@ -404,9 +425,10 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
       <h1 id="h-title">Al het Belgisch amateurvoetbal op één plek</h1>
       <p class="lead">Uitslagen, topscorers, schorsingen en klassementen van 1e Afdeling tot 4e Provinciaal.</p>
       <div class="finder" id="finder">
-        <div class="seg" role="tablist" aria-label="Wat zoek je?">
-          <button type="button" role="tab" data-mode="club" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Zoek je ploeg</button>
-          <button type="button" role="tab" data-mode="competition" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Zoek je competitie</button>
+        <div class="seg three" role="tablist" aria-label="Wat zoek je?">
+          <button type="button" role="tab" data-mode="club" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span class="pre">Zoek je ploeg</span><span class="short">Ploeg</span></button>
+          <button type="button" role="tab" data-mode="competition" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg><span class="pre">Zoek je competitie</span><span class="short">Competitie</span></button>
+          <button type="button" role="tab" data-mode="player" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span class="pre">Zoek speler</span><span class="short">Speler</span></button>
         </div>
         <div class="find big">
           <label for="h-find" class="sr">Zoek je ploeg</label>
@@ -531,6 +553,12 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <section class="view" id="v-r-klassement"></section>
     <section class="view" id="v-r-mvp"></section>
   </div></div>
+</div>
+
+<!-- ============ SPELER ============ -->
+<div class="page" id="p-speler">
+  <section class="band hero"><div class="wrap" id="sp-head"></div></section>
+  <div class="band"><div class="wrap" id="sp-body"></div></div>
 </div>
 
 <footer class="band"><div class="wrap">
@@ -765,9 +793,9 @@ function remember(sid) {
   while (order.length > MAX_CACHED) { const old = order.shift(); try { localStorage.removeItem('rs-m2-' + old); localStorage.removeItem('rs-m-' + old); } catch (e) { /* niets */ } }
   store.set('rs-cached', order);
 }
-async function load(sid, force, teamId) {
-  if (teamId) store.set('rs-team-' + sid, String(teamId));
-  S.sid = sid; store.set('rs-sid', sid);
+async function load(sid, force, teamId, quiet) {
+  if (teamId && !quiet) store.set('rs-team-' + sid, String(teamId));
+  S.sid = sid; if (!quiet) store.set('rs-sid', sid);
   $('#title').textContent = 'Reeks laden…';
   setStatus('Reeks ophalen bij RBFA…', 0.02);
   try {
@@ -839,7 +867,7 @@ function renderPloeg() {
   const rows = filt(S.players.filter(p => p.t === S.team && (p.mp || p.g || p.y || p.yr || p.r))).sort((a, b) => k === 'n' ? a.n.localeCompare(b.n) * -d : (val(a, k) - val(b, k)) * d || b.min - a.min);
   $('#v-r-ploeg').innerHTML = !rows.length ? empty('Geen spelers gevonden voor deze ploeg.') :
     `<div class="scroll"><table><thead><tr>${cols.map(([c, l]) => `<th data-k="${c}" class="${c === 'n' ? '' : 'n'}${c === k ? ' on' : ''}">${l}</th>`).join('')}</tr></thead><tbody>` +
-    rows.map(r => `<tr><td class="name">${esc(r.n)}</td><td class="n">${r.mp}</td><td class="n">${r.bs}</td><td class="n">${r.min}</td><td class="n">${goalsTxt(r)}</td><td class="n">${r.y ? '<span class="card cy"></span>' + r.y : '–'}</td><td class="n">${r.yr + r.r ? '<span class="card cr"></span>' + (r.yr + r.r) : '–'}</td></tr>`).join('') +
+    rows.map(r => `<tr><td class="name">${PL(r.t, r.n)}</td><td class="n">${r.mp}</td><td class="n">${r.bs}</td><td class="n">${r.min}</td><td class="n">${goalsTxt(r)}</td><td class="n">${r.y ? '<span class="card cy"></span>' + r.y : '–'}</td><td class="n">${r.yr + r.r ? '<span class="card cr"></span>' + (r.yr + r.r) : '–'}</td></tr>`).join('') +
     `</tbody></table></div><p class="note">Klik op een kolom om te sorteren. Rood = rechtstreeks rood + twee keer geel.</p>`;
 }
 // Speler van de week wisselt zondag om 22u, speler van de maand op de 1e van de maand.
@@ -891,7 +919,7 @@ function renderRPer(kind) {
     (!list.length ? empty(kind === 'w' ? 'Geen goals in deze week (of niet gespeeld).' : (key === curMonthKey() ? 'Nog geen goals deze maand.' : 'Geen goals in deze maand.')) :
     `<div class="big3">${card(1)}${card(2)}${card(3)}</div>
     <h3 style="margin:8px 0 10px">Alle doelpuntenmakers · ${esc(lbl)}</h3>
-    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
+    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${PL(r.t, r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
 }
 const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const isMine = m => [m.homeTeam && m.homeTeam.id, m.awayTeam && m.awayTeam.id].map(String).includes(S.team);
@@ -990,7 +1018,7 @@ function renderSchorsing() {
     return `${DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()].slice(0, 2)} ${d} ${MON_S[mo - 1]} ${home ? 'tegen' : 'op'} ${esc(opp && opp.name)}`; };
   const open = list.filter(x => x.status === 'open').filter(only), past = list.filter(x => x.status !== 'open').filter(only).reverse(), dg = danger.filter(only);
   const cb = x => x.red ? '<i class="r"></i>' : /2× geel/.test(x.why) ? '<i class="y"></i><i class="r"></i>' : '<i class="y"></i>';
-  const card = (x, kind, nxt, ncls, nic) => `<li class="scard ${kind}${x.t === S.team ? ' mine' : ''}"><span class="cbig">${cb(x)}</span><div class="nm">${esc(x.n)}</div>
+  const card = (x, kind, nxt, ncls, nic) => `<li class="scard ${kind}${x.t === S.team ? ' mine' : ''}"><span class="cbig">${cb(x)}</span><div class="nm">${PL(x.t, x.n)}</div>
     <div class="meta2"><span class="tn">${LOGO(x.t, 'sm')}${esc(S.tname(x.t))}</span><span class="why">${esc(x.why)}</span></div>${nxt ? `<div class="next ${ncls || ''}">${ICO(nic)}<span>${nxt}</span></div>` : ''}</li>`;
   const head = (cls, ic, txt, n) => `<h3 class="shead ${cls}">${ICO(ic)}<span>${txt}</span><span class="cnt">${n}</span></h3>`;
   $('#v-r-schorsing').innerHTML = `<div class="tools">
@@ -1017,7 +1045,7 @@ function renderRTop() {
     `<div class="head"><p class="note">Meeste goals van het hele seizoen. Penalty's tellen mee, eigen doelpunten niet. Evenveel goals = gedeelde plaats.</p></div>` +
     (q ? '' : `<div class="big3">${card(1)}${card(2)}${card(3)}</div><h3 style="margin:8px 0 10px">Alle doelpuntenmakers</h3>`) +
     (!rows.length ? empty('Geen speler of ploeg gevonden.') :
-    `<ol class="list">${show.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))} · ${r.mp} ${r.mp === 1 ? 'match' : 'matchen'}${r.pen ? ` · ${r.pen} pen.` : ''}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>` +
+    `<ol class="list">${show.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${PL(r.t, r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))} · ${r.mp} ${r.mp === 1 ? 'match' : 'matchen'}${r.pen ? ` · ${r.pen} pen.` : ''}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>` +
     (rows.length > show.length ? `<button class="more" type="button" data-topmore="1">Toon meer (${rows.length - show.length})</button>` : ''));
 }
 function renderKaarten() {
@@ -1025,7 +1053,7 @@ function renderKaarten() {
   const teams = S.teams.map(t => { const ps = S.players.filter(p => p.t === t.id); return { ...t, y: ps.reduce((s, p) => s + p.y, 0), r: ps.reduce((s, p) => s + p.yr + p.r, 0) }; }).sort((a, b) => (b.r * 3 + b.y) - (a.r * 3 + a.y));
   $('#v-r-kaarten').innerHTML = '<div class="grid2"><div>' + (!rows.length ? empty('Nog geen kaarten.') :
     `<div class="scroll"><table><thead><tr><th>Speler</th><th>Ploeg</th><th class="n">Geel</th><th class="n">2× geel</th><th class="n">Rood</th></tr></thead><tbody>` +
-    rows.map(r => `<tr${mineCls(r)}><td class="name">${esc(r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.y || '–'}</td><td class="n">${r.yr || '–'}</td><td class="n">${r.r || '–'}</td></tr>`).join('') + '</tbody></table></div>') +
+    rows.map(r => `<tr${mineCls(r)}><td class="name">${PL(r.t, r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.y || '–'}</td><td class="n">${r.yr || '–'}</td><td class="n">${r.r || '–'}</td></tr>`).join('') + '</tbody></table></div>') +
     `</div><div><div class="scroll"><table><thead><tr><th>Ploeg</th><th class="n"><span class="card cy"></span></th><th class="n"><span class="card cr"></span></th></tr></thead><tbody>` +
     teams.map(t => `<tr${t.id === S.team ? ' class="mine"' : ''}><td class="name"><span class="tn">${LOGO(t.id)}${esc(t.name)}</span></td><td class="n">${t.y}</td><td class="n">${t.r}</td></tr>`).join('') + '</tbody></table></div><p class="note">Meeste kaarten bovenaan (rood telt 3×).</p></div></div>';
 }
@@ -1033,7 +1061,7 @@ function renderMin() {
   const rows = filt(S.players.filter(p => p.mp > 0)).sort((a, b) => b.min - a.min).slice(0, 50);
   $('#v-r-minuten').innerHTML = !rows.length ? empty('Nog geen minuten.') :
     `<div class="scroll"><table><thead><tr><th>#</th><th>Speler</th><th>Ploeg</th><th class="n">Minuten</th><th class="n">Matchen</th><th class="n hide-s">Basis</th></tr></thead><tbody>` +
-    rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${i + 1}</td><td class="name">${esc(r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.min}</td><td class="n">${r.mp}</td><td class="n hide-s">${r.bs}</td></tr>`).join('') + '</tbody></table></div>';
+    rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${i + 1}</td><td class="name">${PL(r.t, r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.min}</td><td class="n">${r.mp}</td><td class="n hide-s">${r.bs}</td></tr>`).join('') + '</tbody></table></div>';
 }
 function renderRank() {
   $('#v-r-klassement').innerHTML = !S.ranking.length ? empty('Geen klassement beschikbaar.') :
@@ -1041,6 +1069,114 @@ function renderRank() {
     S.ranking.map(t => `<tr${String(t.teamId) === S.team ? ' class="mine"' : ''}><td class="rkc">${esc(t.position)}</td><td class="name"><span class="tn">${LOGO(t.teamId)}${esc(t.name)}</span></td><td class="n">${esc(t.matchesPlayed)}</td><td class="n">${esc(t.matchesWon)}</td><td class="n">${esc(t.matchesDrawn)}</td><td class="n">${esc(t.matchesLost)}</td><td class="n">${esc(t.goalsFor)}-${esc(t.goalsAgainst)}</td><td class="n"><b>${esc(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>';
 }
 
+
+
+/* ---------- spelersprofielen ---------- */
+const pslug = n => String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pidOf = (t, n) => String(t) + '_' + pslug(n);
+const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let IDX = null, IDXP = null;
+function loadIndex() { if (!IDXP) IDXP = fetch('spelers.json').then(r => r.ok ? r.json() : null).then(d => { IDX = d; return d; }).catch(() => null); return IDXP; }
+async function playerSearch(q) {
+  const d = await loadIndex();
+  if (!d) return '<p>Zoeken op spelers is nog niet beschikbaar. Probeer later opnieuw.</p>';
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const hits = [];
+  for (const p of d.p) { const n = norm(p[0]); if (words.every(w => n.includes(w))) { hits.push(p); if (hits.length > 40) break; } }
+  hits.sort((a, b) => b[2] - a[2]);
+  if (!hits.length) return '<p>Geen speler gevonden. Typ een deel van de voor- of achternaam.</p>';
+  return '<h4>Kies de speler</h4>' + hits.slice(0, 25).map(p => { const t = d.t[p[1]], sr = d.s[t[2]]; return `<button type="button" data-player="${esc(sr[0] + '|' + t[0] + '|' + p[0])}">${esc(p[0])} <small>${esc(t[1])} · ${esc(sr[1])} · ${p[2]} matchen${p[3] ? ', ' + p[3] + ' goals' : ''}</small></button>`; }).join('');
+}
+function openPlayer(sid, t, n) { go('speler/' + encodeURIComponent(sid) + '/' + encodeURIComponent(t) + '/' + encodeURIComponent(n)); }
+const PL = (t, n) => `<button class="plink" type="button" data-pl="${esc(t + '|' + n)}">${esc(n)}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b || !S.sid) return; const [t, ...n] = b.dataset.pl.split('|'); openPlayer(S.sid, t, n.join('|')); });
+const SP = { prof: null, pid: null, mvp: null, claim: null };
+function spParams() { const [, sid, t, n] = location.hash.slice(1).split('/').map(x => decodeURIComponent(x || '')); return { sid, t, n }; }
+function renderSpeler() {
+  const { sid, t, n } = spParams();
+  if (!sid || !t || !n) { go('home'); return; }
+  if (S.sid !== sid || !S.tname) {
+    $('#sp-head').innerHTML = `<p class="kick">Spelersprofiel</p><h1 class="sp-name">${esc(n)}</h1><p class="note">Gegevens ophalen bij RBFA…</p>`; $('#sp-body').innerHTML = '';
+    if (S.sid !== sid) { if (S.started) load(sid, false, null, true); else startReeks(sid, null, true); }
+    return;
+  }
+  const pid = pidOf(t, n);
+  if (SP.pid !== pid) { SP.pid = pid; SP.prof = undefined; SP.mvp = undefined; loadSpExtra(sid, t, n, pid); }
+  const r = S.players.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()) || { t, n, mp: 0, bs: 0, min: 0, g: 0, pen: 0, y: 0, yr: 0, r: 0 };
+  const prof = SP.prof, M = mdb(), me = M && M.user, mine = prof && me && prof.owner === me.uid;
+  const badge = (ic, v, l) => `<span class="sp-b">${ICO(ic)}${esc(v)}<small>${esc(l)}</small></span>`;
+  const badges = prof ? [prof.nr ? badge('i-shirt', '#' + prof.nr, 'rugnummer') : '', prof.pos ? badge('i-shield', prof.pos, 'positie') : '', prof.h ? badge('i-ruler', prof.h + ' cm', 'lengte') : '', prof.w ? badge('i-scale', prof.w + ' kg', 'gewicht') : '', prof.foot ? badge('i-boot', prof.foot, 'voet') : ''].join('') : '';
+  const claimed = prof ? `<span class="sp-b ok">${ICO('i-check2')}Profiel van de speler zelf</span>` : '';
+  let acts = '';
+  if (prof === undefined) acts = '<span class="note">Profiel laden…</span>';
+  else if (mine) acts = `<button class="vbtn" type="button" data-sp="edit">${ICO('i-edit')}Profiel bewerken</button>`;
+  else if (!prof) acts = `<button class="vbtn" type="button" data-sp="claim">${ICO('i-user')}Dit ben ik: profiel aanmaken</button>`;
+  const initials = (prof && prof.nr) ? String(prof.nr) : n.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+  $('#sp-head').innerHTML = `<p class="kick">Spelersprofiel · seizoen ${esc((D && D.season) || '')}</p>
+    <div class="sp-top"><div class="sp-av">${esc(initials)}<span class="club">${LOGO(t)}</span></div>
+      <div><h1 class="sp-name">${esc(n)}</h1><div class="sp-sub"><span class="tn">${esc(S.tname(t))}</span><span>·</span><button class="plink" type="button" data-go2="r-ploeg">${esc(S.name)}</button></div></div></div>
+    <div class="sp-badges">${claimed}${badges}</div><div class="sp-acts">${acts}</div>`;
+  const ms = S.list.filter(m => m.p.some(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase() && minutes(p) !== null)).sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  const stat = (v, l) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+  const mvp = SP.mvp;
+  $('#sp-body').innerHTML = `<h2 class="sec-t">${ICO('i-layers')}Statistieken</h2>
+    <div class="sp-stats">${stat(r.mp, 'matchen')}${stat(r.bs, 'basisplaatsen')}${stat(r.g, r.pen ? `goals (${r.pen} pen.)` : 'goals')}${stat(r.min, 'minuten')}${stat(r.g ? Math.round(r.min / r.g) + "'" : '–', 'minuten per goal')}${stat(r.y, 'gele kaarten')}${stat(r.yr + r.r, 'rode kaarten')}${stat(mvp === undefined ? '…' : mvp ? mvp.p : 0, mvp && mvp.f ? `MVP-punten · ${mvp.f}× gekozen als nr. 1` : 'MVP-punten')}</div>
+    <h2 class="sec-t" style="margin-top:clamp(28px,4vw,44px)">${ICO('i-score')}Matchen van ${esc(n.split(' ')[0])}</h2>
+    ${ms.length ? `<ol class="list">${ms.map(m => { const pl = m.p.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()), home = m.h[0] === String(t), opp = home ? m.a : m.h;
+      const ev = pl.e.map(([ty, mi]) => ({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty] ? `<span title="${esc(mi)}'">${({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty]}</span>` : '').join(' ');
+      const sc = m.sc && m.sc[0] != null ? (home ? `${m.sc[0]}-${m.sc[1]}` : `${m.sc[1]}-${m.sc[0]}`) : '';
+      return `<li class="sp-m"><span class="d">${esc(fmtDate(String(m.d).slice(0, 10)))}</span><span class="who"><b>${home ? 'tegen' : 'op'} ${esc(S.tname(opp[0]) || opp[1])}</b><span>${[sc, minutes(pl) + ' min' + (pl.s ? '' : ' (invaller)')].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ev">${ev}</span></li>`; }).join('')}</ol>` : empty('Nog geen matchen gespeeld dit seizoen.')}`;
+}
+async function loadSpExtra(sid, t, n, pid) {
+  const M = mdb();
+  if (!M) { window.addEventListener('mdb-ready', () => { if (SP.pid === pid) { SP.pid = null; if (route() === 'speler') renderSpeler(); } }, { once: true }); return; }
+  try { SP.prof = await M.getPlayer(pid); } catch (e) { SP.prof = null; }
+  try { const tl = tally(await M.seriesVotes(sid)); SP.mvp = tl.find(x => String(x.t) === String(t) && x.n.toLowerCase() === n.toLowerCase()) || null; } catch (e) { SP.mvp = null; }
+  if (SP.pid === pid && route() === 'speler') renderSpeler();
+}
+function spForm(prof) {
+  const num = (id, l, v, min, max, unit) => `<label class="fld">${l}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${v || ''}" placeholder="${unit}"></label>`;
+  const sel = (id, l, v, opts) => `<label class="fld">${l}<select id="${id}"><option value="">–</option>${opts.map(o => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`;
+  return `<div class="grid-f">${num('f-nr', 'Rugnummer', prof.nr, 1, 99, 'bv. 10')}${sel('f-pos', 'Positie', prof.pos, ['Doelman', 'Verdediger', 'Middenvelder', 'Aanvaller'])}${num('f-h', 'Lengte (cm)', prof.h, 120, 230, 'bv. 180')}${num('f-w', 'Gewicht (kg)', prof.w, 35, 180, 'bv. 75')}</div>
+    ${sel('f-foot', 'Beste voet', prof.foot, ['Rechts', 'Links', 'Beide'])}
+    <p class="note">Alles is optioneel en zichtbaar voor iedereen. Laat leeg wat je niet wilt tonen.</p>
+    <p class="err" id="a-err"></p><button class="btn" type="button" data-sp="save">Opslaan</button>`;
+}
+function spRead() {
+  const out = {}, err = [];
+  const int = (id, k, min, max, l) => { const v = $(id).value.trim(); if (!v) return; const x = Number(v); if (!Number.isInteger(x) || x < min || x > max) err.push(`${l} moet tussen ${min} en ${max} liggen.`); else out[k] = x; };
+  int('#f-nr', 'nr', 1, 99, 'Rugnummer'); int('#f-h', 'h', 120, 230, 'Lengte'); int('#f-w', 'w', 35, 180, 'Gewicht');
+  if ($('#f-pos').value) out.pos = $('#f-pos').value; if ($('#f-foot').value) out.foot = $('#f-foot').value;
+  return { out, err };
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-sp]'); if (!b) return;
+  const M = mdb(), { sid, t, n } = spParams(), pid = pidOf(t, n), act = b.dataset.sp;
+  const err = x => { const el = $('#a-err'); if (el) el.textContent = x; };
+  if (act === 'claim' || act === 'edit') {
+    if (!M || !M.user) { AFTER = () => { SP.pid = null; renderSpeler(); }; AMODE = 'login'; showAccount(); return; }
+    if (!M.user.emailVerified) { showAccount(); return; }
+    if (act === 'claim') {
+      let c = null; try { c = await M.myClaim(); } catch (x) { /* geen */ }
+      if (c && c.p && c.p !== pid) { openDlg('Al gekoppeld', 'i-user', `<p>Je account is al gekoppeld aan een ander spelersprofiel. Elk account kan maar één speler zijn.</p><button class="vbtn ghost" type="button" data-sp="unclaim-other" data-pid="${esc(c.p)}">Ontkoppel dat profiel</button>`); return; }
+      openDlg('Ben jij ' + n + '?', 'i-user', `<p class="note">Je koppelt je account aan het profiel van <b>${esc(n)}</b> (${esc(S.tname(t))}). Maak alleen je eigen profiel aan: elk account kan maar één speler zijn.</p>` + spForm({}).replace('data-sp="save">Opslaan', 'data-sp="doclaim">Ja, dit ben ik'));
+      return;
+    }
+    openDlg('Profiel bewerken', 'i-edit', spForm(SP.prof || {}) + `<button class="linkbtn" type="button" data-sp="unclaim" style="margin-top:4px">Profiel ontkoppelen van mijn account</button>`);
+    return;
+  }
+  try {
+    if (act === 'doclaim' || act === 'save') {
+      const { out, err: es } = spRead(); if (es.length) return err(es.join(' '));
+      const data = Object.assign({ n, t: String(t), s: String(sid), tn: S.tname(t) }, out);
+      if (act === 'doclaim') { await M.claimPlayer(pid, data); try { await M.saveProfile({ name: userName() || n, player: { k: t + '|' + n, n, t: String(t), tn: S.tname(t), s: sid } }); } catch (x) { /* niet erg */ } }
+      else await M.savePlayer(pid, data);
+      closeDlg(); SP.pid = null; renderSpeler();
+    }
+    if (act === 'unclaim') { await M.unclaimPlayer(pid); closeDlg(); SP.pid = null; renderSpeler(); }
+    if (act === 'unclaim-other') { await M.unclaimPlayer(b.dataset.pid); closeDlg(); SP.pid = null; renderSpeler(); }
+  } catch (x) { err(fbErr(x).replace('is het stemmen nog open en ', '')); }
+});
 
 /* ---------- accounts en MVP-stemmen (Firebase) ---------- */
 const MVP_PTS = [3, 2, 1];
@@ -1196,20 +1332,21 @@ async function renderMvpRank() {
   const rank = tally(votes);
   const rk = r => 1 + rank.filter(x => x.p > r.p).length;
   view.innerHTML = intro + `<h3 class="shead past" style="margin-top:26px">${ICO('i-trophy')}<span>MVP-ranking van het seizoen</span><span class="cnt">${rank.length}</span></h3>` +
-    (!rank.length ? empty('Nog geen stemmen in deze reeks.') : `<ol class="list">${rank.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}${mvps.get(r.k) ? ` · <span class="vbadge">${ICO('i-star')}${mvps.get(r.k)}× MVP</span>` : ''}</span></span><span class="gpill" style="color:var(--gold)">${r.p} ptn</span></li>`).join('')}</ol>`);
+    (!rank.length ? empty('Nog geen stemmen in deze reeks.') : `<ol class="list">${rank.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${PL(r.t, r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}${mvps.get(r.k) ? ` · <span class="vbadge">${ICO('i-star')}${mvps.get(r.k)}× MVP</span>` : ''}</span></span><span class="gpill" style="color:var(--gold)">${r.p} ptn</span></li>`).join('')}</ol>`);
 }
 window.addEventListener('mdb-ready', () => { window.MDB.onUser(() => { renderAcctBtn(); if (route() === 'r-uitslagen') renderUitslagen(); }); });
 
 /* ---------- routing ---------- */
-function route() { const h = location.hash.slice(1); return RVIEWS[h] ? h : (h === 'belgie' ? 'belgie' : 'home'); }
+function route() { const h = location.hash.slice(1); return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : 'home'; }
 function render() {
-  const r = route(), page = r === 'home' || r === 'belgie' ? r : 'reeks';
-  ['home', 'belgie', 'reeks'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
+  const r = route(), page = r === 'home' || r === 'belgie' || r === 'speler' ? r : 'reeks';
+  ['home', 'belgie', 'reeks', 'speler'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
   document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', (b.dataset.go === 'home' ? 'home' : b.dataset.go === 'belgie' ? 'belgie' : 'reeks') === page ? 'page' : 'false'));
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', (b.dataset.tab === 'home' ? 'home' : b.dataset.tab === 'belgie' ? 'belgie' : b.dataset.tab === 'zoek' ? '-' : 'reeks') === page ? 'page' : 'false'));
   $('#reload').hidden = page !== 'reeks';
   if (page === 'home') { renderHome(); return; }
   if (page === 'belgie') return;
+  if (page === 'speler') { renderSpeler(); return; }
   if (!S.started) startReeks();
   document.querySelectorAll('#rtabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === r ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + r));
@@ -1251,8 +1388,9 @@ function setMode(m) {
   HMODE = m;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false'));
   const inp = $('#h-find');
-  inp.placeholder = m === 'club' ? 'Naam van je ploeg' : 'Naam van je competitie of reeks';
-  document.querySelector('label[for=h-find]').textContent = m === 'club' ? 'Zoek je ploeg' : 'Zoek je competitie';
+  inp.placeholder = m === 'club' ? 'Naam van je ploeg' : m === 'player' ? 'Naam van de speler' : 'Naam van je competitie of reeks';
+  document.querySelector('label[for=h-find]').textContent = m === 'club' ? 'Zoek je ploeg' : m === 'player' ? 'Zoek een speler' : 'Zoek je competitie';
+  if (m === 'player') loadIndex();
   $('#h-levels').hidden = m !== 'competition';
   hideAllResults();
   if (inp.value.trim().length >= 3) runSearch(inp, $('#h-results'));
@@ -1263,10 +1401,10 @@ function askSearch(what) {
   const n = $('#h-hint'); n.textContent = what ? `Zoek eerst je ploeg of competitie, dan zie je meteen ${what}.` : ''; n.hidden = !what;
   setTimeout(() => { $('#finder').scrollIntoView({ block: 'center' }); $('#h-find').focus(); }, 50);
 }
-function startReeks(sid, teamId) {
+function startReeks(sid, teamId, quiet) {
   S.started = true;
   discoverSeries().then(list => { S.series = list; fillLevels(); syncPickers(); }).catch(() => { $('#niveau').innerHTML = '<option value="">Lijst niet beschikbaar</option>'; });
-  load(sid || store.get('rs-sid') || DEFAULT_SID, false, teamId);
+  load(sid || store.get('rs-sid') || DEFAULT_SID, false, teamId, quiet);
 }
 
 /* ---------- zoeken ---------- */
@@ -1281,6 +1419,7 @@ async function runSearch(inp, res) {
   const q = inp.value.trim(), nr = ++searchNr, sid = parseSid(q);
   if (sid) { showResults(`<button type="button" data-sid="${esc(sid)}">Reeks ${esc(sid)} laden</button>`); return; }
   if (q.length < 3) { showResults(''); return; }
+  if (mode === 'player') { showResults('<p>Zoeken…</p>'); const html = await playerSearch(q); if (nr === searchNr) showResults(html); return; }
   showResults('<p>Zoeken…</p>');
   try {
     const [series, clubs] = await Promise.all([mode === 'club' ? [] : doSearch(q, 'competition', 25), mode === 'competition' ? [] : doSearch(q, 'club', mode === 'club' ? 12 : 8)]);
@@ -1337,6 +1476,7 @@ if (D) {
     const b = e.target.closest('button'); if (!b) return;
     RES = $(r);
     if (b.dataset.club) { openClub(b.dataset.club); return; }
+    if (b.dataset.player) { hideAllResults(); $(i).value = ''; openPlayer(...b.dataset.player.split('|')); return; }
     if (b.dataset.sid) { hideAllResults(); $(i).value = ''; $('#h-hint').hidden = true; store.set('rs-sid', b.dataset.sid); if (S.started) load(b.dataset.sid, false, b.dataset.team); else startReeks(b.dataset.sid, b.dataset.team); const to = PENDING || 'r-ploeg'; PENDING = null; go(to); }
   });
 });
@@ -1384,7 +1524,7 @@ render();
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp, Timestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app = initializeApp({ apiKey: 'AIzaSyCe-gQ1L9osJwUU9wN3SY0jHVUtoqW0kEQ', authDomain: 'matchday-belgium.firebaseapp.com', projectId: 'matchday-belgium', storageBucket: 'matchday-belgium.firebasestorage.app', messagingSenderId: '646390215174', appId: '1:646390215174:web:1f727ced8f78f7895fc987' });
 const auth = getAuth(app); auth.languageCode = 'nl';
 const db = getFirestore(app);
@@ -1424,6 +1564,11 @@ window.MDB = {
   async refresh() { if (auth.currentUser) { await reload(auth.currentUser); await auth.currentUser.getIdToken(true); user = auth.currentUser; emit(); } },
   logout: () => signOut(auth),
   async saveProfile(data) { const d = { name: String(data.name || 'Speler').slice(0, 40), at: serverTimestamp() }; if (data.player) d.player = data.player; await setDoc(doc(db, 'users', auth.currentUser.uid), d); profile = d; emit(); },
+  async getPlayer(pid) { const s = await getDoc(doc(db, 'players', pid)); return s.exists() ? s.data() : null; },
+  async myClaim() { const u = auth.currentUser; if (!u) return null; const s = await getDoc(doc(db, 'claims', u.uid)); return s.exists() ? s.data() : null; },
+  async claimPlayer(pid, data) { const u = auth.currentUser, b = writeBatch(db); b.set(doc(db, 'players', pid), Object.assign({}, data, { owner: u.uid, at: serverTimestamp() })); b.set(doc(db, 'claims', u.uid), { p: pid }); await b.commit(); },
+  async savePlayer(pid, data) { const u = auth.currentUser; await setDoc(doc(db, 'players', pid), Object.assign({}, data, { owner: u.uid, at: serverTimestamp() })); },
+  async unclaimPlayer(pid) { const u = auth.currentUser, b = writeBatch(db); b.delete(doc(db, 'players', pid)); b.delete(doc(db, 'claims', u.uid)); await b.commit(); },
   async matchVotes(m) { const s = await getDocs(query(collection(db, 'votes'), where('m', '==', String(m)))); return s.docs.map(d => d.data()); },
   async seriesVotes(sid) { const s = await getDocs(query(collection(db, 'votes'), where('s', '==', String(sid)))); return s.docs.map(d => d.data()); },
   async vote(m, sid, picks, closesMs) {
