@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matchday Belgium: uitslagen, topscorers en schorsingen van het Belgisch amateurvoetbal</title>
 <meta name="description" content="Uitslagen met scheidsrechter, topscorers, spelers van de week en de maand, kaarten, schorsingen en klassementen van alle Belgische reeksen van 1e Afdeling tot 4e Provinciaal.">
 <link rel="canonical" href="https://matchdaybelgium.github.io/reeksstatus-/">
@@ -139,7 +139,7 @@ tr.mine td{background:var(--red-soft)}
 .results small{color:var(--mute)}.results p{margin:10px;color:var(--mute)}
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
 .tile{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.tile .lbl{font-size:14px;color:var(--mute);font-weight:600}.tile .big{font:900 clamp(40px,6vw,56px)/1 Archivo,Inter,sans-serif;color:var(--red);margin:8px 0 4px}
+.tile .lbl{font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:7px}.tile .lbl .i{width:19px;height:19px;color:var(--red)}.tile .big{font:900 clamp(40px,6vw,56px)/1 Archivo,Inter,sans-serif;color:var(--red);margin:8px 0 4px}
 .tile .w{font-size:18px;font-weight:700}.tile .s{font-size:14px;color:var(--mute)}
 .status{margin-top:14px;font-size:14px;min-height:22px;color:var(--mute)}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px;visibility:hidden}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
@@ -200,6 +200,88 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
   .top .wrap{gap:0}.logo .word{font-size:17px}.logo .mark{width:30px;height:30px}.navbtn{padding:0 9px;font-size:15px}.sub{top:64px}
   .features{grid-template-columns:minmax(0,1fr)}.ticket:nth-child(n){margin-left:0}
   table{font-size:14px}th,td{padding:9px 8px}.hide-s{display:none}.hide-l{display:block!important}.hero .lines,.home-hero .lines{display:none}}
+/* ===== mobiel-vriendelijk ontwerp met icoontjes ===== */
+.i{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+.navbtn{display:inline-flex;align-items:center;gap:8px}
+.navbtn .i{width:20px;height:20px}
+.welcome{background:var(--card);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.welcome .wrap{position:relative;max-width:760px;text-align:center}
+.welcome h1{font-size:clamp(30px,5.4vw,52px)}
+.welcome .lead{margin:12px auto 24px}
+.welcome .lines{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,140vw);color:var(--red);opacity:.05;pointer-events:none}
+.finder{max-width:600px;margin:0 auto;text-align:left}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:6px;border-radius:18px;margin-bottom:12px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:13px;background:transparent;color:var(--mute);font-weight:700;font-size:16px;cursor:pointer;padding:0 8px}
+.seg button .i{width:22px;height:22px}
+.seg button[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:var(--shadow)}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 4px 4px 14px}
+.sbox:focus-within{border-color:var(--red)}
+.sbox>.i{width:22px;height:22px;color:var(--mute)}
+.sbox input{flex:1;border:0;background:transparent;min-height:52px;font-size:17px;color:var(--ink);outline:none;padding:0;width:100%}
+.sbox .btn{min-height:48px;border-radius:12px;padding:0 18px}
+.find.big{max-width:none}
+.hint{margin:10px 2px 0;color:var(--red-dark);font-weight:600;font-size:15px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:14px}
+.lvbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;min-height:54px;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);text-align:left}
+.lvbtn:hover{border-color:var(--red)}
+.lvbtn .nr{width:34px;height:34px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
+.lvbtn .nr .i{width:20px;height:20px}
+.sec-t{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,30px);margin:0 0 16px}
+.sec-t .i{width:28px;height:28px;color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;text-align:left;color:var(--ink);cursor:pointer;min-height:96px;font:inherit}
+.tl .ic{grid-row:1/3}.tl b{align-self:end}.tl small{align-self:start}
+.tl:hover{border-color:var(--red);box-shadow:var(--shadow)}
+.tl .ic{width:58px;height:58px;border-radius:18px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.tl .ic .i{width:30px;height:30px}
+.tl b{font:800 16px/1.2 Archivo,Inter,sans-serif}
+.tl small{color:var(--mute);font-size:13px;line-height:1.3}
+.tl.main .ic{background:var(--red);color:#fff}
+.mine2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:16px 18px;margin-bottom:clamp(28px,4vw,44px)}
+.mine2 .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.mine2 .ic .i{width:24px;height:24px}
+.mine2 .t{flex:1 1 200px}.mine2 .t1{font-size:14px;color:var(--mute);font-weight:600}.mine2 .t2{font:800 20px/1.2 Archivo,Inter,sans-serif}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;box-shadow:var(--shadow)}
+.spot:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.spot .lbl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.spot .lbl .i{width:20px;height:20px;color:var(--red)}
+.spot:first-child .lbl,.spot:first-child .lbl .i,.spot:first-child .sub2{color:rgba(255,255,255,.9)}
+.spot .nm{font:800 19px/1.2 Archivo,Inter,sans-serif}.spot .sub2{font-size:14px;color:var(--mute)}
+.spot .n{grid-row:2/4;grid-column:2;font:900 48px/1 Archivo,Inter,sans-serif;color:var(--red);text-align:right}
+.spot:first-child .n{color:#fff}.spot .n small{display:block;font:600 12px Inter,sans-serif;opacity:.85}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.chip .i{width:18px;height:18px}
+.tabbar{display:none}
+[hidden]{display:none!important}
+.find.big .sbox input{border:0;border-radius:0;min-height:52px;padding:0;background:transparent;font-size:17px}
+.seg button{white-space:nowrap}
+@media(max-width:900px){.spots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+  .top .navbtn{display:none}.top .wrap{min-height:56px}.sub{top:56px}html{scroll-padding-top:120px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,24,40,.06)}
+  .tabbar button{background:none;border:0;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:2px;font:600 12px Inter,sans-serif;min-height:56px;padding:4px 2px;cursor:pointer}
+  .tabbar button .i{width:25px;height:25px}
+  .tabbar button[aria-current=page]{color:var(--red)}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .welcome{padding-top:26px;padding-bottom:26px}
+  .welcome .lead{font-size:16px;margin:10px auto 18px}
+  .seg button{font-size:clamp(13px,3.7vw,15px);min-height:50px;gap:6px}.seg button .i{width:20px;height:20px}
+  .sbox .btn{padding:0 14px}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tl{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;text-align:center;min-height:108px;padding:14px 4px 12px;gap:8px;border-radius:16px}.tl .ic{grid-row:auto}.tl b{align-self:auto}
+  .tl .ic{width:48px;height:48px;border-radius:14px}.tl .ic .i{width:26px;height:26px}
+  .tl b{font-size:13.5px}.tl small{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:14px}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .controls .find{grid-column:1/-1;max-width:none}.controls label:last-child{grid-column:1/-1}
+  .controls select{width:100%}
+  .board{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px}.tile{flex:0 0 76%;scroll-snap-align:center;padding:14px 16px}.tile .big{font-size:36px;margin:4px 0 2px}
+  .hero{padding-top:22px;padding-bottom:22px}
+  h1{font-size:30px}
+}
+@media(max-width:380px){.seg button .i{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -207,6 +289,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/><path d="M12 1.8v5.4M15.3 9.6l5-1.6M14 13.5l3 4.2M10 13.5l-3 4.2M8.7 9.6l-5-1.6" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.8 4M9.8 14L7 18M8.5 10L3.9 8.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-calstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.6l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol><symbol id="i-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 10l1-1v6M15 9h2.5v6H15z"/></symbol><symbol id="i-podium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="9" height="13" rx="1.5" transform="rotate(-10 8 11)"/><rect x="11" y="7" width="9" height="13" rx="1.5" fill="currentColor" fill-opacity=".3" transform="rotate(10 15.5 13.5)"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></symbol>
 </svg>
 
 <header class="top">
@@ -215,46 +298,61 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
       <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.3l3.4 2.5-1.3 4h-4.2l-1.3-4z" fill="currentColor"/><path d="M12 2.5v4.8M15.4 9.8l4.6-1.5M14.1 13.8l2.8 3.9M9.9 13.8l-2.8 3.9M8.6 9.8L4 8.3"/></svg></span>
       <span class="word">Matchday <span>Belgium</span></span>
     </a>
-    <button class="navbtn" data-go="home" type="button">Home</button>
-    <button class="navbtn" data-go="belgie" type="button">België</button>
-    <button class="navbtn" data-go="r-ploeg" type="button">Reeksen</button>
+    <button class="navbtn" data-go="home" type="button"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+    <button class="navbtn" data-go="r-ploeg" type="button"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Competitie</button>
+    <button class="navbtn" data-go="belgie" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>België</button>
   </div>
 </header>
+<nav class="tabbar" aria-label="Hoofdmenu">
+  <button type="button" data-tab="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+  <button type="button" data-tab="zoek"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Zoeken</button>
+  <button type="button" data-tab="r-ploeg"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Competitie</button>
+  <button type="button" data-tab="belgie"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>België</button>
+</nav>
 
 <!-- ============ HOME ============ -->
 <div class="page" id="p-home">
-  <section class="band home-hero">
+  <section class="band welcome">
     <svg class="lines" viewBox="0 0 600 400" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
       <rect x="10" y="10" width="580" height="380"/><line x1="300" y1="10" x2="300" y2="390"/><circle cx="300" cy="200" r="70"/>
       <rect x="10" y="90" width="110" height="220"/><rect x="480" y="90" width="110" height="220"/>
     </svg>
-    <div class="wrap hh">
-      <div>
-        <p class="kick" id="h-kick">Belgisch amateurvoetbal · van 1e Afdeling tot 4e Provinciaal</p>
-        <h1 id="h-title">Uitslagen, topscorers en schorsingen van elke Belgische reeks</h1>
-        <p class="lead">Zoek je club of reeks en zie meteen de uitslagen met scheidsrechter, de spelers van de week en de maand, de kaarten, wie geschorst is en het klassement. Rechtstreeks uit de wedstrijdbladen van de RBFA.</p>
+    <div class="wrap">
+      <p class="kick" id="h-kick">Welkom bij Matchday Belgium</p>
+      <h1 id="h-title">Al het Belgisch amateurvoetbal op één plek</h1>
+      <p class="lead">Uitslagen, topscorers, schorsingen en klassementen van 1e Afdeling tot 4e Provinciaal.</p>
+      <div class="finder" id="finder">
+        <div class="seg" role="tablist" aria-label="Wat zoek je?">
+          <button type="button" role="tab" data-mode="club" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Zoek je ploeg</button>
+          <button type="button" role="tab" data-mode="competition" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Zoek je competitie</button>
+        </div>
         <div class="find big">
-          <label for="h-find" class="sr">Zoek je club of reeks</label>
-          <div class="row"><input id="h-find" type="search" placeholder="Zoek je club of reeks" autocomplete="off"><button class="btn" id="h-go" type="button">Zoeken</button></div>
+          <label for="h-find" class="sr">Zoek je ploeg</label>
+          <div class="sbox"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="h-find" type="search" placeholder="Naam van je ploeg" autocomplete="off" enterkeyhint="search"><button class="btn" id="h-go" type="button">Zoek</button></div>
           <div class="results" id="h-results" hidden></div>
         </div>
-        <div class="quick" id="h-levels"></div>
+        <p class="hint" id="h-hint" hidden></p>
+        <div class="levels" id="h-levels" hidden></div>
       </div>
-      <div class="hh-pic" id="h-pic"></div>
     </div>
   </section>
   <section class="band"><div class="wrap">
-    <div class="stats" id="h-stats"></div>
     <div id="h-mine"></div>
-    <h2 style="margin-top:clamp(36px,5vw,56px)">Wat je hier vindt</h2>
-    <div class="features">
-      <button class="feat" type="button" data-go="r-uitslagen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3"/></svg></span><b>Uitslagen &amp; scheidsrechters</b><span>Alle matchen van de competitie, met de goals, kaarten en de scheidsrechter.</span></button>
-      <button class="feat" type="button" data-go="belgie"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>Topscorers van België</b><span>De beste doelpuntenmakers van alle 129 reeksen, per niveau te filteren.</span></button>
-      <button class="feat" type="button" data-go="r-week"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Spelers van de week en maand</b><span>De top 3 op goals in elke reeks. Elke zondag en elke maand een nieuwe winnaar.</span></button>
-      <button class="feat" type="button" data-go="r-schorsing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="10" height="15" rx="1.5" transform="rotate(-8 10 10)"/><rect x="10" y="6" width="10" height="15" rx="1.5" fill="currentColor" fill-opacity=".25" transform="rotate(8 15 13)"/></svg></span><b>Kaarten &amp; schorsingen</b><span>Wie geschorst is voor de volgende match en wie op één gele kaart staat.</span></button>
-      <button class="feat" type="button" data-go="r-minuten"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Speelminuten</b><span>Per speler: matchen, basisplaatsen en gespeelde minuten, berekend uit de wissels.</span></button>
-      <button class="feat" type="button" data-go="r-klassement"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Klassement</b><span>De stand van je reeks, met je eigen ploeg gemarkeerd.</span></button>
+    <h2 class="sec-t"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Wat wil je zien?</h2>
+    <div class="tiles">
+      <button class="tl" type="button" data-tile="r-uitslagen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg></span><b>Uitslagen</b><small>Alle matchen met scheidsrechter</small></button>
+      <button class="tl" type="button" data-tile="r-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><b>Topscorers</b><small>Wie scoort het meest</small></button>
+      <button class="tl" type="button" data-tile="r-week"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><b>Speler van de week</b><small>Top 3 op goals</small></button>
+      <button class="tl" type="button" data-tile="r-maand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calstar"/></svg></span><b>Speler van de maand</b><small>Top 3 van de maand</small></button>
+      <button class="tl" type="button" data-tile="r-klassement"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-podium"/></svg></span><b>Klassement</b><small>De stand van je reeks</small></button>
+      <button class="tl" type="button" data-tile="r-schorsing"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg></span><b>Schorsingen</b><small>Wie mag niet spelen</small></button>
+      <button class="tl" type="button" data-tile="r-kaarten"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg></span><b>Kaarten</b><small>Geel en rood</small></button>
+      <button class="tl" type="button" data-tile="r-minuten"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><b>Minuten</b><small>Speeltijd per speler</small></button>
+      <button class="tl" type="button" data-tile="belgie"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Topscorers België</b><small>Alle reeksen samen</small></button>
     </div>
+    <h2 class="sec-t" style="margin-top:clamp(36px,5vw,56px)"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Uitgelicht</h2>
+    <div class="spots" id="h-pic"></div>
+    <div class="stats" id="h-stats" style="margin-top:14px"></div>
   </div></section>
 </div>
 
@@ -274,9 +372,9 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
   </section>
   <nav class="sub" aria-label="Onderdelen">
     <div class="wrap">
-      <button class="chip" data-jump="s-per" type="button">Speler van de week en maand per reeks</button>
-      <button class="chip" data-jump="s-match" type="button">Meeste goals in 1 match</button>
-      <button class="chip" data-jump="s-top" type="button">Alle topscorers</button>
+      <button class="chip" data-jump="s-per" type="button"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Speler van de week en maand per reeks</button>
+      <button class="chip" data-jump="s-match" type="button"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Meeste goals in 1 match</button>
+      <button class="chip" data-jump="s-top" type="button"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg>Alle topscorers</button>
     </div>
   </nav>
   <div class="band"><div class="wrap" style="display:grid;gap:clamp(40px,6vw,72px)">
@@ -306,12 +404,12 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 <div class="page" id="p-reeks">
   <section class="band hero">
     <div class="wrap">
-      <p class="kick">Live van RBFA · elke reeks van 1e Afdeling tot 4e Provinciaal</p>
+      <p class="kick">Competitie · live van RBFA</p>
       <h1 id="title">Kies een reeks</h1>
       <div class="controls">
         <div class="find">
-          <label for="find">Zoek reeks of club</label>
-          <input id="find" type="search" placeholder="Zoek een reeks of club" autocomplete="off">
+          <label for="find">Zoek ploeg of competitie</label>
+          <input id="find" type="search" placeholder="Naam van je ploeg of competitie" autocomplete="off">
           <div class="results" id="results" hidden></div>
         </div>
         <label>Niveau<select id="niveau"><option>Laden…</option></select></label>
@@ -325,15 +423,15 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
   </section>
   <nav class="sub" aria-label="Reeksonderdelen">
     <div class="wrap" id="rtabs">
-      <button class="chip" data-go="r-ploeg" type="button">Mijn ploeg</button>
-      <button class="chip" data-go="r-uitslagen" type="button">Uitslagen</button>
-      <button class="chip" data-go="r-top" type="button">Topscorers</button>
-      <button class="chip" data-go="r-week" type="button">Spelers van de week</button>
-      <button class="chip" data-go="r-maand" type="button">Spelers van de maand</button>
-      <button class="chip" data-go="r-kaarten" type="button">Kaarten</button>
-      <button class="chip" data-go="r-schorsing" type="button">Schorsingen</button>
-      <button class="chip" data-go="r-minuten" type="button">Minuten</button>
-      <button class="chip" data-go="r-klassement" type="button">Klassement</button>
+      <button class="chip" data-go="r-ploeg" type="button"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Mijn ploeg</button>
+      <button class="chip" data-go="r-uitslagen" type="button"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg>Uitslagen</button>
+      <button class="chip" data-go="r-top" type="button"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg>Topscorers</button>
+      <button class="chip" data-go="r-week" type="button"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Spelers van de week</button>
+      <button class="chip" data-go="r-maand" type="button"><svg class="i" aria-hidden="true"><use href="#i-calstar"/></svg>Spelers van de maand</button>
+      <button class="chip" data-go="r-kaarten" type="button"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Kaarten</button>
+      <button class="chip" data-go="r-schorsing" type="button"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>Schorsingen</button>
+      <button class="chip" data-go="r-minuten" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Minuten</button>
+      <button class="chip" data-go="r-klassement" type="button"><svg class="i" aria-hidden="true"><use href="#i-podium"/></svg>Klassement</button>
     </div>
   </nav>
   <div class="band"><div class="wrap">
@@ -637,11 +735,11 @@ const mineCls = r => String(r.t) === String(S.team) ? ' class="mine"' : '';
 function renderBoard() {
   const top = [...S.players].sort((a, b) => b.g - a.g || a.min - b.min)[0];
   const mine = S.players.filter(p => p.t === S.team), topMine = [...mine].sort((a, b) => b.g - a.g || a.min - b.min)[0];
-  const tile = (lbl, big, who, sub) => `<div class="tile"><div class="lbl">${esc(lbl)}</div><div class="big">${esc(big)}</div><div class="w">${esc(who)}</div><div class="s">${esc(sub)}</div></div>`;
+  const tile = (lbl, big, who, sub, ic) => `<div class="tile"><div class="lbl">${ICO(ic)}${esc(lbl)}</div><div class="big">${esc(big)}</div><div class="w">${esc(who)}</div><div class="s">${esc(sub)}</div></div>`;
   $('#board').innerHTML = !S.players.length ? '' :
-    tile('Topscorer van de reeks', top && top.g ? top.g : 0, top && top.g ? top.n : 'Nog geen goals', top && top.g ? S.tname(top.t) : '') +
-    tile('Topscorer ' + S.tname(S.team), topMine && topMine.g ? topMine.g : 0, topMine && topMine.g ? topMine.n : 'Nog geen goals', topMine ? `${topMine.mp} matchen · ${topMine.min} min` : '') +
-    tile('Kaarten ' + S.tname(S.team), mine.reduce((s, p) => s + p.y + p.yr + p.r, 0), `${mine.reduce((s, p) => s + p.y, 0)} geel · ${mine.reduce((s, p) => s + p.yr + p.r, 0)} rood`, `${S.matches} matchen in de reeks`);
+    tile('Topscorer van de reeks', top && top.g ? top.g : 0, top && top.g ? top.n : 'Nog geen goals', top && top.g ? S.tname(top.t) : '', 'i-ball') +
+    tile('Topscorer ' + S.tname(S.team), topMine && topMine.g ? topMine.g : 0, topMine && topMine.g ? topMine.n : 'Nog geen goals', topMine ? `${topMine.mp} matchen · ${topMine.min} min` : '', 'i-shield') +
+    tile('Kaarten ' + S.tname(S.team), mine.reduce((s, p) => s + p.y + p.yr + p.r, 0), `${mine.reduce((s, p) => s + p.y, 0)} geel · ${mine.reduce((s, p) => s + p.yr + p.r, 0)} rood`, `${S.matches} matchen in de reeks`, 'i-cards');
 }
 function renderPloeg() {
   const cols = [['n', 'Speler'], ['mp', 'Matchen'], ['bs', 'Basis'], ['min', 'Minuten'], ['g', 'Goals'], ['y', 'Geel'], ['rr', 'Rood']];
@@ -831,6 +929,7 @@ function render() {
   const r = route(), page = r === 'home' || r === 'belgie' ? r : 'reeks';
   ['home', 'belgie', 'reeks'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
   document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', (b.dataset.go === 'home' ? 'home' : b.dataset.go === 'belgie' ? 'belgie' : 'reeks') === page ? 'page' : 'false'));
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', (b.dataset.tab === 'home' ? 'home' : b.dataset.tab === 'belgie' ? 'belgie' : b.dataset.tab === 'zoek' ? '-' : 'reeks') === page ? 'page' : 'false'));
   $('#reload').hidden = page !== 'reeks';
   if (page === 'home') { renderHome(); return; }
   if (page === 'belgie') return;
@@ -846,31 +945,46 @@ function render() {
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; scrollTo(0, 0); }
 
 /* ---------- home ---------- */
+const ICO = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 function renderHome() {
-  const sid = store.get('rs-sid') || DEFAULT_SID;
+  const sid = store.get('rs-sid');
   const t = D && D.totals;
-  if (t) {
-    $('#h-kick').textContent = `Seizoen ${D.season} · ${t.series} reeksen van 1e Afdeling tot 4e Provinciaal`;
-    $('#h-stats').innerHTML = [[t.series, 'reeksen'], [t.matches.toLocaleString('nl-BE'), 'gespeelde matchen'], [t.goals.toLocaleString('nl-BE'), 'goals'], [t.hattricks.toLocaleString('nl-BE'), 'hattricks']]
-      .map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  } else $('#h-stats').innerHTML = '';
+  $('#h-stats').innerHTML = t ? [[t.series, 'reeksen'], [t.matches.toLocaleString('nl-BE'), 'gespeelde matchen'], [t.goals.toLocaleString('nl-BE'), 'goals'], [t.hattricks.toLocaleString('nl-BE'), 'hattricks']]
+    .map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('') : '';
   // uitgelicht: echte cijfers uit data.js
   const cards = [];
-  if (D && D.top[0]) { const p = D.top[0]; cards.push(['Topscorer van België', p[0], `${p[2]} · ${sOf(p[3])[1]}`, p[4], 'goals', p[3], p[1]]); }
-  const si = D ? D.series.findIndex(x => x[0] === sid) : -1;
+  if (D && D.top[0]) { const p = D.top[0]; cards.push(['i-ball', 'Topscorer van België', p[0], `${p[2]} · ${sOf(p[3])[1]}`, p[4], 'goals', p[3], p[1]]); }
+  const si = D ? D.series.findIndex(x => x[0] === (sid || DEFAULT_SID)) : -1;
   if (si > -1) {
     const wk = (D.rw[si] || []).find(([k]) => k === lastWeekKey()) || (D.rw[si] || [])[0];
-    if (wk && wk[1][0]) { const r = wk[1][0]; cards.push([`Speler van de week · ${sOf(si)[1]} · ${weekLbl(wk[0])}`, r[0], r[2], r[3], r[3] === 1 ? 'goal' : 'goals', si, r[1]]); }
+    if (wk && wk[1][0]) { const r = wk[1][0]; cards.push(['i-star', `Speler van de week · ${sOf(si)[1]}`, r[0], `${r[2]} · ${weekLbl(wk[0])}`, r[3], r[3] === 1 ? 'goal' : 'goals', si, r[1]]); }
   }
-  if (D && D.single[0]) { const x = D.single[0]; cards.push([`Meeste goals in 1 match · ${fmtDate(x[4])}`, x[0], `${x[2]} tegen ${x[5]}`, x[9], 'goals', x[3], x[1]]); }
-  $('#h-pic').innerHTML = cards.map(c => `<article class="ticket"><div class="lbl">${esc(c[0])}</div><div class="nm">${plLink(c[1], c[5], c[6])}</div><div class="sub2">${esc(c[2])}</div><div class="n">${esc(c[3])}<small>${esc(c[4])}</small></div></article>`).join('');
-  // snel naar een niveau
-  const lv = D ? [...new Set(D.series.map(x => x[2]))].sort((a, b) => a - b) : [];
-  $('#h-levels').innerHTML = lv.length ? '<span class="note">Of kies een niveau:</span>' + lv.map(l => `<button class="chip" type="button" data-hl="${l}">${esc(LV_SHORT[l])}</button>`).join('') : '';
+  if (D && D.single[0]) { const x = D.single[0]; cards.push(['i-bolt', `Meeste goals in 1 match`, x[0], `${x[2]} tegen ${x[5]} · ${fmtDate(x[4])}`, x[9], 'goals', x[3], x[1]]); }
+  $('#h-pic').innerHTML = cards.map(c => `<article class="spot"><div class="lbl">${ICO(c[0])}${esc(c[1])}</div><div class="nm">${plLink(c[2], c[6], c[7])}</div><div class="sub2">${esc(c[3])}</div><div class="n">${esc(c[4])}<small>${esc(c[5])}</small></div></article>`).join('');
+  // competitie kiezen per niveau
+  const lv = D ? [...new Set(D.series.map(x => x[2]))].sort((a, b) => a - b) : [1, 2, 3, 4, 5, 6, 7];
+  $('#h-levels').innerHTML = lv.map(l => `<button class="lvbtn" type="button" data-hl="${l}"><span class="nr">${ICO(l <= 3 ? 'i-trophy' : 'i-layers')}</span>${esc(LV_SHORT[l])}</button>`).join('');
   // jouw reeks
-  const name = si > -1 ? sOf(si)[1] : (store.get('rs-sid') ? 'Je laatst bekeken reeks' : '');
-  $('#h-mine').innerHTML = name ? `<div class="mine-card"><div><div class="t1">Verder waar je was</div><div class="t2">${esc(name)}</div></div>
-    <div class="acts"><button class="btn ghost" type="button" data-go2="r-ploeg">Mijn ploeg</button><button class="btn ghost" type="button" data-go2="r-uitslagen">Uitslagen</button><button class="btn ghost" type="button" data-go2="r-week">Spelers van de week</button><button class="btn ghost" type="button" data-go2="r-schorsing">Schorsingen</button></div></div>` : '';
+  const sIdx = sid && D ? D.series.findIndex(x => x[0] === sid) : -1;
+  const name = sIdx > -1 ? sOf(sIdx)[1] : (sid ? 'Je laatst bekeken competitie' : '');
+  $('#h-mine').innerHTML = name ? `<div class="mine2"><span class="ic">${ICO('i-shield')}</span><div class="t"><div class="t1">Verder waar je was</div><div class="t2">${esc(name)}</div></div><button class="btn" type="button" data-go2="r-ploeg">Bekijk</button></div>` : '';
+}
+let HMODE = 'club', PENDING = null;
+function setMode(m) {
+  HMODE = m;
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false'));
+  const inp = $('#h-find');
+  inp.placeholder = m === 'club' ? 'Naam van je ploeg' : 'Naam van je competitie of reeks';
+  document.querySelector('label[for=h-find]').textContent = m === 'club' ? 'Zoek je ploeg' : 'Zoek je competitie';
+  $('#h-levels').hidden = m !== 'competition';
+  hideAllResults();
+  if (inp.value.trim().length >= 3) runSearch(inp, $('#h-results'));
+}
+function askSearch(what) {
+  if (route() !== 'home') go('home');
+  setMode('club');
+  const n = $('#h-hint'); n.textContent = what ? `Zoek eerst je ploeg of competitie, dan zie je meteen ${what}.` : ''; n.hidden = !what;
+  setTimeout(() => { $('#finder').scrollIntoView({ block: 'center' }); $('#h-find').focus(); }, 50);
 }
 function startReeks(sid, teamId) {
   S.started = true;
@@ -886,16 +1000,17 @@ function showResults(html, el) { const r = el || RES || $('#results'); r.innerHT
 function hideAllResults() { ['#results', '#h-results'].forEach(sel => { const r = $(sel); r.innerHTML = ''; r.hidden = true; }); }
 async function runSearch(inp, res) {
   inp = inp || $('#find'); RES = res || $('#results');
+  const mode = RES.id === 'h-results' ? HMODE : 'both';
   const q = inp.value.trim(), nr = ++searchNr, sid = parseSid(q);
   if (sid) { showResults(`<button type="button" data-sid="${esc(sid)}">Reeks ${esc(sid)} laden</button>`); return; }
   if (q.length < 3) { showResults(''); return; }
   showResults('<p>Zoeken…</p>');
   try {
-    const [series, clubs] = await Promise.all([doSearch(q, 'competition', 25), doSearch(q, 'club', 8)]);
+    const [series, clubs] = await Promise.all([mode === 'club' ? [] : doSearch(q, 'competition', 25), mode === 'competition' ? [] : doSearch(q, 'club', mode === 'club' ? 12 : 8)]);
     if (nr !== searchNr) return;
     const html = (series.length ? '<h4>Reeksen</h4>' + series.map(s => `<button type="button" data-sid="${esc(s.id)}">${esc(cleanName(s.seriesName))}</button>`).join('') : '') +
       (clubs.length ? '<h4>Clubs</h4>' + clubs.map(c => `<button type="button" data-club="${esc(c.id)}">${esc(c.clubName)} <small>stamnr. ${esc(c.registrationNumber)}</small></button>`).join('') : '');
-    showResults(html || '<p>Niets gevonden. Probeer bv. "2 Provinciaal Ovl" of een clubnaam.</p>');
+    showResults(html || (mode === 'club' ? '<p>Geen ploeg gevonden. Typ een deel van de clubnaam of de gemeente, of kies "Zoek je competitie".</p>' : mode === 'competition' ? '<p>Geen competitie gevonden. Kies hieronder een niveau.</p>' : '<p>Niets gevonden. Typ een deel van de naam van je ploeg of competitie.</p>'));
   } catch (e) { if (nr === searchNr) showResults('<p>Zoeken lukt niet: ' + esc(e.message) + '</p>'); }
 }
 async function openClub(clubId) {
@@ -910,7 +1025,7 @@ async function openClub(clubId) {
       return ser ? { team: t, ser } : null;
     }));
     const ok = rows.filter(Boolean);
-    showResults(ok.length ? '<h4>Kies een ploeg</h4>' + ok.map(r => `<button type="button" data-sid="${esc(r.ser.id)}" data-team="${esc(r.team.id)}">${esc(r.team.name)} <small>${esc(r.ser.name)}</small></button>`).join('') : '<p>Geen ploegen met een competitie gevonden.</p>');
+    showResults(ok.length ? '<h4>Kies je ploeg</h4>' + ok.map(r => `<button type="button" data-sid="${esc(r.ser.id)}" data-team="${esc(r.team.id)}">${esc(r.team.name)} <small>${esc(r.ser.name)}</small></button>`).join('') : '<p>Geen ploegen met een competitie gevonden.</p>');
   } catch (e) { showResults('<p>Club laden lukt niet: ' + esc(e.message) + '</p>'); }
 }
 
@@ -945,8 +1060,15 @@ if (D) {
     const b = e.target.closest('button'); if (!b) return;
     RES = $(r);
     if (b.dataset.club) { openClub(b.dataset.club); return; }
-    if (b.dataset.sid) { hideAllResults(); $(i).value = ''; if (S.started) load(b.dataset.sid, false, b.dataset.team); else startReeks(b.dataset.sid, b.dataset.team); go('r-ploeg'); }
+    if (b.dataset.sid) { hideAllResults(); $(i).value = ''; $('#h-hint').hidden = true; store.set('rs-sid', b.dataset.sid); if (S.started) load(b.dataset.sid, false, b.dataset.team); else startReeks(b.dataset.sid, b.dataset.team); const to = PENDING || 'r-ploeg'; PENDING = null; go(to); }
   });
+});
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+document.addEventListener('click', e => {
+  const tl = e.target.closest('[data-tile]');
+  if (tl) { const v = tl.dataset.tile; if (v === 'belgie' || store.get('rs-sid')) { go(v); return; } PENDING = v; askSearch(tl.querySelector('b').textContent.toLowerCase()); return; }
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { const v = tb.dataset.tab; if (v === 'zoek') { PENDING = null; askSearch(''); return; } go(v); }
 });
 $('#h-go').addEventListener('click', () => { clearTimeout(searchTimer); runSearch($('#h-find'), $('#h-results')); $('#h-find').focus(); });
 $('#niveau').addEventListener('change', () => { fillReeks($('#niveau').value); if (!$('#niveau').value) $('#find').focus(); });
