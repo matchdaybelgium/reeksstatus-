@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trainingsbord</title>
 <meta name="description" content="Teken, animeer en bewaar je trainingsoefeningen, gekoppeld aan je gameplan.">
 <meta name="robots" content="noindex">
@@ -15,255 +15,234 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE: a practical coach's tool, confident and sporty, no fuss
+/* VOICE: a plain, friendly coach's tool; big buttons, few words, nothing to learn
    IDEA: the magnetic tactics board on the dressing-room wall
-   PICTURE: the live pitch board itself, with players, cones and chalk arrows
-   COLOUR and TYPE: pitch green and chalk white, bib orange as accent; Barlow Condensed titles, Barlow text
-   LAYOUT: green top band with tabs, then board first, details beside or below, a card grid for the library */
-:root{color-scheme:light dark;--bg:light-dark(#f2f5f1,#0b120e);--card:light-dark(#fff,#131c17);--ink:light-dark(#12201a,#e6eee8);--mute:light-dark(#56675d,#9aaba1);--line:light-dark(#dbe3dc,#26342d);--soft:light-dark(#eaf0eb,#1a2620);--deep:#0e4a2a;--acc:#ff6a13;--bb:#1f5fff;--bv:#e2342c;--ob:#e08e00;--ov:#c2378a;--sf:#5b6b80}
-[hidden]{display:none!important}
+   PICTURE: the pitch board itself, players as magnets and chalk arrows
+   COLOUR and TYPE: pitch green and chalk white, bib orange accent, one colour per phase; Barlow Condensed titles, Barlow text
+   LAYOUT: one calm column, big phase tiles, a simple list; bottom menu on the phone like an app */
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f1,#0b120e);--card:light-dark(#fff,#131c17);--ink:light-dark(#12201a,#e6eee8);--mute:light-dark(#56675d,#9aaba1);--line:light-dark(#dbe3dc,#26342d);--soft:light-dark(#eaf0eb,#1a2620);--deep:#0e4a2a;--acc:#ff6a13;--bb:#1f5fff;--bv:#e2342c;--ob:#d98a00;--ov:#c2378a;--sf:#5b6b80}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.dng{color:var(--bv)}.btn.dngf{background:var(--bv);border-color:var(--bv);color:#fff}.btn.sm{min-height:38px;padding:0 12px;font-size:15px}.btn:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 40px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.dng{color:var(--bv)}.btn.dngf{background:var(--bv);border-color:var(--bv);color:#fff}.btn.sm{min-height:42px;padding:0 14px;font-size:16px}.btn:disabled{opacity:.4;cursor:default}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:17px;min-height:50px}
+textarea{resize:vertical;line-height:1.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:600;background:var(--soft);white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--deep) repeating-linear-gradient(90deg,transparent 0 60px,rgba(255,255,255,.035) 60px 120px);color:#fff}
-.top .in{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.top{background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .in{max-width:880px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font:700 26px/1 'Barlow Condensed',sans-serif;margin-right:auto}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:600;cursor:pointer}
-.tab.on{background:#fff;color:var(--deep);border-color:#fff}
-.tab.cta{background:var(--acc);border-color:var(--acc)}
+.nav{display:flex;gap:6px}
+.nv{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nv svg{display:none}.nv.on{background:#fff;color:var(--deep);border-color:#fff}.nv.add{background:var(--acc);border-color:var(--acc)}
+@media(max-width:760px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.editing{padding-bottom:0}body.editing .nav{display:none}
+  .nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .nv{flex-direction:column;justify-content:center;gap:2px;border:0;border-radius:12px;color:var(--mute);font-size:13px;min-height:58px;padding:0}
+  .nv svg{display:block}.nv.on{background:var(--soft);color:var(--ink)}
+  .nv.add{background:transparent;color:var(--acc)}.nv.add svg{background:var(--acc);color:#fff;border-radius:50%;padding:4px;width:32px;height:32px}
+}
 </style>
 <header class="top"><div class="in">
   <div class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="2" fill="#1f7a45" stroke="#fff" stroke-width="1.4"/><path d="M15 1v20" stroke="#fff" stroke-width="1.2"/><circle cx="15" cy="11" r="3.6" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#ff6a13"/><circle cx="22" cy="14" r="2" fill="#1f5fff"/></svg>Trainingsbord</div>
-  <nav class="tabs" aria-label="Menu">
-    <button class="tab on" data-tab="lib">Oefeningen</button>
-    <button class="tab" data-tab="plan">Gameplan</button>
-    <button class="tab cta" data-new id="t-new">+ Nieuwe oefening</button>
+  <nav class="nav" aria-label="Menu">
+    <button class="nv on" data-go="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Oefeningen</span></button>
+    <button class="nv add" data-new><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nieuwe oefening</span></button>
+    <button class="nv" data-go="plan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg><span>Gameplan</span></button>
   </nav>
 </div></header>
 
 <main>
 
 <style>
-.lh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.lh h1{font-size:44px}.mute{color:var(--mute)}.small{font-size:13px}
-.filters{display:grid;gap:10px;margin-bottom:22px}
-.srch{position:relative}.srch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
-.srch input{padding-left:42px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;min-height:44px}
-textarea{resize:vertical;line-height:1.45}
-.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.fc{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
-.fc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.th{position:relative;background:#1b6e3e;aspect-ratio:16/10}.th svg{position:absolute;inset:0;width:100%;height:100%}
-.badge{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px}
-.cb{padding:12px 14px 14px;display:grid;gap:6px}.cb h3{font-size:24px}
-.row1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.vb{font-size:13px;font-weight:600;color:var(--acc)}
-.meta{margin:0;color:var(--mute);font-size:15px}.prl{margin:0;font-size:14px;font-weight:600}
-.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
-.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
-.foot{font-size:13px;color:var(--mute);margin-top:28px}
+.hd h1{font-size:44px}.hd p{margin:4px 0 0}
+.srch{position:relative;display:block;margin:18px 0 16px}.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}.srch input{padding-left:46px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{min-height:76px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;align-content:space-between;gap:6px}
+.tile .tn{font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:center}.tile .tc{font-size:14px;color:var(--mute)}
+.tile.on{background:var(--c);border-color:var(--c);color:#fff}.tile.on .tc{color:rgba(255,255,255,.85)}.tile.on .dot{background:#fff}
+.prf{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pc{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lt{font-size:26px;margin:26px 0 12px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--mute)}
+.th{position:relative;background:#1b6e3e;border-radius:9px;aspect-ratio:3/2;overflow:hidden}.th svg{position:absolute;inset:0;width:100%;height:100%}
+.ci{display:grid;gap:4px}.ci h3{font-size:22px}.ci p{margin:0;font-size:14px;color:var(--mute)}
+.ci .vb{font-size:13px;font-weight:700;color:var(--acc)}
+.empty{padding:36px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.foot{font-size:14px;color:var(--mute);margin-top:28px}
 </style>
-<section id="v-lib" class="wrap">
-  <div class="lh"><div><h1>Oefeningen</h1><div class="mute" id="l-count">Laden…</div></div></div>
-  <div class="filters">
-    <label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="lf-q" type="search" placeholder="Zoek op titel, principe, tag…" aria-label="Zoeken"></label>
-    <div class="fchips" id="lf-fase"></div>
-    <div class="sel2"><select id="lf-pr" aria-label="Principe"></select><select id="lf-type" aria-label="Soort oefening"></select></div>
-  </div>
-  <div class="grid" id="l-grid"></div>
-  <p class="foot" id="l-foot"></p>
+<section id="v-home" class="wrap">
+  <div class="hd"><h1>Oefeningen</h1></div>
+  <label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" type="search" placeholder="Zoek een oefening" aria-label="Zoek een oefening"></label>
+  <div class="tiles" id="tiles"></div>
+  <div class="prf" id="prf"></div>
+  <h2 class="lt" id="lt"></h2>
+  <div class="list" id="list"></div>
+  <p class="foot" id="foot"></p>
 </section>
 
 <style>
-.ed{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1000px){.ed{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-.ttl{font:700 32px/1.1 'Barlow Condensed',sans-serif;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;padding:6px 0;margin-bottom:14px}
-.tools{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.tool{flex:none;width:68px;min-height:58px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;gap:2px;padding:6px 2px;font-size:13px;font-weight:600;cursor:pointer;scroll-snap-align:start}
-@media(min-width:700px){.tools{flex-wrap:wrap}}
-.tool.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:light-dark(#fff2e9,#2b1b10)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.acts select{width:auto;min-height:38px;padding:4px 10px;font-size:15px}
-.board{background:var(--deep);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.board svg{display:block;width:100%;height:auto;max-height:72vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-weight:700;color:var(--mute);cursor:pointer;min-height:44px;padding:0;font-size:17px}
+.vh h1{font-size:42px;margin:4px 0 10px}
+.row1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.board{background:var(--deep);border-radius:16px;padding:8px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.board svg{display:block;width:100%;height:auto;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
 #v-svg{touch-action:auto}
 .board svg .hit{stroke:transparent;fill:none;pointer-events:stroke}
 .frames{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
-.fl{font-size:13px;font-weight:600;color:var(--mute);margin-right:2px}
-.fr{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.fr.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fr.add{border-style:dashed;font-size:22px;line-height:1}
+.fl{font-size:14px;font-weight:700;color:var(--mute);margin-right:2px}
+.fr{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.fr.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sp{flex:1}
-.selbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--soft)}
-.selbar .sn{font-weight:700}.inl{display:flex;align-items:center;gap:6px;font-size:15px}.inl input{width:110px;min-height:38px;padding:4px 8px}
-.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
-.fld label,.lab{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+.facts{font-weight:600;margin:16px 0 0}
+.txt h2{font-size:26px;margin:26px 0 8px}.txt p{margin:0;white-space:pre-wrap}.txt ul{margin:0;padding-left:22px}.txt li{margin:2px 0}
+.vid{margin:0 0 12px}.vid video{width:100%;max-height:70vh;border-radius:12px;background:#000;display:block}.vid figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:6px}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{display:inline-flex;align-items:center;gap:8px;color:inherit;font-weight:600;margin-bottom:12px}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.psteps{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:12pt;padding:0}
+  .top,.back,.vbtns,.frames,.savebar,#v-home,#v-plan,#v-edit,.toast,.modal,.yt,.vid,.foot,.nav{display:none!important}
+  #v-view{padding:0}.board{box-shadow:none;padding:4px;break-inside:avoid}.board svg{max-height:none}
+  #v-view:has(#v-psteps figure) .board{display:none}
+  .chip{border:1px solid #bbb;background:#fff}
+  .vlink::after{content:" (" attr(href) ")";font-weight:400;font-size:10pt}
+  .psteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.psteps figure{margin:0;break-inside:avoid}.psteps figcaption{font-weight:700;font-size:11pt}.psteps svg{width:100%;height:auto;display:block;border-radius:6px}
+  .txt h2{break-after:avoid}
+}
+</style>
+<section id="v-view" class="wrap" hidden>
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Terug</button>
+  <div class="vh"><h1 id="v-t"></h1><div class="row1" id="v-chips"></div></div>
+  <div class="board"><svg id="v-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oefening op het veld"></svg></div>
+  <div class="frames" id="v-frames"></div>
+  <div class="psteps" id="v-psteps"></div>
+  <p class="facts" id="v-facts"></p>
+  <div class="txt" id="v-body"></div>
+  <div class="vbtns">
+    <button class="btn pri" id="v-bedit">Aanpassen</button>
+    <button class="btn" id="v-bprint">Afdrukken of PDF</button>
+    <button class="btn dng" id="v-bdel">Verwijderen</button>
+  </div>
+</section>
+
+<style>
+.eh h1{font-size:38px;margin-bottom:6px}
+.sec{margin-top:26px}.sec>h2{font-size:24px;margin-bottom:10px}.sec>h2 small{font:500 15px Barlow,sans-serif;color:var(--mute)}
+.fases{display:flex;flex-wrap:wrap;gap:8px}
+.fb{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.fb.on{background:var(--c);border-color:var(--c);color:#fff}.fb.on .dot{background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.seg button{min-height:42px;padding:0 14px;border:0;background:var(--card);font-weight:700;font-size:15px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--ink);color:var(--bg)}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(min-width:760px){.tools{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.tool{min-height:62px;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;gap:2px;padding:6px 2px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.1;text-align:center}
+.tool.on{border-color:var(--acc);background:light-dark(#fff2e9,#2b1b10)}
+.thint{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:600;font-size:16px}
+.selbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.selbar .sn{font-weight:700}.inl{display:flex;align-items:center;gap:6px;font-size:16px}.inl input{width:90px;min-height:42px;padding:4px 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab{display:block;font-size:15px;font-weight:700;margin:14px 0 6px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
-.prs{display:flex;flex-wrap:wrap;gap:6px}
-.pc{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.pc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.vrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card)}
-.vrow span{flex:1;overflow-wrap:anywhere;font-size:15px}
-.vadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:6px}
-@media(max-width:600px){.vadd{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.ic{width:40px;height:40px;border-radius:10px;border:1px solid transparent;background:transparent;display:inline-grid;place-items:center;cursor:pointer;color:var(--mute);flex:none}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}
+.vrow span{flex:1;overflow-wrap:anywhere}
+.ic{width:42px;height:42px;border-radius:10px;border:0;background:transparent;display:inline-grid;place-items:center;cursor:pointer;color:var(--mute);flex:none}
 .ic:hover{background:var(--soft);color:var(--ink)}
-.savebar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;justify-content:flex-end;padding:12px max(4vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.ytadd{display:flex;gap:8px;margin-top:10px}
+.small{font-size:14px;color:var(--mute);margin:8px 0 0}
+.savebar{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;justify-content:flex-end;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.savebar .btn{flex:1;max-width:220px}
 </style>
 <section id="v-edit" hidden>
   <div class="wrap">
-  <input class="ttl" id="f-titel" placeholder="Naam van de oefening" maxlength="100" aria-label="Titel">
-  <div class="ed">
-    <div>
-      <div class="tools" id="e-tools" role="toolbar" aria-label="Tekengereedschap"></div>
-      <div class="acts">
-        <button class="btn sm" id="e-undo">Ongedaan maken</button>
-        <button class="btn sm" id="e-clear">Wis stap</button>
-        <select id="e-veld" aria-label="Veld"><option value="heel">Heel veld</option><option value="half">Half veld</option><option value="zone">Vrije zone</option></select>
-      </div>
+    <div class="eh"><h1 id="e-h">Nieuwe oefening</h1></div>
+
+    <div class="sec"><h2><label for="f-titel">Naam</label></h2>
+      <input id="f-titel" maxlength="100" placeholder="bv. Rondo 4 tegen 2"></div>
+
+    <div class="sec"><h2>Fase</h2><div class="fases" id="f-fase" role="radiogroup" aria-label="Fase"></div></div>
+
+    <div class="sec"><h2>Principes <small>(tik om te kiezen)</small></h2><div class="prf" id="f-pr" style="margin:0"></div></div>
+
+    <div class="sec"><h2>Tekening</h2>
+      <div class="seg" id="e-veld" role="group" aria-label="Veld"><button data-veld="heel">Heel veld</button><button data-veld="half">Half veld</button><button data-veld="zone">Klein veld</button></div>
+      <div class="tools" id="e-tools" role="toolbar" aria-label="Tekenen"></div>
+      <p class="thint" id="e-hint"></p>
       <div class="board"><svg id="e-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tekenbord"></svg></div>
       <div class="selbar" id="selbar" hidden></div>
       <div class="frames" id="e-frames"></div>
-      <p class="hint">Kies een speler of kegel en tik op het veld. Sleep om te verplaatsen. Tik op + voor een nieuwe stap, verplaats de spelers en druk op Afspelen voor de animatie.</p>
+      <div class="acts"><button class="btn sm" id="e-undo">Ongedaan maken</button><button class="btn sm dng" id="e-clear">Wis dit beeld</button></div>
+      <p class="small">Beweging tonen? Tik op <b>+ Volgend beeld</b>, verschuif de spelers en de bal, en druk op <b>Afspelen</b>.</p>
     </div>
-    <div class="fld">
-      <div class="two">
-        <div><label for="f-fase">Fase</label><select id="f-fase"></select></div>
-        <div><label for="f-type">Soort</label><select id="f-type"></select></div>
-      </div>
-      <span class="lab">Principes</span>
-      <div class="prs" id="f-pr"></div>
-      <div class="three">
-        <div><label for="f-spelers">Spelers</label><input id="f-spelers" maxlength="40" placeholder="bv. 4 tegen 2"></div>
-        <div><label for="f-duur">Duur (min)</label><input id="f-duur" maxlength="10" inputmode="numeric" placeholder="15"></div>
-        <div><label for="f-ruimte">Ruimte</label><input id="f-ruimte" maxlength="40" placeholder="20 x 20 m"></div>
-      </div>
-      <label for="f-doel">Doel</label><textarea id="f-doel" rows="2" maxlength="1000"></textarea>
-      <label for="f-org">Organisatie</label><textarea id="f-org" rows="3" maxlength="3000"></textarea>
-      <label for="f-coach">Coachingspunten</label><textarea id="f-coach" rows="3" maxlength="3000" placeholder="Eén punt per lijn"></textarea>
-      <label for="f-tags">Tags</label><input id="f-tags" maxlength="200" placeholder="pressing, U15, opwarming">
-      <span class="lab">Video's</span>
+
+    <div class="sec"><h2>Uitleg</h2>
+      <label class="lab" for="f-org">Hoe werkt de oefening?</label><textarea id="f-org" rows="4" maxlength="3000"></textarea>
+      <label class="lab" for="f-coach">Coachingspunten <span class="mute" style="font-weight:500">(één per lijn)</span></label><textarea id="f-coach" rows="3" maxlength="3000"></textarea>
+      <div class="two"><div><label class="lab" for="f-spelers">Spelers</label><input id="f-spelers" maxlength="40" placeholder="bv. 4 tegen 2"></div><div><label class="lab" for="f-duur">Minuten</label><input id="f-duur" maxlength="6" inputmode="numeric" placeholder="15"></div></div>
+    </div>
+
+    <div class="sec"><h2>Filmpje <small>(niet verplicht)</small></h2>
       <div id="f-vids"></div>
-      <div class="vadd">
-        <input id="f-vl" maxlength="60" placeholder="Naam (optioneel)" aria-label="Naam video">
-        <input id="f-vu" type="url" placeholder="https://youtu.be/…" aria-label="Link video">
-        <button class="btn" id="f-vadd">Link toevoegen</button>
-      </div>
-      <div id="f-upw" hidden style="margin-top:8px"><label class="btn" style="width:100%">Eigen filmpje uploaden (max 20 MB)<input id="f-up" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden></label><div class="hint" id="up-st"></div></div>
+      <label class="btn" style="width:100%"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Filmpje kiezen<input id="f-up" type="file" accept="video/*" hidden></label>
+      <p class="small" id="up-st">Kies een filmpje van je gsm of laptop. Het wordt bewaard op dit toestel.</p>
+      <div class="ytadd"><input id="f-yt" type="url" placeholder="of plak een YouTube-link" aria-label="YouTube-link"><button class="btn" id="f-ytadd">Toevoegen</button></div>
     </div>
-  </div>
   </div>
   <div class="savebar"><button class="btn" id="e-cancel">Annuleren</button><button class="btn pri" id="e-save">Opslaan</button></div>
 </section>
 
 <style>
-.back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-weight:600;color:var(--mute);cursor:pointer;min-height:44px;padding:0;margin-bottom:6px}
-.vh h1{font-size:44px;margin-bottom:10px}
-.vgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);margin-top:18px}
-@media(min-width:1000px){.vgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.facts dt{font-size:13px;color:var(--mute);font-weight:600}.facts dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txt h2{font-size:24px;margin:18px 0 6px}.txt p{margin:0;white-space:pre-wrap}
-.txt ul{margin:0;padding-left:20px}
-.vid{margin:0 0 10px}.vid video{width:100%;border-radius:10px;background:#000;display:block}.vid figcaption{font-size:14px;color:var(--mute);margin-top:4px}
-.vlink{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;text-decoration:none;font-weight:600;margin-bottom:8px}
-.vlink .ext{margin-left:auto;color:var(--mute)}
-.yt{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin-bottom:6px}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.psteps{display:none}
-@media print{
-  @page{margin:14mm}
-  body{background:#fff;color:#000;font-size:12pt}
-  .top,.back,#v-btns,#v-pbtn,.frames,.savebar,#v-lib,#v-plan,#v-edit,.toast,.modal,.yt,.vid,.foot{display:none!important}
-  #v-view{padding:0}.vgrid{grid-template-columns:1fr!important;gap:10px}
-  .board{box-shadow:none;padding:4px;break-inside:avoid}.board svg{max-height:none}
-  .chip{border:1px solid #bbb;background:#fff}.facts div{border-color:#bbb}
-  .vlink{border:0;padding:0;margin:0 0 4px}.vlink span:not(.ext)::after{content:" (" attr(data-u) ")";font-weight:400;font-size:10pt}
-  .psteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.psteps figure{margin:0;break-inside:avoid}.psteps figcaption{font-weight:700;font-size:11pt}
-  .psteps svg{width:100%;height:auto;display:block;border-radius:6px}
-  .txt h2{break-after:avoid}
-  .vgrid:has(#v-psteps figure) .board{display:none}
-}
-.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-</style>
-<section id="v-view" class="wrap" hidden>
-  <button class="back" data-tab="lib"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Oefeningen</button>
-  <div class="vh"><h1 id="v-t"></h1><div class="row1" id="v-chips"></div></div>
-  <div class="vgrid">
-    <div>
-      <div class="board"><svg id="v-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oefening op het veld"></svg></div>
-      <div class="frames" id="v-frames"></div>
-      <div class="psteps" id="v-psteps"></div>
-    </div>
-    <div class="txt">
-      <dl class="facts" id="v-facts"></dl>
-      <div id="v-body"></div>
-      <div class="vbtns" id="v-btns">
-        <button class="btn pri" id="v-bedit">Bewerken</button>
-        <button class="btn" id="v-bdup">Dupliceren</button>
-        <button class="btn dng" id="v-bdel">Verwijderen</button>
-      </div>
-      <div class="vbtns" id="v-pbtn" style="margin-top:8px">
-        <button class="btn" id="v-bprint">Afdrukken of PDF</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
-.ph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
-.ph header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ph h2{font-size:24px;flex:1}
-.dot.big{width:14px;height:14px}.cnt{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
-.ph ul{list-style:none;margin:0 0 10px;padding:0;flex:1}
-.ph li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.ph li.none{color:var(--mute);font-size:15px}
-.pt{flex:1;display:grid}.pt span{font-size:14px;color:var(--mute)}
-.pa{display:flex;align-items:center}
-.lnk{border:0;background:transparent;color:var(--acc);font-weight:700;font-size:14px;cursor:pointer;min-height:40px;padding:0 6px;white-space:nowrap}
-.add{display:flex;gap:6px}.add input{min-height:42px}
-.bk{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan{display:grid;gap:12px;margin-top:20px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ph header{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ph h2{font-size:26px;flex:1}
+.ph .dot{width:14px;height:14px}
+.ph ul{list-style:none;margin:0 0 10px;padding:0}
+.ph li{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ph li.none{color:var(--mute)}
+.pt{flex:1;display:grid}.pt span{font-size:15px;color:var(--mute)}
+.lnk{border:0;background:transparent;color:var(--acc);font-weight:700;font-size:15px;cursor:pointer;min-height:42px;padding:0 6px;white-space:nowrap}
+.bk{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}.bk h2{font-size:24px}.bk .acts{margin-top:10px}
 </style>
 <section id="v-plan" class="wrap" hidden>
-  <div class="lh"><div><h1>Gameplan</h1><div class="mute">Jouw principes per fase. Koppel ze aan oefeningen en vind ze later snel terug.</div></div></div>
-  <p class="small vb" id="p-note" hidden>Dit zijn voorbeeldprincipes. Pas ze aan naar jouw eigen gameplan.</p>
+  <div class="hd"><h1>Gameplan</h1><p class="mute">Jouw principes per fase. Koppel ze aan je oefeningen, dan vind je ze later snel terug.</p></div>
+  <p class="small" id="p-note" hidden style="color:var(--acc);font-weight:700">Dit zijn voorbeelden. Pas ze aan naar jouw eigen gameplan.</p>
   <div class="plan" id="plan"></div>
-  <div class="bk"><span class="small mute" style="margin-right:auto">Back-up van al je oefeningen en principes</span><button class="btn sm" id="b-dl">Download back-up</button><label class="btn sm" id="b-imp">Back-up terugzetten<input type="file" id="b-file" accept="application/json,.json" hidden></label></div>
+  <div class="bk"><h2>Back-up</h2><p class="small">Je oefeningen staan op dit toestel. Download af en toe een back-up, dan ben je niets kwijt. Filmpjes zitten niet in de back-up.</p>
+    <div class="acts"><button class="btn sm" id="b-dl">Download back-up</button><label class="btn sm">Back-up terugzetten<input type="file" id="b-file" accept="application/json,.json" hidden></label></div></div>
 </section>
 
 </main>
 
 <style>
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
-.modal[hidden]{display:none}
-.mbox{background:var(--card);border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.mbox h3{font-size:26px}.mbox p{margin:8px 0 0;color:var(--mute)}
-.mbox label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
-.mrow{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
-.toast[hidden]{display:none}
+.mbox{background:var(--card);border-radius:18px;padding:20px;width:min(460px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox h3{font-size:28px}.mbox p{margin:8px 0 0;color:var(--mute)}
+.mbox label{display:block;font-size:15px;font-weight:700;margin:14px 0 6px}
+.mrow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px}.mrow .mx{margin-right:auto}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);text-align:center}
 </style>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="mbox"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-f"></div><div class="mrow"><button class="btn" id="m-c">Annuleren</button><button class="btn pri" id="m-ok">OK</button></div></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="mbox"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-f"></div><div class="mrow"><button class="btn dng mx" id="m-x" hidden></button><button class="btn" id="m-c">Annuleren</button><button class="btn pri" id="m-ok">OK</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -273,16 +252,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=(v,d=0)=>{v=+v;return Number.isFinite(v)?v:d};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const FASEN=[{k:'bb',n:'Balbezit',s:'Balbezit'},{k:'bv',n:'Balverlies',s:'Balverlies'},{k:'ob',n:'Omschakeling naar balbezit',s:'Omsch. → balbezit'},{k:'ov',n:'Omschakeling naar balverlies',s:'Omsch. → balverlies'},{k:'sf',n:'Stilstaande fasen',s:'Stilstaande fasen'}];
+const FASEN=[{k:'bb',n:'Balbezit'},{k:'bv',n:'Balverlies'},{k:'ob',n:'Omschakeling naar balbezit'},{k:'ov',n:'Omschakeling naar balverlies'},{k:'sf',n:'Stilstaande fasen'}];
 const FK=Object.fromEntries(FASEN.map(f=>[f.k,f]));
-const TYPES=['Opwarming','Rondo','Passvorm','Positiespel','Partijvorm','Afwerking','Duel','Stilstaande fase','Conditioneel'];
 const FIELDS={heel:{w:105,h:68},half:{w:68,h:52.5},zone:{w:40,h:30}};
 const U=k=>{const F=FIELDS[k]||FIELDS.heel;return Math.max(F.w,F.h)/34};
 const TEAM={a:['#ff6a13','#fff'],b:['#1f5fff','#fff'],k:['#ffd400','#12201a']};
-const I={move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',pa:'<circle cx="12" cy="12" r="7" fill="#ff6a13" stroke="#fff"/>',pb:'<circle cx="12" cy="12" r="7" fill="#1f5fff" stroke="#fff"/>',pk:'<circle cx="12" cy="12" r="7" fill="#ffd400" stroke="#12201a"/>',ball:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',cone:'<path d="M12 5l6 13H6z" fill="#ff8f1f" stroke="#b34d00"/>',goal:'<path d="M4 8h16v9H4zM8 8v9M12 8v9M16 8v9"/>',pass:'<path d="M4 19L16 8" stroke-dasharray="3 2.6"/><path d="M12 6.5h6v6"/>',run:'<path d="M4 19L16 8"/><path d="M12 6.5h6v6"/>',drib:'<path d="M4 19c3 0 1-4 4-4s1-4 4-4 1-3 4-3"/><path d="M13 5.5h5v5"/>',zone:'<rect x="4" y="6" width="16" height="12" rx="2" stroke-dasharray="3 2"/>',text:'<path d="M6 6h12M12 6v13"/>',gum:'<path d="M8 19h11M5 15l8-8 5 5-6 6H8z"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',stop:'<rect x="7" y="7" width="10" height="10" fill="currentColor" stroke="none"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>'};
-const ic=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const TOOLS=[['move','Verplaats'],['pa','Ploeg A'],['pb','Ploeg B'],['pk','Keeper'],['ball','Bal'],['cone','Kegel'],['goal','Doeltje'],['pass','Pass'],['run','Loopactie'],['drib','Dribbel'],['zone','Zone'],['text','Tekst'],['gum','Gum']];
+const I={move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',pa:'<circle cx="12" cy="12" r="7.5" fill="#ff6a13" stroke="#fff"/>',pb:'<circle cx="12" cy="12" r="7.5" fill="#1f5fff" stroke="#fff"/>',pk:'<circle cx="12" cy="12" r="7.5" fill="#ffd400" stroke="#12201a"/>',ball:'<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',cone:'<path d="M12 4.5l6.5 14h-13z" fill="#ff8f1f" stroke="#b34d00"/>',goal:'<path d="M3.5 8h17v9h-17zM8 8v9M12 8v9M16 8v9"/>',pass:'<path d="M4 19L16 8" stroke-dasharray="3 2.6"/><path d="M12 6.5h6v6"/>',run:'<path d="M4 19L16 8" stroke="#d9a400"/><path d="M12 6.5h6v6" stroke="#d9a400"/>',gum:'<path d="M8 19h11M5 15l8-8 5 5-6 6H8z"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',stop:'<rect x="7" y="7" width="10" height="10" fill="currentColor" stroke="none"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>'};
+const ic=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const TOOLS=[['move','Verplaats'],['pa','Ploeg 1'],['pb','Ploeg 2'],['pk','Keeper'],['ball','Bal'],['cone','Kegel'],['goal','Doeltje'],['pass','Pass'],['run','Loopactie'],['gum','Gum']];
+const HINTS={move:'Sleep spelers, ballen en pijlen naar een andere plek.',pa:'Tik op het veld om een speler van ploeg 1 te zetten.',pb:'Tik op het veld om een speler van ploeg 2 te zetten.',pk:'Tik op het veld om een keeper te zetten.',ball:'Tik op het veld om een bal te zetten.',cone:'Tik op het veld om een kegel te zetten.',goal:'Tik op het veld om een doeltje te zetten.',pass:'Sleep met je vinger van waar de pass vertrekt naar waar hij aankomt.',run:'Sleep met je vinger van de speler naar waar hij naartoe loopt.',gum:'Tik op iets om het weg te halen.'};
 
 /* ---------- drawing ---------- */
 function fieldSVG(k){
@@ -313,7 +291,7 @@ function itemSVG(it,u,sel,op){
   const hd=(h,cx,cy)=>`<circle data-h="${h}" cx="${cx}" cy="${cy}" r="${u*.7}" fill="#ffe14d" stroke="#12201a" stroke-width="${u*.1}"/>`;
   switch(it.t){
     case'p':{const[f,c]=TEAM[it.team]||TEAM.a,r=u*.95;s=`<circle cx="${x}" cy="${y+u*.14}" r="${r}" fill="rgba(0,0,0,.28)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#fff" stroke-width="${u*.14}"/><text x="${x}" y="${y}" dy=".05em" fill="${c}" font-size="${u}" font-weight="700" font-family="Barlow,sans-serif" text-anchor="middle" dominant-baseline="central">${esc(String(it.l??'').slice(0,3))}</text>`;m=ring(u*1.55);break}
-    case'ball':s=`<circle cx="${x}" cy="${y}" r="${u*.45}" fill="#fff" stroke="#12201a" stroke-width="${u*.1}"/><circle cx="${x}" cy="${y}" r="${u*.17}" fill="#12201a"/>`;m=ring(u*1);break;
+    case'ball':s=`<circle cx="${x}" cy="${y}" r="${u*.45}" fill="#fff" stroke="#12201a" stroke-width="${u*.1}"/><circle cx="${x}" cy="${y}" r="${u*.17}" fill="#12201a"/>`;m=ring(u);break;
     case'cone':{const c=u*.75;s=`<polygon points="${x},${y-c} ${x+c*.85},${y+c*.6} ${x-c*.85},${y+c*.6}" fill="#ff8f1f" stroke="#b34d00" stroke-width="${u*.08}"/>`;m=ring(u*1.1);break}
     case'goal':{const gw=u*2.4,gh=u*.9;s=`<g transform="rotate(${num(it.r)} ${x} ${y})"><rect x="${x-gw/2}" y="${y-gh/2}" width="${gw}" height="${gh}" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="${u*.14}"/><path d="M${x-gw/4} ${y-gh/2}V${y+gh/2}M${x} ${y-gh/2}V${y+gh/2}M${x+gw/4} ${y-gh/2}V${y+gh/2}" stroke="#fff" stroke-width="${u*.05}"/></g>`;m=ring(u*1.6);break}
     case'arrow':s=arrowSVG(it,u);m=hd(1,x,y)+hd(2,num(it.x2),num(it.y2));break;
@@ -339,22 +317,22 @@ function thumb(e,fi=0){const k=FIELDS[e.veld]?e.veld:'heel',F=FIELDS[k],u=U(k),f
 
 /* ---------- board ---------- */
 function Board(svg,editable){
-  const B={field:'heel',frames:[{items:[]}],fi:0,sel:null,tool:'move',playing:false,undo:[]};
+  const B={field:'heel',frames:[{items:[]}],fi:0,sel:null,tool:'pa',playing:false,undo:[]};
   svg.innerHTML='<g class="gf"></g><g class="gi"></g>';
   const gf=svg.querySelector('.gf'),gi=svg.querySelector('.gi');
   B.items=()=>B.frames[B.fi].items;
   B.draw=list=>{const u=U(B.field);gi.innerHTML=layer(list||B.items().map(i=>[i,1])).map(([i,o])=>itemSVG(i,u,editable&&!list&&B.sel===i.id,o)).join('')};
   B.setField=k=>{B.field=FIELDS[k]?k:'heel';const F=FIELDS[B.field];svg.setAttribute('viewBox',`-3 -3 ${F.w+6} ${F.h+6}`);svg.style.aspectRatio=`${F.w+6} / ${F.h+6}`;gf.innerHTML=fieldSVG(B.field);B.draw()};
   B.load=e=>{B.stop(true);B.frames=framesOf(e);B.fi=0;B.sel=null;B.undo=[];B.setField(e.veld);B.onFrames&&B.onFrames();B.onSel&&B.onSel()};
-  B.snap=()=>{B.undo.push(JSON.stringify({f:B.frames,i:B.fi}));if(B.undo.length>60)B.undo.shift()};
-  B.doUndo=()=>{const s=B.undo.pop();if(!s)return;const o=JSON.parse(s);B.frames=o.f;B.fi=Math.min(o.i,B.frames.length-1);B.sel=null;B.draw();B.onFrames&&B.onFrames();B.onSel&&B.onSel()};
+  B.snap=()=>{B.undo.push(JSON.stringify({f:B.frames,i:B.fi,v:B.field}));if(B.undo.length>60)B.undo.shift()};
+  B.doUndo=()=>{const s=B.undo.pop();if(!s){toast('Er is niets meer om ongedaan te maken.');return}const o=JSON.parse(s);B.frames=o.f;B.fi=Math.min(o.i,B.frames.length-1);B.sel=null;if(o.v&&o.v!==B.field){B.setField(o.v);B.onField&&B.onField()}else B.draw();B.onFrames&&B.onFrames();B.onSel&&B.onSel()};
   B.select=id=>{B.sel=id;B.draw();B.onSel&&B.onSel()};
   B.find=id=>B.items().find(i=>i.id===id);
   B.delSel=()=>{if(!B.sel)return;B.snap();B.frames[B.fi].items=B.items().filter(i=>i.id!==B.sel);B.select(null)};
   B.go=i=>{if(B.playing)B.stop(true);B.fi=Math.max(0,Math.min(i,B.frames.length-1));B.sel=null;B.draw();B.onFrames&&B.onFrames();B.onSel&&B.onSel()};
   B.addFrame=()=>{B.stop(true);B.snap();B.frames.splice(B.fi+1,0,clone(B.frames[B.fi]));B.go(B.fi+1)};
   B.delFrame=()=>{if(B.frames.length<2)return;B.snap();B.frames.splice(B.fi,1);B.go(B.fi-1)};
-  B.clearFrame=()=>{B.snap();B.frames[B.fi].items=[];B.select(null)};
+  B.clearFrame=()=>{if(!B.items().length)return;B.snap();B.frames[B.fi].items=[];B.select(null)};
   let raf=0;
   B.stop=quiet=>{const was=B.playing;B.playing=false;cancelAnimationFrame(raf);if(was&&!quiet){B.draw();B.onFrames&&B.onFrames()}};
   B.play=()=>{
@@ -383,24 +361,22 @@ function Board(svg,editable){
     try{svg.setPointerCapture(e.pointerId)}catch(x){}
     if(h&&B.sel){B.snap();drag={m:'h',h:h.getAttribute('data-h'),id:B.sel,moved:false};return}
     if(t==='gum'){if(hit){B.snap();B.frames[B.fi].items=B.items().filter(i=>i!==hit);B.select(null)}return}
-    if(t==='pass'||t==='run'||t==='drib'||t==='zone'){B.snap();const it=t==='zone'?{id:uid(),t:'zone',x:p.x,y:p.y,w:0,h:0}:{id:uid(),t:'arrow',k:t,x:p.x,y:p.y,x2:p.x,y2:p.y};B.items().push(it);B.sel=it.id;drag={m:'new',id:it.id,moved:false};B.draw();return}
+    if(t==='pass'||t==='run'){B.snap();const it={id:uid(),t:'arrow',k:t,x:p.x,y:p.y,x2:p.x,y2:p.y};B.items().push(it);B.sel=it.id;drag={m:'new',id:it.id,moved:false};B.draw();return}
     if(hit){B.snap();B.select(hit.id);drag={m:'mv',id:hit.id,px:p.x,py:p.y,moved:false};return}
     if(t==='move'){B.select(null);return}
-    if(t==='text'){B.onText&&B.onText(p);return}
     B.snap();const it=make(t,p);B.items().push(it);B.select(it.id);drag={m:'mv',id:it.id,px:p.x,py:p.y,moved:true};
   });
   svg.addEventListener('pointermove',e=>{
     if(!drag)return;const p=pt(e),it=B.find(drag.id);if(!it)return;
     if(drag.m==='mv'){const dx=p.x-drag.px,dy=p.y-drag.py;if(!drag.moved&&Math.hypot(dx,dy)<U(B.field)*.15)return;drag.moved=true;it.x=num(it.x)+dx;it.y=num(it.y)+dy;if(it.t==='arrow'){it.x2=num(it.x2)+dx;it.y2=num(it.y2)+dy}drag.px=p.x;drag.py=p.y}
-    else if(drag.m==='new'){drag.moved=true;if(it.t==='zone'){it.w=p.x-it.x;it.h=p.y-it.y}else{it.x2=p.x;it.y2=p.y}}
+    else if(drag.m==='new'){drag.moved=true;it.x2=p.x;it.y2=p.y}
     else{drag.moved=true;if(drag.h==='1'){it.x=p.x;it.y=p.y}else if(drag.h==='2'){it.x2=p.x;it.y2=p.y}else{it.w=p.x-it.x;it.h=p.y-it.y}}
     B.draw();
   });
   const norm=it=>{if(it.w<0){it.x+=it.w;it.w=-it.w}if(it.h<0){it.y+=it.h;it.h=-it.h}};
   const end=()=>{
     if(!drag)return;const it=B.find(drag.id),u=U(B.field);
-    if(drag.m==='new'&&it){const small=it.t==='zone'?(Math.abs(it.w)<u||Math.abs(it.h)<u):Math.hypot(it.x2-it.x,it.y2-it.y)<u*1.2;
-      if(small){B.frames[B.fi].items=B.items().filter(i=>i!==it);B.sel=null;B.undo.pop()}else if(it.t==='zone')norm(it)}
+    if(drag.m==='new'&&it){if(Math.hypot(it.x2-it.x,it.y2-it.y)<u*1.2){B.frames[B.fi].items=B.items().filter(i=>i!==it);B.sel=null;B.undo.pop();toast('Sleep met je vinger om een pijl te tekenen.')}}
     else if(!drag.moved)B.undo.pop();
     else if(it&&it.t==='zone')norm(it);
     drag=null;B.draw();B.onSel&&B.onSel();
@@ -411,185 +387,188 @@ function Board(svg,editable){
 function framesBar(B,el,editable){
   const draw=()=>{
     if(!editable&&B.frames.length<2){el.innerHTML='';return}
-    el.innerHTML=`<span class="fl">Stappen</span>${B.frames.map((f,i)=>`<button class="fr${i===B.fi?' on':''}" data-fr="${i}" aria-label="Stap ${i+1}">${i+1}</button>`).join('')}${editable?'<button class="fr add" data-fadd aria-label="Stap toevoegen">+</button>':''}<span class="sp"></span>${editable&&B.frames.length>1&&!B.playing?'<button class="btn sm" data-fdel>Verwijder stap</button>':''}<button class="btn sm pri" data-play${B.frames.length<2?' disabled':''}>${B.playing?ic('stop',18)+' Stop':ic('play',18)+' Afspelen'}</button>`;
+    const chips=B.frames.length>1?`<span class="fl">Beeld</span>${B.frames.map((f,i)=>`<button class="fr${i===B.fi?' on':''}" data-fr="${i}" aria-label="Beeld ${i+1}">${i+1}</button>`).join('')}`:'';
+    el.innerHTML=`${B.frames.length>1?`<button class="btn sm pri" data-play>${B.playing?ic('stop',18)+' Stop':ic('play',18)+' Afspelen'}</button>`:''}${chips}<span class="sp"></span>${editable?`${B.frames.length>1&&!B.playing?'<button class="btn sm" data-fdel>Beeld weg</button>':''}<button class="btn sm" data-fadd>+ Volgend beeld</button>`:''}`;
   };
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.hasAttribute('data-fr'))B.go(+b.getAttribute('data-fr'));else if(b.hasAttribute('data-fadd'))B.addFrame();else if(b.hasAttribute('data-fdel'))B.delFrame();else if(b.hasAttribute('data-play')){B.play();draw()}});
+    if(b.hasAttribute('data-fr'))B.go(+b.getAttribute('data-fr'));else if(b.hasAttribute('data-fadd')){B.addFrame();toast(`Beeld ${B.fi+1}: verschuif nu de spelers en de bal`)}else if(b.hasAttribute('data-fdel'))B.delFrame();else if(b.hasAttribute('data-play')){B.play();draw()}});
   B.onFrames=draw;draw();
 }
 
-/* ---------- state + storage ---------- */
-const SEED={"ex":[{"id":"voorbeeld-rondo","voorbeeld":true,"titel":"Rondo 4 tegen 2","fase":"bb","pr":["pbb3","pov1"],"type":"Rondo","spelers":"4 tegen 2","duur":"12","ruimte":"16 x 16 m","doel":"De bal snel rond laten gaan en de vrije man vinden onder druk.","org":"Vier spelers op de zijden van het vak, twee verdedigers in het midden. Na 10 passes krijgt de ploeg een punt. Wie de bal verliest, gaat in het midden.","coach":"Open lichaamshouding\nKijken voor je de bal krijgt\nBal in de loop spelen\nVerdedigers zetten druk als duo","tags":["opwarming","pressing"],"vids":[],"veld":"zone","cr":1796636990000,"upd":1796636990000,"frames":[{"items":[{"id":"z1","t":"zone","x":12,"y":7,"w":16,"h":16},{"id":"c1","t":"cone","x":12,"y":7},{"id":"c2","t":"cone","x":28,"y":7},{"id":"c3","t":"cone","x":12,"y":23},{"id":"c4","t":"cone","x":28,"y":23},{"id":"a1","t":"p","team":"a","x":20,"y":7,"l":"1"},{"id":"a2","t":"p","team":"a","x":28,"y":15,"l":"2"},{"id":"a3","t":"p","team":"a","x":20,"y":23,"l":"3"},{"id":"a4","t":"p","team":"a","x":12,"y":15,"l":"4"},{"id":"b1","t":"p","team":"b","x":18.5,"y":13,"l":"1"},{"id":"b2","t":"p","team":"b","x":21.5,"y":17,"l":"2"},{"id":"ball","t":"ball","x":20.9,"y":7.8},{"id":"ar1","t":"arrow","k":"pass","x":21.2,"y":8.2,"x2":27,"y2":14},{"id":"rb1","t":"arrow","k":"run","x":19.4,"y":12.6,"x2":23.6,"y2":12.4},{"id":"t1","t":"text","x":20,"y":27.2,"s":"10 passes = 1 punt"}]},{"items":[{"id":"z1","t":"zone","x":12,"y":7,"w":16,"h":16},{"id":"c1","t":"cone","x":12,"y":7},{"id":"c2","t":"cone","x":28,"y":7},{"id":"c3","t":"cone","x":12,"y":23},{"id":"c4","t":"cone","x":28,"y":23},{"id":"a1","t":"p","team":"a","x":20,"y":7,"l":"1"},{"id":"a2","t":"p","team":"a","x":28,"y":15,"l":"2"},{"id":"a3","t":"p","team":"a","x":20,"y":23,"l":"3"},{"id":"a4","t":"p","team":"a","x":12,"y":15,"l":"4"},{"id":"b1","t":"p","team":"b","x":24.2,"y":12.4,"l":"1"},{"id":"b2","t":"p","team":"b","x":21,"y":16,"l":"2"},{"id":"ball","t":"ball","x":27.1,"y":14.3},{"id":"ar2","t":"arrow","k":"pass","x":27,"y":16,"x2":21,"y2":22},{"id":"t1","t":"text","x":20,"y":27.2,"s":"10 passes = 1 punt"}]},{"items":[{"id":"z1","t":"zone","x":12,"y":7,"w":16,"h":16},{"id":"c1","t":"cone","x":12,"y":7},{"id":"c2","t":"cone","x":28,"y":7},{"id":"c3","t":"cone","x":12,"y":23},{"id":"c4","t":"cone","x":28,"y":23},{"id":"a1","t":"p","team":"a","x":20,"y":7,"l":"1"},{"id":"a2","t":"p","team":"a","x":28,"y":15,"l":"2"},{"id":"a3","t":"p","team":"a","x":20,"y":23,"l":"3"},{"id":"a4","t":"p","team":"a","x":12,"y":15,"l":"4"},{"id":"b1","t":"p","team":"b","x":22.6,"y":18.6,"l":"1"},{"id":"b2","t":"p","team":"b","x":18.6,"y":19.4,"l":"2"},{"id":"ball","t":"ball","x":20.7,"y":22.2},{"id":"ar3","t":"arrow","k":"pass","x":19,"y":22,"x2":13,"y2":16},{"id":"t1","t":"text","x":20,"y":27.2,"s":"10 passes = 1 punt"}]},{"items":[{"id":"z1","t":"zone","x":12,"y":7,"w":16,"h":16},{"id":"c1","t":"cone","x":12,"y":7},{"id":"c2","t":"cone","x":28,"y":7},{"id":"c3","t":"cone","x":12,"y":23},{"id":"c4","t":"cone","x":28,"y":23},{"id":"a1","t":"p","team":"a","x":20,"y":7,"l":"1"},{"id":"a2","t":"p","team":"a","x":28,"y":15,"l":"2"},{"id":"a3","t":"p","team":"a","x":20,"y":23,"l":"3"},{"id":"a4","t":"p","team":"a","x":12,"y":15,"l":"4"},{"id":"b1","t":"p","team":"b","x":15.8,"y":17.6,"l":"1"},{"id":"b2","t":"p","team":"b","x":15.6,"y":12.6,"l":"2"},{"id":"ball","t":"ball","x":12.8,"y":15.6},{"id":"t1","t":"text","x":20,"y":27.2,"s":"10 passes = 1 punt"}]}]}],"plan":{"voorbeeld":true,"principes":[{"id":"pbb1","f":"bb","n":"Opbouw van achteruit","u":"Keeper en centrale verdedigers zoeken de vrije man"},{"id":"pbb2","f":"bb","n":"Breedte en diepte","u":"Flankspelers breed, spits diep"},{"id":"pbb3","f":"bb","n":"Driehoeken rond de bal","u":"Altijd twee aanspeelopties voor de balbezitter"},{"id":"pbv1","f":"bv","n":"Compact blok","u":"Kleine afstanden tussen de linies"},{"id":"pbv2","f":"bv","n":"Naar de kant dwingen","u":"Centrum dicht, druk op de buitenkant"},{"id":"pob1","f":"ob","n":"Eerst vooruit kijken","u":"Diepte zoeken binnen 5 seconden"},{"id":"pob2","f":"ob","n":"Bal veiligstellen","u":"Lukt het niet, rustig terug in balbezit komen"},{"id":"pov1","f":"ov","n":"Tegenpressing 5 seconden","u":"Dichtste speler zet direct druk"},{"id":"pov2","f":"ov","n":"Restverdediging","u":"Twee spelers blijven altijd achter de bal"},{"id":"psf1","f":"sf","n":"Hoekschop aanvallend","u":"Zone voor de eerste paal, twee vrije lopers"},{"id":"psf2","f":"sf","n":"Hoekschop verdedigend","u":"Mix van zone en man"}]}};
-const S={db:null,assets:null,mode:'',loaded:false,slow:false,write:true,ex:[],plan:{principes:[]},planVb:false,f:{q:'',fase:'',pr:'',type:''},view:'lib',cur:null,pending:null};
+/* ---------- video store (on this device) ---------- */
+const VS={p:null,
+  open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('trainingsbord-video',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async run(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('v',mode),st=t.objectStore('v'),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  put(id,blob){return this.run('readwrite',s=>s.put(blob,id))},
+  get(id){return this.run('readonly',s=>s.get(id))},
+  del(id){return this.run('readwrite',s=>s.delete(id))}
+};
+const urls=new Map();
+async function vidUrl(id){if(urls.has(id))return urls.get(id);try{const b=await VS.get(id);if(!b)return null;const u=URL.createObjectURL(b);urls.set(id,u);return u}catch(x){return null}}
+async function freeVids(list,exceptId){for(const v of list||[])if(v&&v.d&&!S.ex.some(x=>x.id!==exceptId&&(x.vids||[]).some(w=>w&&w.d===v.d))){try{await VS.del(v.d)}catch(x){}if(urls.has(v.d)){URL.revokeObjectURL(urls.get(v.d));urls.delete(v.d)}}}
+
+/* ---------- data ---------- */
+const SEED={"ex":[{"id":"voorbeeld-rondo","voorbeeld":true,"titel":"Rondo 4 tegen 2","fase":"bb","pr":["pbb3","pov1"],"spelers":"4 tegen 2","duur":"12","org":"Vier spelers op de zijden van het vak, twee verdedigers in het midden. De buitenspelers houden de bal rond. Na 10 passes krijgt de ploeg een punt. Wie de bal verliest, gaat in het midden.","coach":"Open lichaamshouding\nKijken voor je de bal krijgt\nBal in de loop spelen\nVerdedigers zetten druk als duo","vids":[],"veld":"zone","cr":1796636990000,"upd":1796636990000,"frames":[]}],"plan":{"voorbeeld":true,"principes":[{"id":"pbb1","f":"bb","n":"Opbouw van achteruit","u":"Keeper en centrale verdedigers zoeken de vrije man"},{"id":"pbb2","f":"bb","n":"Breedte en diepte","u":"Flankspelers breed, spits diep"},{"id":"pbb3","f":"bb","n":"Driehoeken rond de bal","u":"Altijd twee aanspeelopties voor de balbezitter"},{"id":"pbv1","f":"bv","n":"Compact blok","u":"Kleine afstanden tussen de linies"},{"id":"pbv2","f":"bv","n":"Naar de kant dwingen","u":"Centrum dicht, druk op de buitenkant"},{"id":"pob1","f":"ob","n":"Eerst vooruit kijken","u":"Diepte zoeken binnen 5 seconden"},{"id":"pob2","f":"ob","n":"Bal veiligstellen","u":"Lukt het niet, rustig terug in balbezit komen"},{"id":"pov1","f":"ov","n":"Tegenpressing 5 seconden","u":"Dichtste speler zet direct druk"},{"id":"pov2","f":"ov","n":"Restverdediging","u":"Twee spelers blijven altijd achter de bal"},{"id":"psf1","f":"sf","n":"Hoekschop aanvallend","u":"Zone voor de eerste paal, twee vrije lopers"},{"id":"psf2","f":"sf","n":"Hoekschop verdedigend","u":"Mix van zone en man"}]}};
+{const base=[{id:'z1',t:'zone',x:12,y:7,w:16,h:16},{id:'c1',t:'cone',x:12,y:7},{id:'c2',t:'cone',x:28,y:7},{id:'c3',t:'cone',x:12,y:23},{id:'c4',t:'cone',x:28,y:23},{id:'a1',t:'p',team:'a',x:20,y:7,l:'1'},{id:'a2',t:'p',team:'a',x:28,y:15,l:'2'},{id:'a3',t:'p',team:'a',x:20,y:23,l:'3'},{id:'a4',t:'p',team:'a',x:12,y:15,l:'4'}];
+ const fr=(b1,b2,ba,ex)=>({items:[...base,{id:'b1',t:'p',team:'b',x:b1[0],y:b1[1],l:'1'},{id:'b2',t:'p',team:'b',x:b2[0],y:b2[1],l:'2'},{id:'ball',t:'ball',x:ba[0],y:ba[1]},...ex,{id:'t1',t:'text',x:20,y:27.2,s:'10 passes = 1 punt'}]});
+ SEED.ex[0].frames=[fr([18.5,13],[21.5,17],[20.9,7.8],[{id:'ar1',t:'arrow',k:'pass',x:21.2,y:8.2,x2:27,y2:14},{id:'rb1',t:'arrow',k:'run',x:19.4,y:12.6,x2:23.6,y2:12.4}]),fr([24.2,12.4],[21,16],[27.1,14.3],[{id:'ar2',t:'arrow',k:'pass',x:27,y:16,x2:21,y2:22}]),fr([22.6,18.6],[18.6,19.4],[20.7,22.2],[{id:'ar3',t:'arrow',k:'pass',x:19,y:22,x2:13,y2:16}]),fr([15.8,17.6],[15.6,12.6],[12.8,15.6],[])];}
+const S={ex:[],plan:{principes:[]},planVb:false,f:{q:'',fase:'',pr:''},view:'home',cur:null};
 const LK='trainingsbord.v1';
-function loadLocal(){try{const raw=localStorage.getItem(LK);const o=raw===null?clone(SEED):JSON.parse(raw||'{}');S.ex=Array.isArray(o.ex)?o.ex:[];S.plan=o.plan&&Array.isArray(o.plan.principes)?{principes:o.plan.principes}:{principes:[]};S.planVb=!!(o.plan&&o.plan.voorbeeld);if(raw===null)localStorage.setItem(LK,JSON.stringify(o))}catch(x){S.noLocal=true;if(!S.ex.length){S.ex=clone(SEED.ex);S.plan={principes:clone(SEED.plan.principes)};S.planVb=true}}S.loaded=true}
-function saveLocal(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});localStorage.setItem(LK,JSON.stringify({ex:S.ex,plan:S.planVb?{...S.plan,voorbeeld:true}:S.plan}))}catch(x){toast('Opslaan in deze browser lukte niet.')}}
-async function putEx(e){if(S.db)return S.db.collection('oefeningen').doc(e.id).set(e);const i=S.ex.findIndex(x=>x.id===e.id);if(i>=0)S.ex[i]=e;else S.ex.push(e);saveLocal();renderAll()}
-async function rmEx(id){if(S.db)return S.db.collection('oefeningen').doc(id).delete();S.ex=S.ex.filter(x=>x.id!==id);saveLocal();renderAll()}
-async function putPlan(pr){const p={principes:pr};if(S.db)return S.db.doc('gameplan/main').set(p);S.plan=p;S.planVb=false;saveLocal();renderAll()}
-async function guard(fn){
-  for(let a=0;a<2;a++){try{await fn();return true}catch(e){const c=e&&e.code;
-    if(c==='unavailable'&&a===0){await sleep(500+Math.random()*700);continue}
-    if(c==='invalid_argument'||c==='not_granted'){S.write=false;renderAll();toast('Je kan dit bord alleen bekijken, niet aanpassen.')}
-    else if(c==='quota_exceeded')toast('De opslag is vol. Verwijder oude oefeningen of video’s.');
-    else toast('Opslaan lukte niet. Probeer het opnieuw.');
-    return false}}
-  return false;
+function load(){
+  try{const raw=localStorage.getItem(LK);const o=raw===null?clone(SEED):JSON.parse(raw||'{}');
+    S.ex=Array.isArray(o.ex)?o.ex.filter(e=>e&&typeof e.id==='string'):[];S.plan={principes:o.plan&&Array.isArray(o.plan.principes)?o.plan.principes.filter(p=>p&&typeof p.id==='string'&&FK[p.f]):[]};S.planVb=!!(o.plan&&o.plan.voorbeeld);
+    if(raw===null)localStorage.setItem(LK,JSON.stringify(o))}
+  catch(x){S.noLocal=true;S.ex=clone(SEED.ex);S.plan={principes:clone(SEED.plan.principes)};S.planVb=true}
 }
-async function freeAssets(vids,exceptId){if(!S.assets)return;for(const v of vids||[])if(v&&v.a&&!S.ex.some(x=>x.id!==exceptId&&(x.vids||[]).some(w=>w&&w.a===v.a))){try{await S.assets.delete(v.a)}catch(x){}}}
+function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});localStorage.setItem(LK,JSON.stringify({ex:S.ex,plan:S.planVb?{...S.plan,voorbeeld:true}:S.plan}));return true}catch(x){toast('Opslaan lukte niet. Is je opslag vol?');return false}}
+function putEx(e){const i=S.ex.findIndex(x=>x.id===e.id);if(i>=0)S.ex[i]=e;else S.ex.push(e);return persist()}
+function rmEx(id){S.ex=S.ex.filter(x=>x.id!==id);return persist()}
+function putPlan(pr){S.plan={principes:pr};S.planVb=false;persist();renderAll()}
 
 /* ---------- ui helpers ---------- */
-let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3400)}
-function ask({title,text='',fields=[],ok='OK',danger=false}){
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3200)}
+function ask({title,text='',fields=[],ok='OK',danger=false,extra=''}){
   return new Promise(res=>{
-    const m=$('#modal'),okb=$('#m-ok'),cb=$('#m-c');
+    const m=$('#modal'),okb=$('#m-ok'),cb=$('#m-c'),xb=$('#m-x');
     $('#m-t').textContent=title;$('#m-p').textContent=text;$('#m-p').hidden=!text;
-    $('#m-f').innerHTML=fields.map((f,i)=>`<label for="mf${i}">${esc(f.label)}</label>${f.area?`<textarea id="mf${i}" rows="6"></textarea>`:`<input id="mf${i}" maxlength="${f.max||200}">`}`).join('');
+    $('#m-f').innerHTML=fields.map((f,i)=>`<label for="mf${i}">${esc(f.label)}</label><input id="mf${i}" maxlength="${f.max||200}">`).join('');
     fields.forEach((f,i)=>{$('#mf'+i).value=f.val||''});
-    okb.textContent=ok;okb.className='btn '+(danger?'dngf':'pri');
+    okb.textContent=ok;okb.className='btn '+(danger?'dngf':'pri');xb.textContent=extra;xb.hidden=!extra;
     m.hidden=false;(fields.length?$('#mf0'):okb).focus();
-    const close=v=>{m.hidden=true;okb.onclick=cb.onclick=m.onkeydown=null;res(v)};
+    const close=v=>{m.hidden=true;okb.onclick=cb.onclick=xb.onclick=m.onkeydown=null;res(v)};
     okb.onclick=()=>close(fields.length?fields.map((f,i)=>$('#mf'+i).value.trim()):true);
-    cb.onclick=()=>close(null);
+    cb.onclick=()=>close(null);xb.onclick=()=>close('extra');
     m.onkeydown=e=>{if(e.key==='Escape')close(null);else if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();okb.click()}};
   });
 }
-const prName=id=>{const p=S.plan.principes.find(p=>p.id===id);return p?String(p.n||''):''};
-const faseChip=k=>{const f=FK[k];return f?`<span class="chip"><i class="dot" style="background:var(--${f.k})"></i>${esc(f.s)}</span>`:''};
-const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(x){return'Video'}};
-const ytId=u=>{try{const p=new URL(u),h=p.hostname.replace(/^(www|m)\./,'');let id='';if(h==='youtu.be')id=p.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com')id=p.searchParams.get('v')||(p.pathname.match(/^\/(shorts|embed|live)\/([\w-]{11})/)||[])[2]||'';return /^[\w-]{11}$/.test(id.slice(0,11))?id.slice(0,11):''}catch(x){return''}};
+const prOf=id=>S.plan.principes.find(p=>p.id===id);
+const prName=id=>{const p=prOf(id);return p?String(p.n||''):''};
+const faseChip=k=>{const f=FK[k];return f?`<span class="chip" style="--c:var(--${f.k})"><i class="dot"></i>${esc(f.n)}</span>`:''};
 const okUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/.test(u);
-const okId=a=>typeof a==='string'&&/^[\w.:@+~-]{1,200}$/.test(a);
+const ytId=u=>{try{const p=new URL(u),h=p.hostname.replace(/^(www|m)\./,'');let id='';if(h==='youtu.be')id=p.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com')id=p.searchParams.get('v')||(p.pathname.match(/^\/(shorts|embed|live)\/([\w-]{11})/)||[])[2]||'';id=id.slice(0,11);return /^[\w-]{11}$/.test(id)?id:''}catch(x){return''}};
+const okVid=v=>v&&typeof v==='object'&&((typeof v.d==='string'&&/^[\w-]{1,40}$/.test(v.d))||okUrl(v.u));
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 
-/* ---------- library ---------- */
-function exMatches(e){const f=S.f;
-  if(f.fase&&e.fase!==f.fase)return false;if(f.pr&&!(e.pr||[]).includes(f.pr))return false;if(f.type&&e.type!==f.type)return false;
-  if(f.q){const hay=[e.titel,e.doel,e.org,e.coach,e.type,e.spelers,(e.tags||[]).join(' '),(e.pr||[]).map(prName).join(' '),FK[e.fase]?FK[e.fase].n:''].join(' ').toLowerCase();if(!f.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false}
+/* ---------- home ---------- */
+function matches(e){const f=S.f;
+  if(f.fase&&e.fase!==f.fase)return false;if(f.pr&&!(e.pr||[]).includes(f.pr))return false;
+  if(f.q){const hay=[e.titel,e.doel,e.org,e.coach,e.spelers,(e.pr||[]).map(prName).join(' '),FK[e.fase]?FK[e.fase].n:''].join(' ').toLowerCase();if(!f.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false}
   return true}
-function renderLib(){
-  $('#lf-fase').innerHTML=[{k:'',s:'Alle fasen'},...FASEN].map(f=>`<button class="fc${S.f.fase===f.k?' on':''}" data-ff="${f.k}">${f.k?`<i class="dot" style="background:var(--${f.k})"></i>`:''}${esc(f.s)}</button>`).join('');
-  if(S.f.pr&&!S.plan.principes.some(p=>p.id===S.f.pr))S.f.pr='';
-  const prs=S.plan.principes.filter(p=>!S.f.fase||p.f===S.f.fase||p.id===S.f.pr);
-  $('#lf-pr').innerHTML='<option value="">Alle principes</option>'+prs.map(p=>`<option value="${esc(p.id)}"${S.f.pr===p.id?' selected':''}>${esc(p.n)}</option>`).join('');
-  $('#lf-type').value=S.f.type;
-  const list=S.ex.filter(exMatches).sort((a,b)=>num(b.upd)-num(a.upd)),g=$('#l-grid'),any=S.f.q||S.f.fase||S.f.pr||S.f.type;
-  $('#l-count').textContent=!S.loaded?(S.slow?'De oefeningen zijn nog niet bereikbaar.':'Laden…'):any?`${list.length} van ${S.ex.length} oefeningen`:`${S.ex.length} oefening${S.ex.length===1?'':'en'}`;
-  if(!S.loaded){g.innerHTML='';return}
-  if(!S.ex.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Nog geen oefeningen</b>Maak je eerste oefening op het tekenbord.${S.write?'<div style="margin-top:14px"><button class="btn pri" data-new>+ Nieuwe oefening</button></div>':''}</div>`;return}
-  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><b>Niets gevonden</b>Geen oefeningen met deze filters.<div style="margin-top:14px"><button class="btn" data-clearf>Wis filters</button></div></div>';return}
-  g.innerHTML=list.map(e=>{const nf=framesOf(e).length,pn=(e.pr||[]).map(prName).filter(Boolean),nv=(e.vids||[]).length;
-    return `<div class="card" role="button" tabindex="0" data-open="${esc(e.id)}"><div class="th">${thumb(e)}${nf>1?`<span class="badge">${nf} stappen</span>`:''}</div><div class="cb"><div class="row1">${faseChip(e.fase)}${nv?`<span class="chip">${ic('vid',15)} ${nv}</span>`:''}${e.voorbeeld?'<span class="vb">Voorbeeld</span>':''}</div><h3>${esc(e.titel||'Zonder titel')}</h3><p class="meta">${esc([e.type,e.spelers,e.duur?e.duur+' min':''].filter(Boolean).join(' · '))}</p>${pn.length?`<p class="prl">${esc(pn.slice(0,3).join(' · '))}${pn.length>3?' +'+(pn.length-3):''}</p>`:''}</div></div>`}).join('');
+function renderHome(){
+  $('#tiles').innerHTML=[{k:'',n:'Alle oefeningen'},...FASEN].map(f=>{const c=f.k?S.ex.filter(e=>e.fase===f.k).length:S.ex.length;return `<button class="tile${S.f.fase===f.k?' on':''}" data-fase="${f.k}" style="--c:${f.k?`var(--${f.k})`:'var(--deep)'}" aria-pressed="${S.f.fase===f.k}"><span class="tn">${f.k?'<i class="dot"></i>':''}${esc(f.n)}</span><span class="tc">${plural(c,'oefening','oefeningen')}</span></button>`}).join('');
+  if(S.f.pr&&!prOf(S.f.pr))S.f.pr='';
+  const ps=S.f.fase?S.plan.principes.filter(p=>p.f===S.f.fase):[];
+  $('#prf').innerHTML=ps.map(p=>`<button class="pc${S.f.pr===p.id?' on':''}" data-pf="${esc(p.id)}" aria-pressed="${S.f.pr===p.id}">${esc(p.n)}</button>`).join('');
+  $('#prf').hidden=!ps.length;
+  const list=S.ex.filter(matches).sort((a,b)=>num(b.upd)-num(a.upd));
+  const ttl=S.f.pr?prName(S.f.pr):S.f.fase?FK[S.f.fase].n:S.f.q?'Zoekresultaten':'Alle oefeningen';
+  $('#lt').textContent=`${ttl} (${list.length})`;
+  const L=$('#list');
+  if(!S.ex.length)L.innerHTML='<div class="empty" style="grid-column:1/-1"><b>Nog geen oefeningen</b>Tik op Nieuwe oefening om te beginnen.<div style="margin-top:14px"><button class="btn pri" data-new>+ Nieuwe oefening</button></div></div>';
+  else if(!list.length)L.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Geen oefeningen gevonden</b>Er zijn nog geen oefeningen voor deze keuze.<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-clearf>Toon alles</button><button class="btn pri" data-new>+ Nieuwe oefening</button></div></div>`;
+  else L.innerHTML=list.map(e=>{const pn=(e.pr||[]).map(prName).filter(Boolean),nf=framesOf(e).length,nv=(e.vids||[]).filter(okVid).length;
+    return `<button class="card" data-open="${esc(e.id)}"><div class="th">${thumb(e)}</div><div class="ci"><h3>${esc(e.titel||'Zonder naam')}</h3><div class="row1">${faseChip(e.fase)}</div><p>${esc([pn.join(' · '),nf>1?'met beweging':'',nv?plural(nv,'filmpje','filmpjes'):''].filter(Boolean).join(' · '))}</p>${e.voorbeeld?'<span class="vb">Voorbeeld</span>':''}</div></button>`}).join('');
+  $('#foot').textContent=S.noLocal?'Opslaan op dit toestel lukt niet in deze browser. Probeer een andere browser.':'Tip: zet het Trainingsbord op het beginscherm van je gsm, dan werkt het als een app. Op iPhone via Delen en dan Zet op beginscherm.';
 }
 
 /* ---------- detail ---------- */
 const vB=Board($('#v-svg'),false);framesBar(vB,$('#v-frames'),false);
 let vKey='';
-function vidHTML(v){
-  if(!v||typeof v!=='object')return'';
-  if(okId(v.a))return `<figure class="vid"><video controls preload="metadata" playsinline src="/_blob/${esc(v.a)}"></video><figcaption>${esc(v.l||'Filmpje')}</figcaption></figure>`;
-  if(okUrl(v.u)){const y=ytId(v.u),lk=`<a class="vlink" href="${esc(v.u)}" target="_blank" rel="noopener">${ic('vid')}<span data-u="${esc(v.u)}">${esc(v.l||hostOf(v.u))}</span><span class="ext">↗</span></a>`;return y?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(v.l||'Video')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${lk}`:lk}
-  return'';
+async function fillVideos(e){
+  for(const el of $$('#v-body [data-vd]')){const u=await vidUrl(el.getAttribute('data-vd'));
+    if(u){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=u;el.replaceChildren(v)}
+    else el.textContent='Dit filmpje staat op een ander toestel.'}
 }
 function renderView(){
-  const e=S.ex.find(x=>x.id===S.cur)||(S.pending&&S.pending.id===S.cur?S.pending:null);
-  if(!e){if(S.view==='view')show('lib');return}
-  $('#v-t').textContent=e.titel||'Zonder titel';
-  $('#v-chips').innerHTML=faseChip(e.fase)+(e.type?`<span class="chip">${esc(e.type)}</span>`:'')+(e.tags||[]).map(t=>`<span class="chip">#${esc(t)}</span>`).join('')+(e.voorbeeld?'<span class="vb">Voorbeeld</span>':'');
-  const facts=[['Spelers',e.spelers],['Duur',e.duur?e.duur+' min':''],['Ruimte',e.ruimte]].filter(f=>f[1]);
-  $('#v-facts').innerHTML=facts.map(f=>`<div><dt>${f[0]}</dt><dd title="${esc(f[1])}">${esc(f[1])}</dd></div>`).join('');$('#v-facts').hidden=!facts.length;
-  const pn=(e.pr||[]).map(id=>[id,prName(id)]).filter(p=>p[1]),coach=String(e.coach||'').split('\n').map(s=>s.trim()).filter(Boolean),vids=(e.vids||[]).map(vidHTML).filter(Boolean);
-  $('#v-body').innerHTML=(pn.length?`<h2>Principes</h2><div class="prs">${pn.map(p=>`<button class="pc" data-prf="${esc(p[0])}">${esc(p[1])}</button>`).join('')}</div>`:'')+(e.doel?`<h2>Doel</h2><p>${esc(e.doel)}</p>`:'')+(e.org?`<h2>Organisatie</h2><p>${esc(e.org)}</p>`:'')+(coach.length?`<h2>Coachingspunten</h2><ul>${coach.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'')+(vids.length?`<h2>Video's</h2>${vids.join('')}`:'');
-  $('#v-btns').hidden=!S.write;
-  const fr=framesOf(e);$('#v-psteps').innerHTML=fr.length>1?fr.map((f,i)=>`<figure><figcaption>Stap ${i+1}</figcaption>${thumb(e,i)}</figure>`).join(''):'';
+  const e=S.ex.find(x=>x.id===S.cur);if(!e){show('home');return}
+  $('#v-t').textContent=e.titel||'Zonder naam';
+  $('#v-chips').innerHTML=faseChip(e.fase)+(e.pr||[]).map(id=>[id,prName(id)]).filter(p=>p[1]).map(p=>`<button class="pc" data-prgo="${esc(p[0])}" style="min-height:34px;font-size:14px">${esc(p[1])}</button>`).join('')+(e.voorbeeld?'<span class="chip" style="color:var(--acc)">Voorbeeld</span>':'');
+  const facts=[e.spelers,e.duur?e.duur+' minuten':''].filter(Boolean);$('#v-facts').textContent=facts.join(' · ');$('#v-facts').hidden=!facts.length;
+  const coach=String(e.coach||'').split('\n').map(s=>s.trim()).filter(Boolean),vids=(e.vids||[]).filter(okVid);
+  $('#v-body').innerHTML=(e.doel?`<h2>Doel</h2><p>${esc(e.doel)}</p>`:'')+(e.org?`<h2>Uitleg</h2><p>${esc(e.org)}</p>`:'')+(coach.length?`<h2>Coachingspunten</h2><ul>${coach.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'')+(vids.length?`<h2>${vids.length>1?'Filmpjes':'Filmpje'}</h2>`+vids.map(v=>{if(v.d)return `<figure class="vid"><div data-vd="${esc(v.d)}" class="mute">Filmpje laden…</div>${v.l?`<figcaption>${esc(v.l)}</figcaption>`:''}</figure>`;const y=ytId(v.u);return (y?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(v.l||'Filmpje')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:'')+`<a class="vlink" href="${esc(v.u)}" target="_blank" rel="noopener">${ic('vid',20)}${esc(v.l||(y?'Bekijk op YouTube':'Bekijk filmpje'))} ↗</a>`}).join(''):'');
+  const fr=framesOf(e);$('#v-psteps').innerHTML=fr.length>1?fr.map((f,i)=>`<figure><figcaption>Beeld ${i+1}</figcaption>${thumb(e,i)}</figure>`).join(''):'';
   const key=e.id+':'+num(e.upd);if(key!==vKey){vKey=key;vB.load(e)}
+  fillVideos(e);
 }
 function openView(id){S.cur=id;vKey='';show('view');renderView()}
 
 /* ---------- editor ---------- */
 const eB=Board($('#e-svg'),true);framesBar(eB,$('#e-frames'),true);
 let ed=null,edStart='';
-$('#e-tools').innerHTML=TOOLS.map(([k,n])=>`<button class="tool${k==='move'?' on':''}" data-tool="${k}" aria-pressed="${k==='move'}">${ic(k)}<span>${n}</span></button>`).join('');
-$('#f-fase').innerHTML=FASEN.map(f=>`<option value="${f.k}">${esc(f.n)}</option>`).join('');
-$('#f-type').innerHTML=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
-$('#lf-type').innerHTML='<option value="">Alle soorten</option>'+TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
-function setTool(k){eB.tool=k;$$('#e-tools .tool').forEach(b=>{const on=b.getAttribute('data-tool')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('#e-tools').innerHTML=TOOLS.map(([k,n])=>`<button class="tool" data-tool="${k}" aria-pressed="false">${ic(k,26)}<span>${n}</span></button>`).join('');
+function setTool(k){eB.tool=k;eB.select(null);$$('#e-tools .tool').forEach(b=>{const on=b.getAttribute('data-tool')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#e-hint').textContent=HINTS[k]}
 $('#e-tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.getAttribute('data-tool'))});
 $('#e-undo').onclick=()=>eB.doUndo();
 $('#e-clear').onclick=()=>eB.clearFrame();
-$('#e-veld').onchange=e=>{eB.snap();eB.setField(e.target.value)};
-eB.onText=async p=>{const v=await ask({title:'Tekst op het veld',fields:[{label:'Tekst',max:60}],ok:'Plaatsen'});if(v&&v[0]){eB.snap();const it={id:uid(),t:'text',x:p.x,y:p.y,s:v[0]};eB.items().push(it);eB.select(it.id)}};
+const setVeldBtns=()=>$$('#e-veld button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-veld')===eB.field));
+$('#e-veld').addEventListener('click',e=>{const b=e.target.closest('[data-veld]');if(!b||b.getAttribute('data-veld')===eB.field)return;eB.snap();eB.setField(b.getAttribute('data-veld'));setVeldBtns()});
+eB.onField=setVeldBtns;
 eB.onSel=()=>{
   const it=eB.sel&&eB.find(eB.sel),bar=$('#selbar');
   if(!it){bar.hidden=true;bar.innerHTML='';return}
-  const nm={p:'Speler',ball:'Bal',cone:'Kegel',goal:'Doeltje',arrow:'Pijl',zone:'Zone',text:'Tekst'}[it.t]||'Item',lab=it.t==='p'||it.t==='text';
+  const nm={p:'Speler',ball:'Bal',cone:'Kegel',goal:'Doeltje',arrow:'Pijl',zone:'Zone',text:'Tekst'}[it.t]||'Item';
   bar.hidden=false;
-  bar.innerHTML=`<span class="sn">${nm}</span>${lab?`<label class="inl">${it.t==='p'?'Nummer':'Tekst'} <input id="s-l" maxlength="${it.t==='p'?3:60}"></label>`:''}${it.t==='goal'?'<button class="btn sm" id="s-rot">Draai</button>':''}<span class="sp"></span><button class="btn sm dng" id="s-del">Verwijder</button>`;
-  if(lab){const inp=$('#s-l'),key=it.t==='p'?'l':'s';inp.value=it[key]||'';inp.onfocus=()=>eB.snap();inp.oninput=()=>{for(const f of eB.frames)for(const i of f.items)if(i.id===it.id)i[key]=inp.value;eB.draw()}}
+  bar.innerHTML=`<span class="sn">${nm} gekozen</span>${it.t==='p'?'<label class="inl">Nummer <input id="s-l" maxlength="3" inputmode="numeric"></label>':''}${it.t==='goal'?'<button class="btn sm" id="s-rot">Draaien</button>':''}<span class="sp"></span><button class="btn sm dng" id="s-del">Weghalen</button>`;
+  if(it.t==='p'){const inp=$('#s-l');inp.value=it.l||'';inp.onfocus=()=>eB.snap();inp.oninput=()=>{for(const f of eB.frames)for(const i of f.items)if(i.id===it.id)i.l=inp.value;eB.draw()}}
   if(it.t==='goal')$('#s-rot').onclick=()=>{eB.snap();it.r=(num(it.r)+90)%360;eB.draw()};
   $('#s-del').onclick=()=>eB.delSel();
 };
+function renderEdFase(){$('#f-fase').innerHTML=FASEN.map(f=>`<button type="button" class="fb${ed.fase===f.k?' on':''}" data-fk="${f.k}" role="radio" aria-checked="${ed.fase===f.k}" style="--c:var(--${f.k})"><i class="dot"></i>${esc(f.n)}</button>`).join('')}
 function renderEdPr(){
-  if(!ed)return;const fase=$('#f-fase').value,ps=[...S.plan.principes].sort((a,b)=>(a.f===fase?0:1)-(b.f===fase?0:1));
-  $('#f-pr').innerHTML=ps.length?ps.map(p=>`<button type="button" class="pc${ed.pr.includes(p.id)?' on':''}" data-pr="${esc(p.id)}" aria-pressed="${ed.pr.includes(p.id)}"><i class="dot" style="background:var(--${FK[p.f]?p.f:'sf'})"></i>${esc(p.n)}</button>`).join(''):'<span class="hint" style="margin:0">Nog geen principes. Voeg ze toe bij Gameplan.</span>';
+  if(!ed)return;const ps=S.plan.principes.filter(p=>p.f===ed.fase||ed.pr.includes(p.id));
+  $('#f-pr').innerHTML=ps.length?ps.map(p=>`<button type="button" class="pc${ed.pr.includes(p.id)?' on':''}" data-pr="${esc(p.id)}" aria-pressed="${ed.pr.includes(p.id)}">${ed.pr.includes(p.id)?'✓ ':''}${esc(p.n)}</button>`).join(''):'<span class="small" style="margin:0">Nog geen principes voor deze fase. Je kan ze toevoegen bij Gameplan.</span>';
 }
+$('#f-fase').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;ed.fase=b.getAttribute('data-fk');renderEdFase();renderEdPr()});
 $('#f-pr').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;const id=b.getAttribute('data-pr');ed.pr=ed.pr.includes(id)?ed.pr.filter(x=>x!==id):[...ed.pr,id];renderEdPr()});
-$('#f-fase').onchange=renderEdPr;
 function renderEdVids(){
-  $('#f-vids').innerHTML=ed.vids.map((v,i)=>`<div class="vrow">${ic('vid',18)}<span>${esc(v.l||(v.u?hostOf(v.u):'Filmpje'))}${v.a?' (eigen filmpje)':''}</span><button class="ic" data-vdel="${i}" aria-label="Verwijder video">${ic('trash',18)}</button></div>`).join('');
-  $('#f-upw').hidden=!S.assets;
+  $('#f-vids').innerHTML=ed.vids.map((v,i)=>`<div class="vrow">${ic('vid',22)}<span>${esc(v.l||(v.d?'Filmpje':'YouTube-filmpje'))}</span><button class="ic" data-vdel="${i}" aria-label="Filmpje weghalen">${ic('trash',20)}</button></div>`).join('');
 }
-$('#f-vids').addEventListener('click',e=>{const b=e.target.closest('[data-vdel]');if(!b)return;const v=ed.vids.splice(+b.getAttribute('data-vdel'),1)[0];if(v&&v.a)ed.rmA.push(v);renderEdVids()});
-$('#f-vadd').onclick=()=>{const u=$('#f-vu').value.trim(),l=$('#f-vl').value.trim();if(!okUrl(u)){toast('Plak een volledige link die begint met https://');$('#f-vu').focus();return}ed.vids.push({u,l});$('#f-vu').value=$('#f-vl').value='';renderEdVids()};
-$('#f-up').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||!S.assets)return;
-  if(file.size>20*1024*1024){toast('Max 20 MB. Zet langere video’s op YouTube als niet vermeld en plak de link.');return}
-  $('#up-st').textContent='Uploaden…';
-  try{const r=await S.assets.upload(file);ed.vids.push({a:r.id,l:file.name.replace(/\.[^.]+$/,'').slice(0,60)});renderEdVids();$('#up-st').textContent=''}
-  catch(x){$('#up-st').textContent='';toast('Uploaden lukte niet.')}};
-function collect(){return{...ed,titel:$('#f-titel').value.trim(),fase:$('#f-fase').value,type:$('#f-type').value,spelers:$('#f-spelers').value.trim(),duur:$('#f-duur').value.trim(),ruimte:$('#f-ruimte').value.trim(),doel:$('#f-doel').value.trim(),org:$('#f-org').value.trim(),coach:$('#f-coach').value.trim(),tags:$('#f-tags').value.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean).slice(0,20),pr:[...ed.pr],vids:clone(ed.vids),veld:eB.field,frames:clone(eB.frames)}}
-const sig=()=>{const c=collect();delete c.rmA;return JSON.stringify(c)};
+$('#f-vids').addEventListener('click',e=>{const b=e.target.closest('[data-vdel]');if(!b)return;const v=ed.vids.splice(+b.getAttribute('data-vdel'),1)[0];if(v&&v.d)ed.rmV.push(v);renderEdVids()});
+$('#f-ytadd').onclick=()=>{const u=$('#f-yt').value.trim();if(!okUrl(u)){toast('Plak een volledige link, die begint met https://');$('#f-yt').focus();return}ed.vids.push({u,l:ytId(u)?'YouTube-filmpje':'Filmpje (link)'});$('#f-yt').value='';renderEdVids()};
+$('#f-up').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(!/^video\//.test(file.type)&&!/\.(mp4|mov|m4v|webm)$/i.test(file.name)){toast('Kies een filmpje.');return}
+  if(file.size>400*1024*1024){toast('Dit filmpje is te groot (meer dan 400 MB). Kort het eerst in op je gsm.');return}
+  const st=$('#up-st'),old=st.textContent;st.textContent='Filmpje bewaren…';
+  try{const id='v'+uid();await VS.put(id,file);ed.vids.push({d:id,l:file.name.replace(/\.[^.]+$/,'').slice(0,60)});ed.newV.push(id);renderEdVids();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});toast('Filmpje toegevoegd')}
+  catch(x){toast('Het filmpje kon niet bewaard worden. Is je opslag vol?')}
+  st.textContent=old};
+function collect(){return{...ed,titel:$('#f-titel').value.trim(),org:$('#f-org').value.trim(),coach:$('#f-coach').value.trim(),spelers:$('#f-spelers').value.trim(),duur:$('#f-duur').value.trim(),pr:[...ed.pr],vids:clone(ed.vids),veld:eB.field,frames:clone(eB.frames)}}
+const sig=()=>{const c=collect();delete c.rmV;delete c.newV;return JSON.stringify(c)};
 function openEditor(src){
-  const e=src?clone(src):{id:uid(),titel:'',fase:S.f.fase||'bb',pr:S.f.pr?[S.f.pr]:[],type:'Positiespel',spelers:'',duur:'',ruimte:'',doel:'',org:'',coach:'',tags:[],vids:[],veld:'heel',frames:[{items:[]}]};
-  ed={...e,pr:Array.isArray(e.pr)?e.pr.filter(x=>typeof x==='string'):[],vids:Array.isArray(e.vids)?e.vids.filter(v=>v&&(okUrl(v.u)||okId(v.a))):[],rmA:[]};
-  $('#f-titel').value=e.titel||'';$('#f-fase').value=FK[e.fase]?e.fase:'bb';$('#f-type').value=TYPES.includes(e.type)?e.type:'Positiespel';
-  for(const k of['spelers','duur','ruimte','doel','org','coach'])$('#f-'+k).value=e[k]||'';
-  $('#f-tags').value=(e.tags||[]).join(', ');$('#e-veld').value=FIELDS[e.veld]?e.veld:'heel';
-  setTool('move');show('edit');eB.load(e);renderEdPr();renderEdVids();edStart=sig();
-  if(!e.titel)$('#f-titel').focus();
+  const e=src?clone(src):{id:uid(),titel:'',fase:S.f.fase||'bb',pr:S.f.pr?[S.f.pr]:[],spelers:'',duur:'',org:'',coach:'',vids:[],veld:'heel',frames:[{items:[]}]};
+  if(!FK[e.fase])e.fase='bb';
+  ed={...e,pr:Array.isArray(e.pr)?e.pr.filter(x=>typeof x==='string'):[],vids:Array.isArray(e.vids)?e.vids.filter(okVid):[],rmV:[],newV:[]};
+  if(e.doel&&!e.org){ed.org=e.doel;delete ed.doel}
+  $('#e-h').textContent=src?'Oefening aanpassen':'Nieuwe oefening';
+  $('#f-titel').value=ed.titel||'';for(const k of['org','coach','spelers','duur'])$('#f-'+k).value=ed[k]||'';$('#f-yt').value='';
+  show('edit');eB.load(e);setVeldBtns();setTool(src?'move':'pa');renderEdFase();renderEdPr();renderEdVids();edStart=sig();
 }
 const dirty=()=>S.view==='edit'&&ed&&sig()!==edStart;
-async function leave(next){if(dirty()){const ok=await ask({title:'Niet opgeslagen',text:'Je wijzigingen aan deze oefening gaan verloren.',ok:'Toch verlaten',danger:true});if(!ok)return}next()}
-$('#e-cancel').onclick=()=>leave(()=>{const id=ed&&ed.id;ed=null;if(id&&S.ex.some(x=>x.id===id))openView(id);else show('lib')});
+async function leave(next){if(dirty()){const ok=await ask({title:'Niet opgeslagen',text:'Wat je net veranderd hebt, gaat verloren.',ok:'Toch weggaan',danger:true});if(!ok)return}if(S.view==='edit'&&ed){for(const id of ed.newV)try{await VS.del(id)}catch(x){}ed=null}next()}
+$('#e-cancel').onclick=()=>{const id=ed&&ed.id;leave(()=>{if(id&&S.ex.some(x=>x.id===id))openView(id);else show('home')})};
 $('#e-save').onclick=async()=>{
-  const e=collect();if(!e.titel){$('#f-titel').focus();toast('Geef de oefening een naam.');return}
-  const rm=e.rmA;delete e.rmA;delete e.voorbeeld;e.upd=Date.now();e.cr=num(e.cr)||e.upd;
-  if(JSON.stringify(e).length>240000){toast('Deze oefening is te groot. Gebruik minder stappen.');return}
-  $('#e-save').disabled=true;S.pending=e;const ok=await guard(()=>putEx(e));$('#e-save').disabled=false;
-  if(!ok)return;
-  await freeAssets(rm.filter(v=>!e.vids.some(w=>w.a===v.a)),e.id);
-  ed=null;openView(e.id);toast('Oefening opgeslagen');
+  const e=collect();if(!e.titel){$('#f-titel').focus();$('#f-titel').scrollIntoView({block:'center'});toast('Geef de oefening eerst een naam.');return}
+  const rm=e.rmV;delete e.rmV;delete e.newV;delete e.voorbeeld;e.upd=Date.now();e.cr=num(e.cr)||e.upd;
+  if(!putEx(e))return;
+  await freeVids(rm.filter(v=>!e.vids.some(w=>w.d===v.d)),e.id);
+  ed=null;S.f={q:'',fase:'',pr:''};$('#q').value='';renderAll();openView(e.id);toast('Oefening opgeslagen');
 };
 
 /* ---------- gameplan ---------- */
 function renderPlan(){
-  const keep={};$$('#plan form[data-add]').forEach(f=>{keep[f.getAttribute('data-add')]=f.querySelector('input').value});
-  const foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('form[data-add]');const fk=foc&&foc.getAttribute('data-add');
   $('#p-note').hidden=!S.planVb;
-  $('#plan').innerHTML=FASEN.map(f=>{const ps=S.plan.principes.filter(p=>p.f===f.k),ne=S.ex.filter(e=>e.fase===f.k).length;
-    return `<section class="ph"><header><i class="dot big" style="background:var(--${f.k})"></i><h2>${esc(f.n)}</h2><button class="lnk" data-faf="${f.k}">${ne} oef.</button></header><ul>${ps.map(p=>{const c=S.ex.filter(e=>(e.pr||[]).includes(p.id)).length;
-      return `<li><div class="pt"><b>${esc(p.n)}</b>${p.u?`<span>${esc(p.u)}</span>`:''}</div><div class="pa"><button class="lnk" data-prf="${esc(p.id)}">${c} oefening${c===1?'':'en'}</button>${S.write?`<button class="ic" data-pre="${esc(p.id)}" aria-label="Bewerk principe">${ic('edit',18)}</button><button class="ic" data-prd="${esc(p.id)}" aria-label="Verwijder principe">${ic('trash',18)}</button>`:''}</div></li>`}).join('')||'<li class="none">Nog geen principes.</li>'}</ul>${S.write?`<form class="add" data-add="${f.k}"><input placeholder="Nieuw principe…" maxlength="120" aria-label="Nieuw principe voor ${esc(f.n)}"><button class="btn">Toevoegen</button></form>`:''}</section>`}).join('');
-  $$('#plan form[data-add]').forEach(f=>{const k=f.getAttribute('data-add');if(keep[k])f.querySelector('input').value=keep[k];if(k===fk)f.querySelector('input').focus()});
-  $('#b-imp').hidden=!S.write;
+  $('#plan').innerHTML=FASEN.map(f=>{const ps=S.plan.principes.filter(p=>p.f===f.k);
+    return `<section class="ph" style="--c:var(--${f.k})"><header><i class="dot"></i><h2>${esc(f.n)}</h2></header><ul>${ps.map(p=>{const c=S.ex.filter(e=>(e.pr||[]).includes(p.id)).length;
+      return `<li><div class="pt"><b>${esc(p.n)}</b>${p.u?`<span>${esc(p.u)}</span>`:''}</div><button class="lnk" data-prgo="${esc(p.id)}">${plural(c,'oefening','oefeningen')}</button><button class="ic" data-pre="${esc(p.id)}" aria-label="Aanpassen">${ic('edit',20)}</button></li>`}).join('')||'<li class="none">Nog geen principes.</li>'}</ul><button class="btn sm" data-padd="${f.k}">+ Principe toevoegen</button></section>`}).join('');
 }
-$('#plan').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.closest('form[data-add]');if(!f)return;const inp=f.querySelector('input'),n=inp.value.trim();if(!n)return;
-  const pr=[...S.plan.principes,{id:uid(),f:f.getAttribute('data-add'),n,u:''}];inp.value='';if(!await guard(()=>putPlan(pr)))inp.value=n});
 $('#plan').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-pre')){const id=b.getAttribute('data-pre'),p=S.plan.principes.find(x=>x.id===id);if(!p)return;
-    const v=await ask({title:'Principe aanpassen',fields:[{label:'Naam',val:p.n,max:120},{label:'Uitleg (optioneel)',val:p.u,max:300}],ok:'Bewaren'});
-    if(v&&v[0])await guard(()=>putPlan(S.plan.principes.map(x=>x.id===id?{...x,n:v[0],u:v[1]}:x)))}
-  else if(b.hasAttribute('data-prd')){const id=b.getAttribute('data-prd'),p=S.plan.principes.find(x=>x.id===id);if(!p)return;
-    const ok=await ask({title:'Principe verwijderen?',text:`"${p.n}" verdwijnt uit je gameplan. De oefeningen zelf blijven bestaan.`,ok:'Verwijderen',danger:true});
-    if(ok)await guard(()=>putPlan(S.plan.principes.filter(x=>x.id!==id)))}
+  if(b.hasAttribute('data-padd')){const f=b.getAttribute('data-padd');const v=await ask({title:'Nieuw principe',text:FK[f].n,fields:[{label:'Naam',max:120},{label:'Korte uitleg (niet verplicht)',max:300}],ok:'Toevoegen'});
+    if(v&&v[0])putPlan([...S.plan.principes,{id:uid(),f,n:v[0],u:v[1]}])}
+  else if(b.hasAttribute('data-pre')){const id=b.getAttribute('data-pre'),p=prOf(id);if(!p)return;
+    const v=await ask({title:'Principe aanpassen',fields:[{label:'Naam',val:p.n,max:120},{label:'Korte uitleg (niet verplicht)',val:p.u,max:300}],ok:'Bewaren',extra:'Verwijderen'});
+    if(v==='extra'){const ok=await ask({title:'Principe verwijderen?',text:`"${p.n}" verdwijnt uit je gameplan. Je oefeningen blijven bestaan.`,ok:'Verwijderen',danger:true});if(ok)putPlan(S.plan.principes.filter(x=>x.id!==id))}
+    else if(v&&v[0])putPlan(S.plan.principes.map(x=>x.id===id?{...x,n:v[0],u:v[1]}:x))}
 });
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 $('#b-dl').onclick=()=>{try{const blob=new Blob([JSON.stringify({app:'trainingsbord',v:1,datum:today(),ex:S.ex,plan:S.plan})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`trainingsbord-backup-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Back-up gedownload')}catch(x){toast('Downloaden lukte niet.')}};
@@ -597,67 +576,46 @@ $('#b-file').onchange=async ev=>{
   const file=ev.target.files[0];ev.target.value='';if(!file)return;
   let o;try{o=JSON.parse(await file.text())}catch(x){toast('Dit is geen geldige back-up.');return}
   const exs=Array.isArray(o.ex)?o.ex.filter(e=>e&&typeof e.id==='string'&&/^[\w-]{1,60}$/.test(e.id)):[];
-  const ok=await ask({title:'Back-up terugzetten?',text:`${exs.length} oefening${exs.length===1?'':'en'} uit ${file.name}. Oefeningen die al bestaan worden overschreven.`,ok:'Terugzetten'});if(!ok)return;
-  let n=0;for(const e of exs){delete e.voorbeeld;if(await guard(()=>putEx(e)))n++;else break}
-  if(o.plan&&Array.isArray(o.plan.principes))await guard(()=>putPlan(o.plan.principes.filter(p=>p&&typeof p.id==='string'&&FK[p.f]).map(p=>({id:p.id,f:p.f,n:String(p.n||''),u:String(p.u||'')}))));
-  toast(`${n} oefening${n===1?'':'en'} teruggezet`);
+  const ok=await ask({title:'Back-up terugzetten?',text:`${plural(exs.length,'oefening','oefeningen')} uit ${file.name}. Oefeningen die al bestaan worden vervangen.`,ok:'Terugzetten'});if(!ok)return;
+  for(const e of exs){delete e.voorbeeld;const i=S.ex.findIndex(x=>x.id===e.id);if(i>=0)S.ex[i]=e;else S.ex.push(e)}
+  if(o.plan&&Array.isArray(o.plan.principes)){S.plan={principes:o.plan.principes.filter(p=>p&&typeof p.id==='string'&&FK[p.f]).map(p=>({id:p.id,f:p.f,n:String(p.n||''),u:String(p.u||'')}))};S.planVb=false}
+  persist();renderAll();toast(`${plural(exs.length,'oefening','oefeningen')} teruggezet`);
 };
 
 /* ---------- nav ---------- */
 function show(v){
   if(v!=='view')vB.stop(true);if(v!=='edit')eB.stop(true);
-  S.view=v;for(const k of['lib','edit','view','plan'])$('#v-'+k).hidden=k!==v;
-  $$('.tab[data-tab]').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===v||(v==='view'&&b.getAttribute('data-tab')==='lib')));
+  S.view=v;for(const k of['home','edit','view','plan'])$('#v-'+k).hidden=k!==v;
+  document.body.classList.toggle('editing',v==='edit');
+  $$('.nv[data-go]').forEach(b=>b.classList.toggle('on',b.getAttribute('data-go')===v||(v==='view'&&b.getAttribute('data-go')==='home')));
+  $('.nv.add').classList.toggle('on',v==='edit');
   window.scrollTo(0,0);
 }
-function renderAll(){
-  renderLib();renderPlan();
-  $('#t-new').hidden=!S.write;
-  if(S.view==='view')renderView();
-  if(S.view==='edit')renderEdPr();
-  $('#l-foot').textContent=(S.mode==='db'?'Oefeningen worden online bewaard.':S.mode==='local'?(S.noLocal?'Opslaan in deze browser lukt niet. Gebruik Kopieer back-up bij Gameplan.':'Je oefeningen worden op dit toestel bewaard. Download af en toe een back-up bij Gameplan. Tip: zet het Trainingsbord op je beginscherm, dan werkt het als een app.'):'')+(S.write?'':' Je bekijkt dit bord, aanpassen kan alleen met bewerkrechten.');
-}
+function renderAll(){renderHome();renderPlan();if(S.view==='edit')renderEdPr()}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-new],[data-open],[data-ff],[data-prf],[data-faf],[data-clearf]');if(!t)return;
-  if(t.hasAttribute('data-tab')){const v=t.getAttribute('data-tab');leave(()=>{ed=null;show(v);renderAll()})}
-  else if(t.hasAttribute('data-new')){if(S.view==='edit'&&!dirty()&&ed&&!S.ex.some(x=>x.id===ed.id))return;leave(()=>openEditor(null))}
+  const t=e.target.closest('[data-go],[data-new],[data-open],[data-fase],[data-pf],[data-prgo],[data-clearf]');if(!t)return;
+  if(t.hasAttribute('data-go')){const v=t.getAttribute('data-go');leave(()=>{show(v);renderAll()})}
+  else if(t.hasAttribute('data-new')){if(S.view==='edit'&&ed&&!dirty()&&!S.ex.some(x=>x.id===ed.id))return;leave(()=>openEditor(null))}
   else if(t.hasAttribute('data-open'))openView(t.getAttribute('data-open'));
-  else if(t.hasAttribute('data-ff')){S.f.fase=t.getAttribute('data-ff');if(S.f.fase&&S.f.pr&&prName(S.f.pr)&&S.plan.principes.find(p=>p.id===S.f.pr).f!==S.f.fase)S.f.pr='';renderLib()}
-  else if(t.hasAttribute('data-prf')){const p=S.plan.principes.find(x=>x.id===t.getAttribute('data-prf'));S.f={q:'',fase:p?p.f:'',pr:p?p.id:'',type:''};$('#lf-q').value='';show('lib');renderLib()}
-  else if(t.hasAttribute('data-faf')){S.f={q:'',fase:t.getAttribute('data-faf'),pr:'',type:''};$('#lf-q').value='';show('lib');renderLib()}
-  else if(t.hasAttribute('data-clearf')){S.f={q:'',fase:'',pr:'',type:''};$('#lf-q').value='';renderLib()}
+  else if(t.hasAttribute('data-fase')){const k=t.getAttribute('data-fase');S.f.fase=S.f.fase===k?'':k;S.f.pr='';renderHome()}
+  else if(t.hasAttribute('data-pf')){const id=t.getAttribute('data-pf');S.f.pr=S.f.pr===id?'':id;renderHome()}
+  else if(t.hasAttribute('data-prgo')){const p=prOf(t.getAttribute('data-prgo'));S.f={q:'',fase:p?p.f:'',pr:p?p.id:''};$('#q').value='';leave(()=>{show('home');renderAll()})}
+  else if(t.hasAttribute('data-clearf')){S.f={q:'',fase:'',pr:''};$('#q').value='';renderHome()}
 });
-$('#l-grid').addEventListener('keydown',e=>{const c=e.target.closest('[data-open]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openView(c.getAttribute('data-open'))}});
-let qt;$('#lf-q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.f.q=e.target.value.trim();renderLib()},150)});
-$('#lf-pr').onchange=e=>{S.f.pr=e.target.value;renderLib()};
-$('#lf-type').onchange=e=>{S.f.type=e.target.value;renderLib()};
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.f.q=e.target.value.trim();renderHome()},150)});
 $('#v-bprint').onclick=()=>{try{window.print()}catch(x){toast('Afdrukken lukt niet in deze browser.')}};
 $('#v-bedit').onclick=()=>{const e=S.ex.find(x=>x.id===S.cur);if(e)openEditor(e)};
-$('#v-bdup').onclick=()=>{const e=S.ex.find(x=>x.id===S.cur);if(!e)return;const c=clone(e);c.id=uid();c.titel=(c.titel||'')+' (kopie)';delete c.voorbeeld;delete c.cr;openEditor(c)};
 $('#v-bdel').onclick=async()=>{const e=S.ex.find(x=>x.id===S.cur);if(!e)return;
-  const ok=await ask({title:'Oefening verwijderen?',text:`"${e.titel||'Zonder titel'}" wordt definitief verwijderd${(e.vids||[]).some(v=>v&&v.a)?', samen met de eigen filmpjes':''}.`,ok:'Verwijderen',danger:true});
-  if(!ok)return;if(await guard(()=>rmEx(e.id))){await freeAssets(e.vids,e.id);show('lib');renderAll();toast('Oefening verwijderd')}};
+  const ok=await ask({title:'Oefening verwijderen?',text:`"${e.titel||'Zonder naam'}" wordt definitief verwijderd${(e.vids||[]).some(v=>v&&v.d)?', samen met de filmpjes':''}.`,ok:'Verwijderen',danger:true});
+  if(!ok)return;if(rmEx(e.id)){await freeVids(e.vids,e.id);show('home');renderAll();toast('Oefening verwijderd')}};
 document.addEventListener('keydown',e=>{
   if(S.view!=='edit'||!$('#modal').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();eB.doUndo()}
   else if((e.key==='Delete'||e.key==='Backspace')&&eB.sel){e.preventDefault();eB.delSel()}
 });
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 
-/* ---------- start ---------- */
-async function init(){
-  renderAll();
-  const c=window.claude;
-  const db=c&&typeof c.use==='function'?await c.use('db').catch(()=>null):null;
-  if(!db){S.mode='local';loadLocal();renderAll();return}
-  S.db=db;S.mode='db';renderAll();
-  c.use('user').then(async u=>{if(!u)return;try{if(await u.can('data.write')===false){S.write=false;renderAll()}}catch(x){}}).catch(()=>{});
-  c.use('assets').then(a=>{S.assets=a||null;if(ed)renderEdVids()}).catch(()=>{});
-  let done=false;const tm=setTimeout(()=>{if(!done){S.slow=true;renderAll()}},10000);
-  const fin=()=>{if(!done){done=true;clearTimeout(tm);S.slow=false}};
-  db.collection('oefeningen').onSnapshot(sn=>{S.ex=sn.docs.map(d=>({...d.data(),id:d.id}));S.loaded=true;if(!sn.metadata.fromCache)fin();renderAll()},()=>{fin();S.loaded=true;renderAll();toast('De oefeningen konden niet geladen worden.')});
-  db.doc('gameplan/main').onSnapshot(d=>{const o=d.exists?d.data():null;S.plan={principes:o&&Array.isArray(o.principes)?o.principes.filter(p=>p&&typeof p.id==='string'):[]};S.planVb=!!(o&&o.voorbeeld);renderAll()},()=>{});
-}
-init();
+load();renderAll();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
