@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function validVote(d) {
+      return d.keys().hasOnly(['m', 's', 'u', 'p', 'closes', 'at'])
+        && d.u == request.auth.uid
+        && d.m is string && d.m.size() > 0 && d.m.size() < 40
+        && d.s is string && d.s.size() > 0 && d.s.size() < 40
+        && d.p is list && d.p.size() == 3
+        && d.p[0] is string && d.p[1] is string && d.p[2] is string
+        && d.p[0].size() < 120 && d.p[1].size() < 120 && d.p[2].size() < 120
+        && d.p[0] != d.p[1] && d.p[0] != d.p[2] && d.p[1] != d.p[2]
+        && d.closes is timestamp
+        && d.at == request.time;
+    }
+
+    // Profielen: iedereen mag lezen, alleen jijzelf mag je eigen profiel aanpassen
+    match /users/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'player', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // MVP-stemmen: 1 stem per account per match, alleen zolang het stemmen open is
+    match /votes/{vid} {
+      allow read: if true;
+      allow create: if signedIn()
+        && vid == request.resource.data.m + '_' + request.auth.uid
+        && validVote(request.resource.data)
+        && request.time < request.resource.data.closes
+        && request.resource.data.closes < request.time + duration.value(9, 'd');
+      allow update: if signedIn()
+        && resource.data.u == request.auth.uid
+        && validVote(request.resource.data)
+        && request.resource.data.m == resource.data.m
+        && request.resource.data.closes == resource.data.closes
+        && request.time < resource.data.closes;
+      allow delete: if false;
+    }
+  }
+}

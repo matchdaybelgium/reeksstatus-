@@ -235,6 +235,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .tl b{font:800 16px/1.2 Archivo,Inter,sans-serif}
 .tl small{color:var(--mute);font-size:13px;line-height:1.3}
 .tl.main .ic{background:var(--red-fill);color:#fff}
+.tl.wide{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;min-height:84px;background:linear-gradient(135deg,rgba(224,33,58,.22),rgba(224,33,58,.05)),var(--card);border-color:rgba(224,33,58,.45)}
+.tl.wide .ic{grid-row:1/3}.tl.wide small{display:block!important}
 .mine2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:16px 18px;margin-bottom:clamp(28px,4vw,44px)}
 .mine2 .ic{width:46px;height:46px;border-radius:14px;background:var(--red-fill);color:#fff;display:grid;place-items:center;flex:none}
 .mine2 .ic .i{width:24px;height:24px}
@@ -251,6 +253,38 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.acct{display:inline-flex;align-items:center;gap:8px;margin-left:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px 5px 6px;min-height:40px;font-weight:700;cursor:pointer;font-size:14px}
+.acct .av{width:30px;height:30px;border-radius:50%;background:var(--red-fill);color:#fff;display:grid;place-items:center;font:800 13px/1 Archivo,Inter,sans-serif}
+.acct .av .i{width:17px;height:17px}
+dialog.dlg{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.dlg::backdrop{background:rgba(5,8,16,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 6px}
+.dlg .dh h3{display:flex;align-items:center;gap:10px;font-size:21px}.dlg .dh h3 .i{color:var(--red);width:24px;height:24px}
+.dlg .x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dlg .db{padding:6px 18px 20px;display:grid;gap:12px;overflow:auto}
+.dlg p{margin:0}.dlg .note{font-size:14px}
+.fld{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mute)}
+.fld input,.fld select{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0e1526;color:var(--ink);padding:8px 12px;font-size:16px}
+.fld input:focus,.fld select:focus{border-color:var(--red-fill);outline:none}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#1f1f1f;font-weight:700;font-size:16px;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0e1526;border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg2 button{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-weight:700;cursor:pointer}
+.seg2 button[aria-selected=true]{background:var(--soft);color:#fff}
+.err{color:#ff8a96;font-size:14px;font-weight:600}.ok{color:#5fd394;font-size:14px;font-weight:600}
+.linkbtn{background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;padding:0;font-size:14px;text-align:left}
+.warnbox{background:light-dark(#fff6db,#2d2508);color:light-dark(#7a5800,#f2c230);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.mvp{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.mvp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mvp-h b{display:flex;align-items:center;gap:7px;font:800 15px/1 Archivo,Inter,sans-serif}.mvp-h b .i{color:var(--gold);width:19px;height:19px}
+.mvp-l{display:grid;gap:6px}
+.mvp-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.mvp-r .who b{font-size:15px}.mvp-r .pts{font:800 16px/1 Archivo,Inter,sans-serif;color:var(--gold);white-space:nowrap}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--red-fill);color:#fff;font-weight:700;cursor:pointer}
+.vbtn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.vbadge{display:inline-flex;align-items:center;gap:4px;color:var(--gold);font-weight:700}
+.vbadge .i{width:14px;height:14px}
+@media(max-width:720px){.acct .nm2{display:none}.acct{padding:5px;margin-left:auto}.logo{margin-right:0}}
 .results{position:static;margin-top:8px;max-height:min(60vh,460px)}
 .top{background:rgba(14,21,36,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
 .welcome{background:radial-gradient(900px 420px at 50% -12%,rgba(224,33,58,.30),transparent 70%),linear-gradient(180deg,#121a2b,#0d1424)}
@@ -335,7 +369,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/><path d="M12 1.8v5.4M15.3 9.6l5-1.6M14 13.5l3 4.2M10 13.5l-3 4.2M8.7 9.6l-5-1.6" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.8 4M9.8 14L7 18M8.5 10L3.9 8.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-calstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.6l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol><symbol id="i-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 10l1-1v6M15 9h2.5v6H15z"/></symbol><symbol id="i-podium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="9" height="13" rx="1.5" transform="rotate(-10 8 11)"/><rect x="11" y="7" width="9" height="13" rx="1.5" fill="currentColor" fill-opacity=".3" transform="rotate(10 15.5 13.5)"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/></symbol><symbol id="i-vote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.8 4M9.8 14L7 18M8.5 10L3.9 8.4"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-calstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.6l1.1 2.1 2.3.4-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.4z"/></symbol><symbol id="i-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 10l1-1v6M15 9h2.5v6H15z"/></symbol><symbol id="i-podium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="9" height="13" rx="1.5" transform="rotate(-10 8 11)"/><rect x="11" y="7" width="9" height="13" rx="1.5" fill="currentColor" fill-opacity=".3" transform="rotate(10 15.5 13.5)"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 4.9"/></symbol>
 </svg>
 
 <header class="top">
@@ -347,8 +381,10 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <button class="navbtn" data-go="home" type="button"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
     <button class="navbtn" data-go="r-ploeg" type="button"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Competitie</button>
     <button class="navbtn" data-go="belgie" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>België</button>
+    <button class="acct" id="acct" type="button" aria-label="Account"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><span class="nm2">Inloggen</span></button>
   </div>
 </header>
+<dialog class="dlg" id="dlg"><div class="dh"><h3 id="dlg-t"></h3><button class="x" type="button" id="dlg-x" aria-label="Sluiten"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="db" id="dlg-b"></div></dialog>
 <nav class="tabbar" aria-label="Hoofdmenu">
   <button type="button" data-tab="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
   <button type="button" data-tab="zoek"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Zoeken</button>
@@ -386,6 +422,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <div id="h-mine"></div>
     <h2 class="sec-t"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Wat wil je zien?</h2>
     <div class="tiles">
+      <button class="tl main wide" type="button" data-tile="r-mvp"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-vote"/></svg></span><b>MVP-stemmen</b><small>Stem voor de beste speler</small></button>
       <button class="tl" type="button" data-tile="r-uitslagen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg></span><b>Uitslagen</b><small>Alle matchen met scheidsrechter</small></button>
       <button class="tl" type="button" data-tile="r-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><b>Topscorers</b><small>Wie scoort het meest</small></button>
       <button class="tl" type="button" data-tile="r-week"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><b>Speler van de week</b><small>Top 3 op goals</small></button>
@@ -477,6 +514,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
       <button class="chip" data-go="r-kaarten" type="button"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Kaarten</button>
       <button class="chip" data-go="r-schorsing" type="button"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>Schorsingen</button>
       <button class="chip" data-go="r-minuten" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Minuten</button>
+      <button class="chip" data-go="r-mvp" type="button"><svg class="i" aria-hidden="true"><use href="#i-vote"/></svg>MVP</button>
       <button class="chip" data-go="r-klassement" type="button"><svg class="i" aria-hidden="true"><use href="#i-podium"/></svg>Klassement</button>
     </div>
   </nav>
@@ -491,6 +529,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <section class="view" id="v-r-kaarten"></section>
     <section class="view" id="v-r-minuten"></section>
     <section class="view" id="v-r-klassement"></section>
+    <section class="view" id="v-r-mvp"></section>
   </div></div>
 </div>
 
@@ -521,7 +560,7 @@ const LEVELS = { 1: '1e Afdeling / D1 (ex-1e Nationale)', 2: '2e Afdeling / D2',
 const LV_SHORT = { 1: '1e Afd. / D1', 2: '2e Afd. / D2', 3: '3e Afd. / D3', 4: '1e Prov.', 5: '2e Prov.', 6: '3e Prov.', 7: '4e Prov.' };
 const PROV_VV = { Antw: 'Antwerpen', 'Vl Brab': 'Vlaams-Brabant', Limb: 'Limburg', Ovl: 'Oost-Vlaanderen', Wvl: 'West-Vlaanderen' };
 const PROV_FFA = { Hainaut: 'Henegouwen', Liege: 'Luik', Namur: 'Namen', Luxembourg: 'Luxemburg', 'Brabant Wallon/Bruxelles': 'Waals-Brabant/Brussel' };
-const RVIEWS = { 'r-ploeg': 'Mijn ploeg', 'r-uitslagen': 'Uitslagen', 'r-week': 'Spelers van de week', 'r-maand': 'Spelers van de maand', 'r-top': 'Topscorers reeks', 'r-kaarten': 'Kaarten', 'r-schorsing': 'Schorsingen', 'r-minuten': 'Meeste minuten', 'r-klassement': 'Klassement' };
+const RVIEWS = { 'r-ploeg': 'Mijn ploeg', 'r-uitslagen': 'Uitslagen', 'r-week': 'Spelers van de week', 'r-maand': 'Spelers van de maand', 'r-top': 'Topscorers reeks', 'r-kaarten': 'Kaarten', 'r-schorsing': 'Schorsingen', 'r-minuten': 'Meeste minuten', 'r-klassement': 'Klassement', 'r-mvp': 'MVP van de match' };
 const MAX_CACHED = 12;
 const MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const MON_S = ['jan.', 'feb.', 'mrt.', 'apr.', 'mei', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
@@ -870,14 +909,15 @@ function matchDetails(m) {
   }
   ev.sort((a, b) => a.mi - b.mi);
   const ref = (m.officials || []).filter(x => x && x.personAssigned && x.lastName).map(x => `${x.firstName || ''} ${x.lastName}`.trim());
+  setTimeout(() => loadMvp(m.id), 0);
   return `<div class="det"><div class="evs">${ev.map(e => `<div class="${e.home ? 'eh' : 'ea'}">${e.txt}</div>`).join('') || '<div class="note">Geen goals of kaarten.</div>'}</div>
-    ${ref.length ? `<div class="note">Scheidsrechter: ${esc(ref[0])}${ref.length > 1 ? ' · assistenten: ' + esc(ref.slice(1).join(', ')) : ''}</div>` : ''}</div>`;
+    ${ref.length ? `<div class="note">Scheidsrechter: ${esc(ref[0])}${ref.length > 1 ? ' · assistenten: ' + esc(ref.slice(1).join(', ')) : ''}</div>` : ''}<div class="mvp" data-mvp="${esc(m.id)}"><p class="note">MVP-stemmen laden…</p></div></div>`;
 }
 function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
   return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
     <span class="t h"><span>${esc(m.homeTeam && m.homeTeam.name)}</span>${LOGO(m.homeTeam && m.homeTeam.id)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${LOGO(m.awayTeam && m.awayTeam.id)}<span>${esc(m.awayTeam && m.awayTeam.name)}</span></span>
-    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · klik voor goals en kaarten' : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
+    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · tik voor goals, kaarten en MVP' : ''}${fin && voteWindow(m).open ? ` · <span class="vbadge">${ICO('i-vote')}MVP-stemmen open</span>` : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
 }
 function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgende match na de kaart)
   const L = (S.susByMatch && S.susByMatch.get(String(m.id))) || [];
@@ -1001,6 +1041,165 @@ function renderRank() {
     S.ranking.map(t => `<tr${String(t.teamId) === S.team ? ' class="mine"' : ''}><td class="rkc">${esc(t.position)}</td><td class="name"><span class="tn">${LOGO(t.teamId)}${esc(t.name)}</span></td><td class="n">${esc(t.matchesPlayed)}</td><td class="n">${esc(t.matchesWon)}</td><td class="n">${esc(t.matchesDrawn)}</td><td class="n">${esc(t.matchesLost)}</td><td class="n">${esc(t.goalsFor)}-${esc(t.goalsAgainst)}</td><td class="n"><b>${esc(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>';
 }
 
+
+/* ---------- accounts en MVP-stemmen (Firebase) ---------- */
+const MVP_PTS = [3, 2, 1];
+const dlg = $('#dlg');
+function openDlg(title, icon, html) { $('#dlg-t').innerHTML = ICO(icon) + esc(title); $('#dlg-b').innerHTML = html; if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } } }
+function closeDlg() { try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); } }
+$('#dlg-x').addEventListener('click', closeDlg);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+const mdb = () => window.MDB || null;
+const fbErr = e => ({ 'auth/invalid-credential': 'E-mail of wachtwoord klopt niet.', 'auth/wrong-password': 'Wachtwoord klopt niet.', 'auth/user-not-found': 'Geen account met dit e-mailadres.', 'auth/email-already-in-use': 'Er bestaat al een account met dit e-mailadres. Log in.', 'auth/weak-password': 'Kies een wachtwoord van minstens 6 tekens.', 'auth/invalid-email': 'Dit e-mailadres klopt niet.', 'auth/popup-closed-by-user': 'Inloggen afgebroken.', 'auth/too-many-requests': 'Te veel pogingen. Probeer later opnieuw.', 'permission-denied': 'Niet toegestaan: is het stemmen nog open en is je e-mail bevestigd?', 'auth/network-request-failed': 'Geen verbinding. Probeer opnieuw.' })[e && e.code] || ('Er ging iets mis' + (e && e.code ? ' (' + e.code + ')' : '') + '.');
+let AMODE = 'login', AFTER = null;
+function userName() { const u = mdb() && mdb().user, p = mdb() && mdb().profile; return (p && p.name) || (u && u.displayName) || (u && u.email ? u.email.split('@')[0] : ''); }
+function renderAcctBtn() {
+  const u = mdb() && mdb().user, n = userName();
+  $('#acct').innerHTML = u ? `<span class="av">${esc((n || '?').trim().charAt(0).toUpperCase())}</span><span class="nm2">${esc(n.split(' ')[0] || 'Account')}</span>` : `<span class="av">${ICO('i-user')}</span><span class="nm2">Inloggen</span>`;
+}
+function showAccount(msg) {
+  const M = mdb();
+  if (!M) { openDlg('Account', 'i-user', '<p class="note">Accounts laden… Probeer zo opnieuw.</p>'); return; }
+  const u = M.user;
+  if (!u) {
+    openDlg('Account', 'i-user', `<p class="note">Maak een gratis account om te stemmen voor de MVP van elke match.</p>
+      <button class="gbtn" type="button" data-a="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41.4 35.2 44 30 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Verder met Google</button>
+      <div class="or">of met e-mail</div>
+      <div class="seg2" role="tablist"><button type="button" data-am="login" aria-selected="${AMODE === 'login'}">Inloggen</button><button type="button" data-am="register" aria-selected="${AMODE === 'register'}">Account maken</button></div>
+      <form id="aform" class="db" style="padding:0" novalidate>
+        ${AMODE === 'register' ? '<label class="fld">Je naam (zichtbaar bij je stem)<input id="a-name" autocomplete="name" maxlength="40" required></label>' : ''}
+        <label class="fld">E-mailadres<input id="a-mail" type="email" autocomplete="email" required></label>
+        <label class="fld">Wachtwoord<input id="a-pw" type="password" autocomplete="${AMODE === 'register' ? 'new-password' : 'current-password'}" minlength="6" required></label>
+        <p class="err" id="a-err">${esc(msg || '')}</p>
+        <button class="btn" type="submit">${AMODE === 'register' ? 'Account maken' : 'Inloggen'}</button>
+        ${AMODE === 'login' ? '<button class="linkbtn" type="button" data-a="reset">Wachtwoord vergeten?</button>' : '<p class="note">Je krijgt een mail om je e-mailadres te bevestigen. Daarna kun je stemmen.</p>'}
+      </form>`);
+    return;
+  }
+  const p = M.profile || {}, pl = p.player;
+  openDlg('Mijn account', 'i-user', `<div><p style="font:800 20px/1.2 Archivo,Inter,sans-serif">${esc(userName())}</p><p class="note">${esc(u.email || '')}</p></div>
+    ${u.emailVerified ? '' : `<div class="warnbox">Bevestig eerst je e-mailadres via de link in je mailbox (kijk ook bij spam). Daarna kun je stemmen.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="vbtn" type="button" data-a="verified">Ik heb bevestigd</button><button class="vbtn ghost" type="button" data-a="resend">${ICO('i-mail')}Mail opnieuw sturen</button></div>`}
+    <div class="mvp-r" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tlogo ph">${ICO('i-shield')}</span><span class="who"><b>${pl ? esc(pl.n) : 'Ben je zelf speler?'}</b><span>${pl ? esc(pl.tn || '') : 'Koppel je account aan je naam op het wedstrijdblad.'}</span></span><button class="vbtn ghost" type="button" data-a="player">${pl ? 'Wijzig' : 'Ik ben speler'}</button></div>
+    <p class="ok" id="a-err">${esc(msg || '')}</p>
+    <button class="vbtn ghost" type="button" data-a="logout">Uitloggen</button>`);
+}
+function showPlayerPick() {
+  if (!S.tname || !S.players.length) { showAccount('Open eerst je competitie via Zoek je ploeg, dan kun je jezelf kiezen.'); return; }
+  const byTeam = S.teams.map(t => ({ t, ps: S.players.filter(p => String(p.t) === String(t.id)).sort((a, b) => a.n.localeCompare(b.n)) })).filter(x => x.ps.length);
+  openDlg('Ik ben speler', 'i-shield', `<p class="note">Kies je naam zoals op het wedstrijdblad van ${esc(S.name)}. Je kunt niet op jezelf stemmen.</p>
+    <label class="fld">Jouw naam<select id="a-pl"><option value="">Kies…</option>${byTeam.map(x => `<optgroup label="${esc(x.t.name)}">${x.ps.map(p => `<option value="${esc(p.t + '|' + p.n)}">${esc(p.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <p class="err" id="a-err"></p><button class="btn" type="button" data-a="saveplayer">Opslaan</button>`);
+}
+dlg.addEventListener('submit', async e => {
+  if (e.target.id !== 'aform') return;
+  e.preventDefault();
+  const M = mdb(), mail = $('#a-mail').value.trim(), pw = $('#a-pw').value, name = $('#a-name') ? $('#a-name').value.trim() : '';
+  const err = t => { $('#a-err').textContent = t; };
+  if (AMODE === 'register' && name.length < 2) return err('Vul je naam in.');
+  if (!mail || pw.length < 6) return err('Vul je e-mail en een wachtwoord van minstens 6 tekens in.');
+  e.target.querySelector('button[type=submit]').disabled = true;
+  try { if (AMODE === 'register') await M.register(name, mail, pw); else await M.login(mail, pw); closeDlg(); afterLogin(); }
+  catch (x) { err(fbErr(x)); e.target.querySelector('button[type=submit]').disabled = false; }
+});
+dlg.addEventListener('click', async e => {
+  const am = e.target.closest('[data-am]'); if (am) { AMODE = am.dataset.am; showAccount(); return; }
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  const M = mdb(), act = a.dataset.a, err = t => { const el = $('#a-err'); if (el) el.textContent = t; };
+  try {
+    if (act === 'google') { await M.google(); closeDlg(); afterLogin(); }
+    if (act === 'reset') { const mail = $('#a-mail').value.trim(); if (!mail) return err('Vul eerst je e-mailadres in.'); await M.reset(mail); err('We stuurden je een mail om je wachtwoord te wijzigen.'); }
+    if (act === 'resend') { await M.resend(); showAccount('Mail opnieuw verstuurd.'); }
+    if (act === 'verified') { await M.refresh(); if (M.user && M.user.emailVerified) { closeDlg(); afterLogin(); } else showAccount('Nog niet bevestigd. Klik op de link in de mail en probeer opnieuw.'); }
+    if (act === 'logout') { await M.logout(); closeDlg(); }
+    if (act === 'player') showPlayerPick();
+    if (act === 'saveplayer') { const v = $('#a-pl').value; if (!v) return err('Kies je naam.'); const [t, ...n] = v.split('|'); await M.saveProfile({ name: userName() || n.join('|'), player: { k: v, n: n.join('|'), t, tn: S.tname(t), s: S.sid } }); showAccount('Opgeslagen.'); }
+    if (act === 'login') showAccount();
+    if (act === 'vote') await submitVote(a.dataset.m);
+  } catch (x) { err(fbErr(x)); }
+});
+function afterLogin() { const f = AFTER; AFTER = null; if (f) f(); }
+$('#acct').addEventListener('click', () => showAccount());
+
+// stemvenster: vanaf het einde van de match tot de volgende match van één van beide ploegen begint (max. 7 dagen)
+const tms = m => new Date(m.startTime).getTime();
+function voteWindow(m) {
+  const start = tms(m), ids = [m.homeTeam && m.homeTeam.id, m.awayTeam && m.awayTeam.id].map(String);
+  const next = S.cal.filter(x => x.startTime && x.id !== m.id && tms(x) > start && [x.homeTeam && x.homeTeam.id, x.awayTeam && x.awayTeam.id].map(String).some(id => ids.includes(id))).map(tms);
+  const closes = Math.min(next.length ? Math.min(...next) : Infinity, start + 7 * 864e5);
+  const opens = start + 105 * 60e3;
+  const now = Date.now(), fin = m.state === 'finished';
+  return { opens, closes, open: fin && now < closes, closed: now >= closes };
+}
+const fmtWhen = ms => { const d = new Date(ms); return `${DAYS[d.getDay()].slice(0, 2)} ${d.getDate()} ${MON_S[d.getMonth()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function tally(votes) {
+  const pts = new Map(), firsts = new Map();
+  for (const v of votes) (v.p || []).forEach((k, i) => { pts.set(k, (pts.get(k) || 0) + MVP_PTS[i]); if (i === 0) firsts.set(k, (firsts.get(k) || 0) + 1); });
+  return [...pts].map(([k, p]) => { const [t, ...n] = k.split('|'); return { k, t, n: n.join('|'), p, f: firsts.get(k) || 0 }; }).sort((a, b) => b.p - a.p || b.f - a.f || a.n.localeCompare(b.n));
+}
+const playedIn = id => { const c = S.byId.get(String(id)); return c ? c.p.filter(p => p.n && (p.s || p.e.some(e => e[0] === 'in'))) : []; };
+const MVPC = new Map();
+async function loadMvp(id) {
+  const box = document.querySelector(`[data-mvp="${CSS.escape(String(id))}"]`); if (!box) return;
+  const m = S.cal.find(x => String(x.id) === String(id)); if (!m) return;
+  const M = mdb(), w = voteWindow(m);
+  if (!M) { box.innerHTML = '<p class="note">MVP-stemmen laden…</p>'; window.addEventListener('mdb-ready', () => loadMvp(id), { once: true }); return; }
+  let votes = [], mine = null;
+  try { votes = await M.matchVotes(id); mine = M.user ? votes.find(v => v.u === M.user.uid) : null; } catch (e) { box.innerHTML = `<p class="note">MVP-stemmen niet beschikbaar (${esc(e.code || e.message)}).</p>`; return; }
+  MVPC.set(String(id), votes);
+  const t = tally(votes).slice(0, 3);
+  const list = t.length ? `<div class="mvp-l">${t.map((r, i) => `<div class="mvp-r"><span class="mini m${i + 1}">${i + 1}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}</span></span><span class="pts">${r.p} ptn</span></div>`).join('')}</div>` : `<p class="note">${w.closed ? 'Er werd niet gestemd voor deze match.' : 'Nog geen stemmen. Wees de eerste!'}</p>`;
+  const status = w.open ? `Stemmen kan tot ${fmtWhen(w.closes)} · ${votes.length} ${votes.length === 1 ? 'stem' : 'stemmen'}` : w.closed ? `Stemmen gesloten · ${votes.length} ${votes.length === 1 ? 'stem' : 'stemmen'}` : 'Stemmen kan na de match';
+  const btn = !w.open ? '' : !M.user ? `<button class="vbtn" type="button" data-vote="${esc(id)}">${ICO('i-vote')}Log in om te stemmen</button>` : `<button class="vbtn${mine ? ' ghost' : ''}" type="button" data-vote="${esc(id)}">${ICO('i-vote')}${mine ? 'Wijzig je stem' : 'Stem voor de MVP'}</button>`;
+  box.innerHTML = `<div class="mvp-h"><b>${ICO('i-star')}${w.closed && t.length ? 'MVP van de match' : 'MVP van de match (stand)'}</b><span class="note">${esc(status)}</span></div>${list}${btn}`;
+}
+function voteDialog(id) {
+  const M = mdb(), m = S.cal.find(x => String(x.id) === String(id)); if (!M || !m) return;
+  if (!M.user) { AFTER = () => voteDialog(id); AMODE = 'login'; showAccount(); return; }
+  if (!M.user.emailVerified) { AFTER = () => voteDialog(id); showAccount(); return; }
+  const w = voteWindow(m); if (!w.open) { loadMvp(id); return; }
+  const me = M.profile && M.profile.player && M.profile.player.k;
+  const ps = playedIn(id).map(p => ({ k: p.t + '|' + p.n, n: p.n, t: p.t })).filter(p => p.k !== me);
+  const uniq = [...new Map(ps.map(p => [p.k, p])).values()];
+  const groups = [m.homeTeam, m.awayTeam].map(t => ({ t, ps: uniq.filter(p => p.t === String(t.id)).sort((a, b) => a.n.localeCompare(b.n)) }));
+  const mine = (MVPC.get(String(id)) || []).find(v => v.u === M.user.uid);
+  const sel = (i, lbl) => `<label class="fld">${lbl}<select id="v-${i}"><option value="">Kies een speler…</option>${groups.map(g => `<optgroup label="${esc(g.t.name)}">${g.ps.map(p => `<option value="${esc(p.k)}"${mine && mine.p[i] === p.k ? ' selected' : ''}>${esc(p.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+  openDlg('Stem voor de MVP', 'i-vote', `<p class="note">${esc(m.homeTeam.name)} – ${esc(m.awayTeam.name)}. Kies je top 3: de eerste krijgt 3 punten, de tweede 2 en de derde 1. Je kunt je stem wijzigen tot ${esc(fmtWhen(w.closes))}.</p>
+    ${uniq.length < 3 ? '<p class="err">Er staan te weinig spelers op het wedstrijdblad om te stemmen.</p>' : sel(0, '🥇 1e plaats · 3 punten') + sel(1, '🥈 2e plaats · 2 punten') + sel(2, '🥉 3e plaats · 1 punt') + `<p class="err" id="a-err"></p><button class="btn" type="button" data-a="vote" data-m="${esc(id)}">Stem versturen</button>`}`);
+}
+async function submitVote(id) {
+  const M = mdb(), m = S.cal.find(x => String(x.id) === String(id));
+  const picks = [0, 1, 2].map(i => $('#v-' + i).value), err = t => { $('#a-err').textContent = t; };
+  if (picks.some(x => !x)) return err('Kies 3 spelers.');
+  if (new Set(picks).size < 3) return err('Kies 3 verschillende spelers.');
+  const w = voteWindow(m); if (!w.open) return err('Het stemmen is gesloten.');
+  await M.vote(String(id), S.sid, picks, w.closes);
+  openDlg('Bedankt!', 'i-vote', `<p>Je stem is opgeslagen.</p><button class="btn" type="button" id="v-ok">Sluiten</button>`);
+  $('#v-ok').addEventListener('click', closeDlg);
+  loadMvp(id);
+}
+document.addEventListener('click', e => { const v = e.target.closest('[data-vote]'); if (v) voteDialog(v.dataset.vote); });
+
+async function renderMvpRank() {
+  const view = $('#v-r-mvp'), M = mdb();
+  const openM = S.cal.filter(m => m.state === 'finished' && voteWindow(m).open).sort((a, b) => b.startTime.localeCompare(a.startTime));
+  const intro = `<div class="head"><p class="note">Na elke match kan iedereen met een account stemmen op de beste speler: 3, 2 en 1 punt. Stemmen kan tot de volgende match begint.</p></div>` +
+    (openM.length ? `<h3 class="shead open">${ICO('i-vote')}<span>Nu stemmen</span><span class="cnt">${openM.length}</span></h3><ol class="list">${openM.map(m => `<li class="res"><span class="t h"><span>${esc(m.homeTeam.name)}</span>${LOGO(m.homeTeam.id)}</span><span class="sc">${esc(m.outcome && m.outcome.homeTeamGoals)} - ${esc(m.outcome && m.outcome.awayTeamGoals)}</span><span class="t">${LOGO(m.awayTeam.id)}<span>${esc(m.awayTeam.name)}</span></span><span class="meta">tot ${esc(fmtWhen(voteWindow(m).closes))}</span><span style="grid-column:1/-1;display:flex;justify-content:center"><button class="vbtn" type="button" data-vote="${esc(m.id)}">${ICO('i-vote')}Stem voor de MVP</button></span></li>`).join('')}</ol>` : '');
+  if (!M) { view.innerHTML = intro + '<p class="note">MVP-stemmen laden…</p>'; window.addEventListener('mdb-ready', () => { if (route() === 'r-mvp') renderMvpRank(); }, { once: true }); return; }
+  view.innerHTML = intro + '<p class="note">Ranking laden…</p>';
+  let votes = [];
+  try { votes = await M.seriesVotes(S.sid); } catch (e) { view.innerHTML = intro + empty('MVP-ranking niet beschikbaar.'); return; }
+  if (route() !== 'r-mvp') return;
+  const byMatch = new Map(); votes.forEach(v => { if (!byMatch.has(v.m)) byMatch.set(v.m, []); byMatch.get(v.m).push(v); });
+  const mvps = new Map(); // aantal keer MVP (nr. 1 van een afgesloten match)
+  byMatch.forEach((vs, mid) => { const m = S.cal.find(x => String(x.id) === mid); if (m && voteWindow(m).closed) { const t = tally(vs)[0]; if (t) mvps.set(t.k, (mvps.get(t.k) || 0) + 1); } });
+  const rank = tally(votes);
+  const rk = r => 1 + rank.filter(x => x.p > r.p).length;
+  view.innerHTML = intro + `<h3 class="shead past" style="margin-top:26px">${ICO('i-trophy')}<span>MVP-ranking van het seizoen</span><span class="cnt">${rank.length}</span></h3>` +
+    (!rank.length ? empty('Nog geen stemmen in deze reeks.') : `<ol class="list">${rank.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}${mvps.get(r.k) ? ` · <span class="vbadge">${ICO('i-star')}${mvps.get(r.k)}× MVP</span>` : ''}</span></span><span class="gpill" style="color:var(--gold)">${r.p} ptn</span></li>`).join('')}</ol>`);
+}
+window.addEventListener('mdb-ready', () => { window.MDB.onUser(() => { renderAcctBtn(); if (route() === 'r-uitslagen') renderUitslagen(); }); });
+
 /* ---------- routing ---------- */
 function route() { const h = location.hash.slice(1); return RVIEWS[h] ? h : (h === 'belgie' ? 'belgie' : 'home'); }
 function render() {
@@ -1015,10 +1214,10 @@ function render() {
   document.querySelectorAll('#rtabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === r ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + r));
   $('#vtitle').innerHTML = r === 'r-ploeg' && S.tname ? TEAM(S.team, 'lg') : esc(RVIEWS[r]);
-  $('#q').hidden = ['r-klassement', 'r-week', 'r-maand', 'r-uitslagen', 'r-schorsing'].includes(r);
+  $('#q').hidden = ['r-klassement', 'r-week', 'r-maand', 'r-uitslagen', 'r-schorsing', 'r-mvp'].includes(r);
   if (!S.tname) return;
   renderBoard();
-  ({ 'r-ploeg': renderPloeg, 'r-uitslagen': renderUitslagen, 'r-schorsing': renderSchorsing, 'r-week': () => renderRPer('w'), 'r-maand': () => renderRPer('m'), 'r-top': renderRTop, 'r-kaarten': renderKaarten, 'r-minuten': renderMin, 'r-klassement': renderRank })[r]();
+  ({ 'r-ploeg': renderPloeg, 'r-uitslagen': renderUitslagen, 'r-schorsing': renderSchorsing, 'r-week': () => renderRPer('w'), 'r-maand': () => renderRPer('m'), 'r-top': renderRTop, 'r-kaarten': renderKaarten, 'r-minuten': renderMin, 'r-klassement': renderRank, 'r-mvp': renderMvpRank })[r]();
 }
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; scrollTo(0, 0); }
 
@@ -1165,6 +1364,7 @@ $('#v-r-uitslagen').addEventListener('click', e => {
   const um = e.target.closest('[data-um]'); if (um) { S.umode = um.dataset.um; renderUitslagen(); return; }
   const st = e.target.closest('[data-us]');
   if (st) { const keys = [...new Set(S.cal.filter(m => m.startTime).map(m => monday(m.startTime)))].sort(), n = keys[keys.indexOf(S.uper) + +st.dataset.us]; if (n) { S.uper = n; renderUitslagen(); } return; }
+  if (e.target.closest('.mvp')) return;
   const li = e.target.closest('li.res.click'); if (!li) return;
   const id = li.dataset.mid; if (S.open.has(id)) S.open.delete(id); else S.open.add(id);
   renderUitslagen();
@@ -1180,6 +1380,60 @@ addEventListener('hashchange', render);
 renderBelgie();
 render();
 }
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const app = initializeApp({ apiKey: 'AIzaSyCe-gQ1L9osJwUU9wN3SY0jHVUtoqW0kEQ', authDomain: 'matchday-belgium.firebaseapp.com', projectId: 'matchday-belgium', storageBucket: 'matchday-belgium.firebasestorage.app', messagingSenderId: '646390215174', appId: '1:646390215174:web:1f727ced8f78f7895fc987' });
+const auth = getAuth(app); auth.languageCode = 'nl';
+const db = getFirestore(app);
+const subs = new Set();
+let user = null, profile = null;
+const emit = () => subs.forEach(f => { try { f(user, profile); } catch (e) { console.error(e); } });
+getRedirectResult(auth).catch(() => {});
+onAuthStateChanged(auth, async u => {
+  user = u; profile = null;
+  if (u) {
+    try {
+      const s = await getDoc(doc(db, 'users', u.uid));
+      if (s.exists()) profile = s.data();
+      else { const name = (u.displayName || (u.email || '').split('@')[0] || 'Speler').slice(0, 40).padEnd(2, '.'); profile = { name }; await setDoc(doc(db, 'users', u.uid), { name, at: serverTimestamp() }); }
+    } catch (e) { console.warn('profiel', e); }
+  }
+  emit();
+});
+window.MDB = {
+  onUser(f) { subs.add(f); f(user, profile); },
+  get user() { return user; }, get profile() { return profile; },
+  async google() {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    try { await signInWithPopup(auth, p); }
+    catch (e) { if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) await signInWithRedirect(auth, p); else throw e; }
+  },
+  async register(name, email, pw) {
+    const c = await createUserWithEmailAndPassword(auth, email, pw);
+    await updateProfile(c.user, { displayName: name });
+    profile = { name }; await setDoc(doc(db, 'users', c.user.uid), { name, at: serverTimestamp() });
+    try { await sendEmailVerification(c.user); } catch (e) { /* later opnieuw */ }
+    user = auth.currentUser; emit();
+  },
+  login: (email, pw) => signInWithEmailAndPassword(auth, email, pw),
+  reset: email => sendPasswordResetEmail(auth, email),
+  resend: () => sendEmailVerification(auth.currentUser),
+  async refresh() { if (auth.currentUser) { await reload(auth.currentUser); await auth.currentUser.getIdToken(true); user = auth.currentUser; emit(); } },
+  logout: () => signOut(auth),
+  async saveProfile(data) { const d = { name: String(data.name || 'Speler').slice(0, 40), at: serverTimestamp() }; if (data.player) d.player = data.player; await setDoc(doc(db, 'users', auth.currentUser.uid), d); profile = d; emit(); },
+  async matchVotes(m) { const s = await getDocs(query(collection(db, 'votes'), where('m', '==', String(m)))); return s.docs.map(d => d.data()); },
+  async seriesVotes(sid) { const s = await getDocs(query(collection(db, 'votes'), where('s', '==', String(sid)))); return s.docs.map(d => d.data()); },
+  async vote(m, sid, picks, closesMs) {
+    const u = auth.currentUser, ref = doc(db, 'votes', m + '_' + u.uid);
+    let closes = Timestamp.fromMillis(Math.round(closesMs));
+    try { const ex = await getDoc(ref); if (ex.exists()) closes = ex.data().closes; } catch (e) { /* nieuwe stem */ }
+    await setDoc(ref, { m: String(m), s: String(sid), u: u.uid, p: picks, closes, at: serverTimestamp() });
+  }
+};
+window.dispatchEvent(new Event('mdb-ready'));
 </script>
 </body>
 </html>
