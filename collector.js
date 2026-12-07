@@ -263,8 +263,8 @@ var Collector = (function () {
         for (const pl of m.p) {
           if (!pl.n || minutes(pl) === null) continue;
           let t = T.get(pl.t); if (!t) { t = { short: tn[pl.t], P: new Map() }; T.set(pl.t, t); }
-          const k = pl.n.toLowerCase(), r = t.P.get(k) || { n: pl.n, mp: 0, g: 0 };
-          r.mp++; r.g += goalsOf(pl); t.P.set(k, r);
+          const k = pl.n.toLowerCase(), r = t.P.get(k) || { n: pl.n, mp: 0, g: 0, min: 0 };
+          r.mp++; r.g += goalsOf(pl); r.min += minutes(pl) || 0; t.P.set(k, r);
         }
       }
       const rk = (rankings && rankings[si]) || [];
@@ -274,20 +274,43 @@ var Collector = (function () {
       const scorers = [...T].flatMap(([id, t]) => [...t.P.values()].map(p => ({ ...p, t: id }))).filter(p => p.g > 0).sort((a, b) => b.g - a.g || a.n.localeCompare(b.n)).slice(0, 25);
       const name = s.name, file = 'reeks/' + slug(name) + '.html', url = base + file;
       const clubs = teamIds.map(tname).filter(Boolean);
+      const tfile = id => 'ploeg/' + (slug(tname(id)) || 'ploeg') + '-' + id + '.html';
       const body = `<p class="kick">${escH(LV[s.lvl] || '')} · seizoen ${escH(season)}</p>\n<h1>${escH(name)}</h1>\n` +
         `<p>Klassement, topscorers en alle spelers van ${escH(name)}. Bijgewerkt op ${escH(date)}.</p>\n<a class="btn" href="../?reeks=${encodeURIComponent(s.id)}#r-ploeg">Bekijk alles live: uitslagen, scheidsrechters, schorsingen</a>\n` +
         (rk.length ? `<h2>Klassement</h2>\n<div class="scroll"><table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">W</th><th class="n">G</th><th class="n">V</th><th class="n">Doelsaldo</th><th class="n">Punten</th></tr></thead><tbody>` +
-          rk.map(t => `<tr><td>${escH(t.position)}</td><td>${escH(t.name)}</td><td class="n">${escH(t.matchesPlayed)}</td><td class="n">${escH(t.matchesWon)}</td><td class="n">${escH(t.matchesDrawn)}</td><td class="n">${escH(t.matchesLost)}</td><td class="n">${escH(t.goalsFor)}-${escH(t.goalsAgainst)}</td><td class="n"><b>${escH(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>\n' : '') +
-        (scorers.length ? `<h2>Topscorers ${escH(name)}</h2>\n<ol>${scorers.map(p => `<li><b>${escH(p.n)}</b> (${escH(tname(p.t))}): ${p.g} ${p.g === 1 ? 'goal' : 'goals'} in ${p.mp} matchen</li>`).join('')}</ol>\n` : '') +
+          rk.map(t => `<tr><td>${escH(t.position)}</td><td>${T.has(String(t.teamId)) ? `<a href="../${escH(tfile(String(t.teamId)))}">${escH(t.name)}</a>` : escH(t.name)}</td><td class="n">${escH(t.matchesPlayed)}</td><td class="n">${escH(t.matchesWon)}</td><td class="n">${escH(t.matchesDrawn)}</td><td class="n">${escH(t.matchesLost)}</td><td class="n">${escH(t.goalsFor)}-${escH(t.goalsAgainst)}</td><td class="n"><b>${escH(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>\n' : '') +
+        (scorers.length ? `<h2>Topscorers ${escH(name)}</h2>\n<ol>${scorers.map(p => `<li><b>${escH(p.n)}</b> (${T.has(p.t) ? `<a href="../${escH(tfile(p.t))}">${escH(tname(p.t))}</a>` : escH(tname(p.t))}): ${p.g} ${p.g === 1 ? 'goal' : 'goals'} in ${p.mp} matchen</li>`).join('')}</ol>\n` : '') +
         `<h2>Spelers per ploeg</h2>\n` + teamIds.map(id => { const t = T.get(id); if (!t) return '';
           const ps = [...t.P.values()].sort((a, b) => b.g - a.g || b.mp - a.mp || a.n.localeCompare(b.n));
-          return `<h3>${escH(tname(id))}</h3>\n<div class="scroll"><table><thead><tr><th>Speler</th><th class="n">Matchen</th><th class="n">Goals</th></tr></thead><tbody>${ps.map(p => `<tr><td>${escH(p.n)}</td><td class="n">${p.mp}</td><td class="n">${p.g}</td></tr>`).join('')}</tbody></table></div>`; }).join('\n');
+          return `<h3><a href="../${escH(tfile(id))}">${escH(tname(id))}</a></h3>\n<div class="scroll"><table><thead><tr><th>Speler</th><th class="n">Matchen</th><th class="n">Goals</th></tr></thead><tbody>${ps.map(p => `<tr><td>${escH(p.n)}</td><td class="n">${p.mp}</td><td class="n">${p.g}</td></tr>`).join('')}</tbody></table></div>`; }).join('\n');
       files.push({ path: file, content: shell({ title: `${name}: klassement, topscorers en spelers ${season} | Matchday Belgium`, desc: `${name} (${LV[s.lvl] || ''}, ${season}): klassement, topscorers en spelers van ${clubs.slice(0, 6).join(', ')}${clubs.length > 6 ? ' en meer' : ''}.`, url, home: '../', date, body }) });
       links.push({ s, file, url });
+      const ms = matchesBySeries[si] || [];
+      const dmy = d => { const x = String(d || '').slice(0, 10).split('-'); return x.length === 3 ? `${x[2]}/${x[1]}/${x[0]}` : ''; };
+      teamIds.forEach(id => {
+        const t = T.get(id); if (!t) return;
+        const tn = tname(id), tf = tfile(id), turl = base + tf, row = rk.find(x => String(x.teamId) === id);
+        const ps = [...t.P.values()].sort((a, b) => b.g - a.g || b.mp - a.mp || a.n.localeCompare(b.n));
+        const res = ms.filter(m => m.h[0] === id || m.a[0] === id).sort((a, b) => String(b.d).localeCompare(String(a.d)));
+        const top = ps.filter(p => p.g > 0).slice(0, 3);
+        const tb = `<p class="kick">${escH(LV[s.lvl] || '')} · seizoen ${escH(season)}</p>\n<h1>${escH(tn)}</h1>\n` +
+          `<p>Spelers, goals en uitslagen van ${escH(tn)} in <a href="../${escH(file)}">${escH(name)}</a>.` +
+          (row ? ` Plaats ${escH(row.position)} met ${escH(row.points)} punten na ${escH(row.matchesPlayed)} matchen (${escH(row.matchesWon)} gewonnen, ${escH(row.matchesDrawn)} gelijk, ${escH(row.matchesLost)} verloren).` : '') +
+          (top.length ? ` Topscorer: ${escH(top[0].n)} met ${top[0].g} ${top[0].g === 1 ? 'goal' : 'goals'}.` : '') + ` Bijgewerkt op ${escH(date)}.</p>\n` +
+          `<a class="btn" href="../?reeks=${encodeURIComponent(s.id)}#r-ploeg">Bekijk alles live: uitslagen, scheidsrechters, schorsingen</a>\n` +
+          `<h2>Spelers van ${escH(tn)}</h2>\n<div class="scroll"><table><thead><tr><th>Speler</th><th class="n">Matchen</th><th class="n">Goals</th><th class="n">Minuten</th></tr></thead><tbody>` +
+          ps.map(p => `<tr><td>${escH(p.n)}</td><td class="n">${p.mp}</td><td class="n">${p.g}</td><td class="n">${p.min}</td></tr>`).join('') + '</tbody></table></div>\n' +
+          (res.length ? `<h2>Uitslagen van ${escH(tn)}</h2>\n<div class="scroll"><table><thead><tr><th>Datum</th><th>Thuis</th><th class="n">Score</th><th>Uit</th></tr></thead><tbody>` +
+            res.map(m => `<tr><td>${escH(dmy(m.d))}</td><td>${escH(tname(m.h[0]) || m.h[1])}</td><td class="n"><b>${escH(m.sc && m.sc[0] != null ? m.sc[0] : '')}-${escH(m.sc && m.sc[1] != null ? m.sc[1] : '')}</b></td><td>${escH(tname(m.a[0]) || m.a[1])}</td></tr>`).join('') + '</tbody></table></div>\n' : '') +
+          `<p><a href="../${escH(file)}">Klassement en topscorers van ${escH(name)}</a></p>`;
+        files.push({ path: tf, content: shell({ title: `${tn}: spelers, topscorers en uitslagen ${season} | Matchday Belgium`,
+          desc: `${tn} (${name}, ${season}): alle spelers met matchen, goals en minuten` + (top.length ? `, topscorer ${top[0].n} (${top[0].g})` : '') + ', plus alle uitslagen en het klassement.', url: turl, home: '../', date, body: tb }) });
+        links.push({ team: true, url: turl });
+      });
     });
     // overzicht van alle reeksen
     const byLv = {};
-    links.forEach(l => (byLv[l.s.lvl] = byLv[l.s.lvl] || []).push(l));
+    links.filter(l => !l.team).forEach(l => (byLv[l.s.lvl] = byLv[l.s.lvl] || []).push(l));
     const ovBody = `<p class="kick">Seizoen ${escH(season)}</p>\n<h1>Alle reeksen van 1e Afdeling tot 4e Provinciaal</h1>\n<p>Kies een reeks voor het klassement, de topscorers en alle spelers.</p>\n` +
       Object.keys(byLv).sort().map(l => `<h2>${escH(LV[l])}</h2>\n<div class="grid">${byLv[l].map(x => `<a href="${escH(x.file.replace('reeks/', ''))}">${escH(x.s.name)}</a>`).join('')}</div>`).join('\n');
     files.push({ path: 'reeks/index.html', content: shell({ title: `Alle reeksen ${season}: klassementen en topscorers | Matchday Belgium`, desc: `Klassementen, topscorers en spelers van alle ${series.length} Belgische reeksen van 1e Afdeling tot 4e Provinciaal.`, url: base + 'reeks/', home: '../', date, body: ovBody }) });
