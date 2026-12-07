@@ -253,6 +253,16 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.tlogo{width:26px;height:26px;border-radius:7px;background:#fff;object-fit:contain;padding:2px;border:1px solid var(--line);flex:none;display:inline-grid;place-items:center;vertical-align:middle}
+.tlogo.ph{background:var(--soft);color:var(--mute);padding:0}.tlogo.ph .i{width:15px;height:15px}
+.tlogo.err{visibility:hidden}
+.tlogo.sm{width:20px;height:20px;border-radius:5px;padding:1px}
+.tlogo.lg{width:40px;height:40px;border-radius:10px;padding:3px}
+.tn{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.who .tn{gap:6px}
+.res .t{display:flex;align-items:center;gap:8px}.res .t.h{justify-content:flex-end}
+.big3 .logos{display:flex;justify-content:center;gap:6px;margin:4px 0}
+#vtitle .tn{gap:12px}
 .susp{grid-column:1/-1;margin-top:2px;border-radius:12px;background:var(--card);border:2px solid var(--red);padding:8px 12px 10px;display:grid;gap:6px}
 .susp-t{display:flex;align-items:center;justify-content:center;gap:6px;font:800 12.5px/1 Inter,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
 .susp-t .i{width:16px;height:16px}
@@ -288,6 +298,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
   .hero{padding-top:22px;padding-bottom:22px}
   h1{font-size:30px}
 }
+@media(max-width:720px){.res .t{flex-direction:column;gap:4px;text-align:center}.res .t.h{justify-content:center}.res .t.h .tlogo{order:-1}}
 @media(max-width:380px){.seg button .i{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -707,6 +718,10 @@ async function load(sid, force, teamId) {
     const tmap = new Map(S.ranking.map(t => [String(t.teamId), t.name]));
     (cal.seriesCalendar || []).forEach(m => [m.homeTeam, m.awayTeam].forEach(t => { if (t && !tmap.has(String(t.id))) tmap.set(String(t.id), t.name); }));
     S.teams = [...tmap].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+    const lmap = new Map();
+    (cal.seriesCalendar || []).forEach(m => [m.homeTeam, m.awayTeam].forEach(t => { if (t && t.logo) lmap.set(String(t.id), t.logo); }));
+    S.ranking.forEach(t => { const u = t.logo || t.clubLogo; if (u && !lmap.has(String(t.teamId))) lmap.set(String(t.teamId), u); });
+    S.logo = id => lmap.get(String(id)) || '';
     const key = 'rs-m2-' + sid, cache = force ? {} : (store.get(key) || {});
     const todo = fin.filter(m => !cache[m.id]);
     let done = fin.length - todo.length, failed = 0;
@@ -735,6 +750,9 @@ async function load(sid, force, teamId) {
     setStatus('RBFA is niet bereikbaar vanaf dit netwerk. Op school- of werknetwerken worden sportsites vaak geblokkeerd: probeer via 4G of thuis-wifi.', null);
   }
 }
+const LOGO = (id, size) => { const u = S.logo && S.logo(id);
+  return u ? `<img class="tlogo${size ? ' ' + size : ''}" src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('err')">` : `<span class="tlogo ph${size ? ' ' + size : ''}">${ICO('i-shield')}</span>`; };
+const TEAM = (id, size) => `<span class="tn">${LOGO(id, size)}${esc(S.tname(id))}</span>`;
 function filt(rows) { const q = $('#q').value.trim().toLowerCase(); return q ? rows.filter(r => r.n.toLowerCase().includes(q) || S.tname(r.t).toLowerCase().includes(q)) : rows; }
 const goalsTxt = r => r.g + (r.pen ? ` <span class="note">(${r.pen} pen.)</span>` : '');
 const empty = t => `<div class="empty">${esc(t)}</div>`;
@@ -800,13 +818,13 @@ function renderRPer(kind) {
   const places = [1, 2, 3].map(n => list.filter(r => rk(r) === n));
   const card = n => { const ps = places[n - 1]; if (!ps.length) return '';
     return `<article class="rcard p${n}"><div class="mini m${n}">${n}</div><div class="nm">${ps.slice(0, 3).map(r => esc(r.n)).join('<br>')}${ps.length > 3 ? `<div class="note">+ ${ps.length - 3} anderen</div>` : ''}</div>
-      <div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
+      <div class="logos">${[...new Set(ps.slice(0, 3).map(r => r.t))].map(t => LOGO(t, 'lg')).join('')}</div><div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
   view.innerHTML = `<div class="head"><p class="note">${kind === 'w' ? 'Meeste goals van maandag tot zondag. Wisselt elke zondag om 22u.' : (key === curMonthKey() ? 'Telt van de 1e tot de laatste dag van de maand en loopt nu nog: dit is de stand van vandaag.' : 'Meeste goals van de 1e tot de laatste dag van de maand.') + ' Met ‹ zie je vorige maanden.'} Evenveel goals = gedeelde plaats.</p>
       <div class="stepper"><button type="button" data-ps="1" ${i >= keys.length - 1 ? 'disabled' : ''} aria-label="Vorige">‹</button><span>${esc(lbl)}</span><button type="button" data-ps="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Volgende">›</button></div></div>` +
     (!list.length ? empty(kind === 'w' ? 'Geen goals in deze week (of niet gespeeld).' : (key === curMonthKey() ? 'Nog geen goals deze maand.' : 'Geen goals in deze maand.')) :
     `<div class="big3">${card(1)}${card(2)}${card(3)}</div>
     <h3 style="margin:8px 0 10px">Alle doelpuntenmakers · ${esc(lbl)}</h3>
-    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
+    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
 }
 const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const isMine = m => [m.homeTeam && m.homeTeam.id, m.awayTeam && m.awayTeam.id].map(String).includes(S.team);
@@ -830,7 +848,7 @@ function matchDetails(m) {
 function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
   return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
-    <span class="t h">${esc(m.homeTeam && m.homeTeam.name)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${esc(m.awayTeam && m.awayTeam.name)}</span>
+    <span class="t h"><span>${esc(m.homeTeam && m.homeTeam.name)}</span>${LOGO(m.homeTeam && m.homeTeam.id)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${LOGO(m.awayTeam && m.awayTeam.id)}<span>${esc(m.awayTeam && m.awayTeam.name)}</span></span>
     <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · klik voor goals en kaarten' : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
 }
 function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgende match na de kaart)
@@ -903,7 +921,7 @@ function renderSchorsing() {
   const vs = (m, t) => { if (!m) return 'volgende match nog niet gekend'; const home = String(m.homeTeam.id) === t, opp = home ? m.awayTeam : m.homeTeam, [y, mo, d] = m.startTime.slice(0, 10).split('-').map(Number);
     return `${DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()].slice(0, 2)} ${d} ${MON_S[mo - 1]} ${home ? 'tegen' : 'op'} ${esc(opp && opp.name)}`; };
   const open = list.filter(x => x.status === 'open').filter(only), past = list.filter(x => x.status !== 'open').filter(only).reverse(), dg = danger.filter(only);
-  const row = (x, extra) => `<li${x.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${x.red ? '<span class="card cr"></span>' : '<span class="card cy"></span>'}</span><span class="who"><b>${esc(x.n)}</b><span>${esc(S.tname(x.t))} · ${esc(x.why)}</span></span><span class="note" style="text-align:right">${extra}</span></li>`;
+  const row = (x, extra) => `<li${x.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${x.red ? '<span class="card cr"></span>' : '<span class="card cy"></span>'}</span><span class="who"><b>${esc(x.n)}</b><span>${LOGO(x.t, 'sm')} ${esc(S.tname(x.t))} · ${esc(x.why)}</span></span><span class="note" style="text-align:right">${extra}</span></li>`;
   $('#v-r-schorsing').innerHTML = `<div class="tools">
       <label class="note">Schorsing na <select id="limit">${[3, 4, 5].map(n => `<option${n === limit ? ' selected' : ''}>${n}</option>`).join('')}</select> gele kaarten</label>
       <button class="chip" type="button" id="onlyMine" aria-pressed="${S.sOnlyMine}">Alleen ${esc(S.tname(S.team))}</button></div>
@@ -922,13 +940,13 @@ function renderRTop() {
   const places = [1, 2, 3].map(n => all.filter(r => rk(r) === n));
   const card = n => { const ps = places[n - 1]; if (!ps.length) return '';
     return `<article class="rcard p${n}"><div class="mini m${n}">${n}</div><div class="nm">${ps.slice(0, 3).map(r => esc(r.n)).join('<br>')}${ps.length > 3 ? `<div class="note">+ ${ps.length - 3} anderen</div>` : ''}</div>
-      <div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
+      <div class="logos">${[...new Set(ps.slice(0, 3).map(r => r.t))].map(t => LOGO(t, 'lg')).join('')}</div><div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
   const q = $('#q').value.trim();
   $('#v-r-top').innerHTML = !all.length ? empty('Nog geen doelpunten.') :
     `<div class="head"><p class="note">Meeste goals van het hele seizoen. Penalty's tellen mee, eigen doelpunten niet. Evenveel goals = gedeelde plaats.</p></div>` +
     (q ? '' : `<div class="big3">${card(1)}${card(2)}${card(3)}</div><h3 style="margin:8px 0 10px">Alle doelpuntenmakers</h3>`) +
     (!rows.length ? empty('Geen speler of ploeg gevonden.') :
-    `<ol class="list">${show.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))} · ${r.mp} ${r.mp === 1 ? 'match' : 'matchen'}${r.pen ? ` · ${r.pen} pen.` : ''}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>` +
+    `<ol class="list">${show.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span class="tn">${LOGO(r.t, 'sm')}${esc(S.tname(r.t))} · ${r.mp} ${r.mp === 1 ? 'match' : 'matchen'}${r.pen ? ` · ${r.pen} pen.` : ''}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>` +
     (rows.length > show.length ? `<button class="more" type="button" data-topmore="1">Toon meer (${rows.length - show.length})</button>` : ''));
 }
 function renderKaarten() {
@@ -936,20 +954,20 @@ function renderKaarten() {
   const teams = S.teams.map(t => { const ps = S.players.filter(p => p.t === t.id); return { ...t, y: ps.reduce((s, p) => s + p.y, 0), r: ps.reduce((s, p) => s + p.yr + p.r, 0) }; }).sort((a, b) => (b.r * 3 + b.y) - (a.r * 3 + a.y));
   $('#v-r-kaarten').innerHTML = '<div class="grid2"><div>' + (!rows.length ? empty('Nog geen kaarten.') :
     `<div class="scroll"><table><thead><tr><th>Speler</th><th>Ploeg</th><th class="n">Geel</th><th class="n">2× geel</th><th class="n">Rood</th></tr></thead><tbody>` +
-    rows.map(r => `<tr${mineCls(r)}><td class="name">${esc(r.n)}</td><td>${esc(S.tname(r.t))}</td><td class="n">${r.y || '–'}</td><td class="n">${r.yr || '–'}</td><td class="n">${r.r || '–'}</td></tr>`).join('') + '</tbody></table></div>') +
+    rows.map(r => `<tr${mineCls(r)}><td class="name">${esc(r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.y || '–'}</td><td class="n">${r.yr || '–'}</td><td class="n">${r.r || '–'}</td></tr>`).join('') + '</tbody></table></div>') +
     `</div><div><div class="scroll"><table><thead><tr><th>Ploeg</th><th class="n"><span class="card cy"></span></th><th class="n"><span class="card cr"></span></th></tr></thead><tbody>` +
-    teams.map(t => `<tr${t.id === S.team ? ' class="mine"' : ''}><td class="name">${esc(t.name)}</td><td class="n">${t.y}</td><td class="n">${t.r}</td></tr>`).join('') + '</tbody></table></div><p class="note">Meeste kaarten bovenaan (rood telt 3×).</p></div></div>';
+    teams.map(t => `<tr${t.id === S.team ? ' class="mine"' : ''}><td class="name"><span class="tn">${LOGO(t.id)}${esc(t.name)}</span></td><td class="n">${t.y}</td><td class="n">${t.r}</td></tr>`).join('') + '</tbody></table></div><p class="note">Meeste kaarten bovenaan (rood telt 3×).</p></div></div>';
 }
 function renderMin() {
   const rows = filt(S.players.filter(p => p.mp > 0)).sort((a, b) => b.min - a.min).slice(0, 50);
   $('#v-r-minuten').innerHTML = !rows.length ? empty('Nog geen minuten.') :
     `<div class="scroll"><table><thead><tr><th>#</th><th>Speler</th><th>Ploeg</th><th class="n">Minuten</th><th class="n">Matchen</th><th class="n hide-s">Basis</th></tr></thead><tbody>` +
-    rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${i + 1}</td><td class="name">${esc(r.n)}</td><td>${esc(S.tname(r.t))}</td><td class="n">${r.min}</td><td class="n">${r.mp}</td><td class="n hide-s">${r.bs}</td></tr>`).join('') + '</tbody></table></div>';
+    rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${i + 1}</td><td class="name">${esc(r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.min}</td><td class="n">${r.mp}</td><td class="n hide-s">${r.bs}</td></tr>`).join('') + '</tbody></table></div>';
 }
 function renderRank() {
   $('#v-r-klassement').innerHTML = !S.ranking.length ? empty('Geen klassement beschikbaar.') :
     `<div class="scroll"><table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">W</th><th class="n">G</th><th class="n">V</th><th class="n">+/−</th><th class="n">Ptn</th></tr></thead><tbody>` +
-    S.ranking.map(t => `<tr${String(t.teamId) === S.team ? ' class="mine"' : ''}><td class="rkc">${esc(t.position)}</td><td class="name">${esc(t.name)}</td><td class="n">${esc(t.matchesPlayed)}</td><td class="n">${esc(t.matchesWon)}</td><td class="n">${esc(t.matchesDrawn)}</td><td class="n">${esc(t.matchesLost)}</td><td class="n">${esc(t.goalsFor)}-${esc(t.goalsAgainst)}</td><td class="n"><b>${esc(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>';
+    S.ranking.map(t => `<tr${String(t.teamId) === S.team ? ' class="mine"' : ''}><td class="rkc">${esc(t.position)}</td><td class="name"><span class="tn">${LOGO(t.teamId)}${esc(t.name)}</span></td><td class="n">${esc(t.matchesPlayed)}</td><td class="n">${esc(t.matchesWon)}</td><td class="n">${esc(t.matchesDrawn)}</td><td class="n">${esc(t.matchesLost)}</td><td class="n">${esc(t.goalsFor)}-${esc(t.goalsAgainst)}</td><td class="n"><b>${esc(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>';
 }
 
 /* ---------- routing ---------- */
@@ -965,7 +983,7 @@ function render() {
   if (!S.started) startReeks();
   document.querySelectorAll('#rtabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === r ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + r));
-  $('#vtitle').textContent = r === 'r-ploeg' && S.tname ? S.tname(S.team) : RVIEWS[r];
+  $('#vtitle').innerHTML = r === 'r-ploeg' && S.tname ? TEAM(S.team, 'lg') : esc(RVIEWS[r]);
   $('#q').hidden = ['r-klassement', 'r-week', 'r-maand', 'r-uitslagen', 'r-schorsing'].includes(r);
   if (!S.tname) return;
   renderBoard();
