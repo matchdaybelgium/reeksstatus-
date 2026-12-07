@@ -797,7 +797,7 @@ function renderRPer(kind) {
     (!list.length ? empty(kind === 'w' ? 'Geen goals in deze week (of niet gespeeld).' : 'Geen goals in deze maand.') :
     `<div class="big3">${card(1)}${card(2)}${card(3)}</div>
     <h3 style="margin:8px 0 10px">Alle doelpuntenmakers · ${esc(lbl)}</h3>
-    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--or-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
+    <ol class="list">${list.map(r => `<li${r.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>`);
 }
 const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const isMine = m => [m.homeTeam && m.homeTeam.id, m.awayTeam && m.awayTeam.id].map(String).includes(S.team);
@@ -820,7 +820,7 @@ function matchDetails(m) {
 }
 function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
-  return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--or-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
+  return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
     <span class="t h">${esc(m.homeTeam && m.homeTeam.name)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${esc(m.awayTeam && m.awayTeam.name)}</span>
     <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · klik voor goals en kaarten' : ''}</span>${open ? matchDetails(m) : ''}</li>`;
 }
@@ -884,7 +884,7 @@ function renderSchorsing() {
   const vs = (m, t) => { if (!m) return 'volgende match nog niet gekend'; const home = String(m.homeTeam.id) === t, opp = home ? m.awayTeam : m.homeTeam, [y, mo, d] = m.startTime.slice(0, 10).split('-').map(Number);
     return `${DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()].slice(0, 2)} ${d} ${MON_S[mo - 1]} ${home ? 'tegen' : 'op'} ${esc(opp && opp.name)}`; };
   const open = list.filter(x => x.status === 'open').filter(only), past = list.filter(x => x.status !== 'open').filter(only).reverse(), dg = danger.filter(only);
-  const row = (x, extra) => `<li${x.t === S.team ? ' style="background:var(--or-soft)"' : ''}><span class="pos">${x.red ? '<span class="card cr"></span>' : '<span class="card cy"></span>'}</span><span class="who"><b>${esc(x.n)}</b><span>${esc(S.tname(x.t))} · ${esc(x.why)}</span></span><span class="note" style="text-align:right">${extra}</span></li>`;
+  const row = (x, extra) => `<li${x.t === S.team ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${x.red ? '<span class="card cr"></span>' : '<span class="card cy"></span>'}</span><span class="who"><b>${esc(x.n)}</b><span>${esc(S.tname(x.t))} · ${esc(x.why)}</span></span><span class="note" style="text-align:right">${extra}</span></li>`;
   $('#v-r-schorsing').innerHTML = `<div class="tools">
       <label class="note">Schorsing na <select id="limit">${[3, 4, 5].map(n => `<option${n === limit ? ' selected' : ''}>${n}</option>`).join('')}</select> gele kaarten</label>
       <button class="chip" type="button" id="onlyMine" aria-pressed="${S.sOnlyMine}">Alleen ${esc(S.tname(S.team))}</button></div>
@@ -897,10 +897,20 @@ function renderSchorsing() {
     ${past.length ? `<ol class="list">${past.map(x => row(x, x.status === 'uitgezeten' ? 'uitgezeten: ' + vs(x.next, x.t) : 'speelde toch mee: ' + vs(x.next, x.t))).join('')}</ol>` : empty('Nog geen.')}`;
 }
 function renderRTop() {
-  const rows = filt(S.players.filter(p => p.g > 0)).sort((a, b) => b.g - a.g || a.min - b.min).slice(0, 50);
-  $('#v-r-top').innerHTML = !rows.length ? empty('Nog geen doelpunten.') :
-    `<div class="scroll"><table><thead><tr><th>#</th><th>Speler</th><th>Ploeg</th><th class="n">Goals</th><th class="n">Matchen</th><th class="n hide-s">Min/goal</th></tr></thead><tbody>` +
-    rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${1 + rows.filter(x => x.g > r.g).length}</td><td class="name">${esc(r.n)}</td><td>${esc(S.tname(r.t))}</td><td class="n">${goalsTxt(r)}</td><td class="n">${r.mp}</td><td class="n hide-s">${Math.round(r.min / r.g)}</td></tr>`).join('') + '</tbody></table></div>';
+  const all = S.players.filter(p => p.g > 0).sort((a, b) => b.g - a.g || a.min - b.min);
+  const rk = r => 1 + all.filter(x => x.g > r.g).length;
+  const rows = filt(all), show = rows.slice(0, S.topShow || 50);
+  const places = [1, 2, 3].map(n => all.filter(r => rk(r) === n));
+  const card = n => { const ps = places[n - 1]; if (!ps.length) return '';
+    return `<article class="rcard p${n}"><div class="mini m${n}">${n}</div><div class="nm">${ps.slice(0, 3).map(r => esc(r.n)).join('<br>')}${ps.length > 3 ? `<div class="note">+ ${ps.length - 3} anderen</div>` : ''}</div>
+      <div class="note">${esc([...new Set(ps.slice(0, 3).map(r => S.tname(r.t)))].join(' · '))}</div><div class="g">${ps[0].g}</div><div class="note">${ps[0].g === 1 ? 'goal' : 'goals'}</div></article>`; };
+  const q = $('#q').value.trim();
+  $('#v-r-top').innerHTML = !all.length ? empty('Nog geen doelpunten.') :
+    `<div class="head"><p class="note">Meeste goals van het hele seizoen. Penalty's tellen mee, eigen doelpunten niet. Evenveel goals = gedeelde plaats.</p></div>` +
+    (q ? '' : `<div class="big3">${card(1)}${card(2)}${card(3)}</div><h3 style="margin:8px 0 10px">Alle doelpuntenmakers</h3>`) +
+    (!rows.length ? empty('Geen speler of ploeg gevonden.') :
+    `<ol class="list">${show.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(S.tname(r.t))} · ${r.mp} ${r.mp === 1 ? 'match' : 'matchen'}${r.pen ? ` · ${r.pen} pen.` : ''}</span></span><span class="gpill">${BALL}${r.g}</span></li>`).join('')}</ol>` +
+    (rows.length > show.length ? `<button class="more" type="button" data-topmore="1">Toon meer (${rows.length - show.length})</button>` : ''));
 }
 function renderKaarten() {
   const rows = filt(S.players.filter(p => p.y + p.yr + p.r > 0)).sort((a, b) => (b.yr + b.r) - (a.yr + a.r) || b.y - a.y).slice(0, 50);
@@ -1075,6 +1085,7 @@ $('#niveau').addEventListener('change', () => { fillReeks($('#niveau').value); i
 $('#reeks').addEventListener('change', () => { if ($('#reeks').value) load($('#reeks').value); });
 $('#team').addEventListener('change', () => { S.team = $('#team').value; store.set('rs-team-' + S.sid, S.team); render(); });
 $('#q').addEventListener('input', render);
+$('#v-r-top').addEventListener('click', e => { if (e.target.closest('[data-topmore]')) { S.topShow = (S.topShow || 50) + 50; renderRTop(); } });
 $('#reload').addEventListener('click', () => { if (!S.started) { go('r-ploeg'); return; } S.sid && load(S.sid, true); go(RVIEWS[route()] ? route() : 'r-ploeg'); });
 $('#v-r-ploeg').addEventListener('click', e => { const th = e.target.closest('th[data-k]'); if (!th) return; const k = th.dataset.k; S.sort = { k, d: S.sort.k === k ? -S.sort.d : -1 }; renderPloeg(); });
 ['w', 'm'].forEach(kind => $('#v-r-' + (kind === 'w' ? 'week' : 'maand')).addEventListener('click', e => {
