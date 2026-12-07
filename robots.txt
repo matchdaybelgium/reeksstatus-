@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /update.html
+Sitemap: https://matchdaybelgium.github.io/reeksstatus-/sitemap.xml
