@@ -251,6 +251,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.results{position:static;margin-top:8px;max-height:min(60vh,460px)}
 .top{background:rgba(14,21,36,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
 .welcome{background:radial-gradient(900px 420px at 50% -12%,rgba(224,33,58,.30),transparent 70%),linear-gradient(180deg,#121a2b,#0d1424)}
 .hero,.home-hero{background:radial-gradient(800px 380px at 85% -25%,rgba(224,33,58,.20),transparent 70%),linear-gradient(180deg,#121a2b,#0e1525)}
@@ -1086,7 +1087,7 @@ async function runSearch(inp, res) {
     const [series, clubs] = await Promise.all([mode === 'club' ? [] : doSearch(q, 'competition', 25), mode === 'competition' ? [] : doSearch(q, 'club', mode === 'club' ? 12 : 8)]);
     if (nr !== searchNr) return;
     const html = (series.length ? '<h4>Reeksen</h4>' + series.map(s => `<button type="button" data-sid="${esc(s.id)}">${esc(cleanName(s.seriesName))}</button>`).join('') : '') +
-      (clubs.length ? '<h4>Clubs</h4>' + clubs.map(c => `<button type="button" data-club="${esc(c.id)}">${esc(c.clubName)} <small>stamnr. ${esc(c.registrationNumber)}</small></button>`).join('') : '');
+      (clubs.length ? '<h4>Kies je club</h4>' + clubs.map(c => `<button type="button" data-club="${esc(c.id)}">${esc(c.clubName)} <small>stamnr. ${esc(c.registrationNumber)}</small></button>`).join('') : '');
     showResults(html || (mode === 'club' ? '<p>Geen ploeg gevonden. Typ een deel van de clubnaam of de gemeente, of kies "Zoek je competitie".</p>' : mode === 'competition' ? '<p>Geen competitie gevonden. Kies hieronder een niveau.</p>' : '<p>Niets gevonden. Typ een deel van de naam van je ploeg of competitie.</p>'));
   } catch (e) { if (nr === searchNr) showResults('<p>Zoeken lukt niet: ' + esc(e.message) + '</p>'); }
 }
