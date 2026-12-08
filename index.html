@@ -1171,7 +1171,7 @@ async function playerSearch(q) {
 function openPlayer(sid, t, n) { go('speler/' + encodeURIComponent(sid) + '/' + encodeURIComponent(t) + '/' + encodeURIComponent(n)); }
 const PL = (t, n) => `<button class="plink" type="button" data-pl="${esc(t + '|' + n)}">${esc(n)}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b || !S.sid) return; const [t, ...n] = b.dataset.pl.split('|'); openPlayer(S.sid, t, n.join('|')); });
-const SP = { prof: null, pid: null, mvp: null, claim: null };
+const SP = { prof: null, pid: null, mvp: null, claim: null, autoClaim: null };
 function spParams() { const [, sid, t, n] = location.hash.slice(1).split('/').map(x => decodeURIComponent(x || '')); return { sid, t, n }; }
 function renderSpeler() {
   const { sid, t, n } = spParams();
@@ -1214,7 +1214,10 @@ async function loadSpExtra(sid, t, n, pid) {
   if (!M) { window.addEventListener('mdb-ready', () => { if (SP.pid === pid) { SP.pid = null; if (route() === 'speler') renderSpeler(); } }, { once: true }); return; }
   try { SP.prof = await M.getPlayer(pid); } catch (e) { SP.prof = null; }
   try { const tl = tally(await M.seriesVotes(sid)); SP.mvp = tl.find(x => String(x.t) === String(t) && x.n.toLowerCase() === n.toLowerCase()) || null; } catch (e) { SP.mvp = null; }
-  if (SP.pid === pid && route() === 'speler') renderSpeler();
+  if (SP.pid === pid && route() === 'speler') {
+    renderSpeler();
+    if (SP.autoClaim === pid) { SP.autoClaim = null; const b = document.querySelector('[data-sp=claim], [data-sp=edit]'); if (b) b.click(); }
+  }
 }
 function spForm(prof) {
   const num = (id, l, v, min, max, unit) => `<label class="fld">${l}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${v || ''}" placeholder="${unit}"></label>`;
@@ -1298,17 +1301,32 @@ function showAccount(msg) {
   openDlg('Mijn account', 'i-user', `<div><p style="font:800 20px/1.2 Archivo,Inter,sans-serif">${esc(userName())}</p><p class="note">${esc(u.email || '')}</p></div>
     ${u.emailVerified ? '' : `<div class="warnbox">Bevestig eerst je e-mailadres via de link in je mailbox (kijk ook bij spam). Daarna kun je stemmen.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="vbtn" type="button" data-a="verified">Ik heb bevestigd</button><button class="vbtn ghost" type="button" data-a="resend">${ICO('i-mail')}Mail opnieuw sturen</button></div>`}
-    <div class="mvp-r" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tlogo ph">${ICO('i-shield')}</span><span class="who"><b>${pl ? esc(pl.n) : 'Ben je zelf speler?'}</b><span>${pl ? esc(pl.tn || '') : 'Koppel je account aan je naam op het wedstrijdblad.'}</span></span><button class="vbtn ghost" type="button" data-a="player">${pl ? 'Wijzig' : 'Ik ben speler'}</button></div>
+    <div class="mvp-r" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tlogo ph">${ICO('i-shield')}</span><span class="who"><b>${pl ? esc(pl.n) : 'Ben je zelf speler?'}</b><span>${pl ? esc(pl.tn || '') : 'Koppel je account aan je naam op het wedstrijdblad.'}</span></span><button class="vbtn ghost" type="button" data-a="player">${pl ? 'Mijn profiel' : 'Ik ben speler'}</button></div>
     <p class="ok" id="a-err">${esc(msg || '')}</p>
     <button class="vbtn ghost" type="button" data-a="logout">Uitloggen</button>`);
 }
 function showPlayerPick() {
-  if (!S.tname || !S.players.length) { showAccount('Open eerst je competitie via Zoek je ploeg, dan kun je jezelf kiezen.'); return; }
-  const byTeam = S.teams.map(t => ({ t, ps: S.players.filter(p => String(p.t) === String(t.id)).sort((a, b) => a.n.localeCompare(b.n)) })).filter(x => x.ps.length);
-  openDlg('Ik ben speler', 'i-shield', `<p class="note">Kies je naam zoals op het wedstrijdblad van ${esc(S.name)}. Je kunt niet op jezelf stemmen.</p>
-    <label class="fld">Jouw naam<select id="a-pl"><option value="">Kies…</option>${byTeam.map(x => `<optgroup label="${esc(x.t.name)}">${x.ps.map(p => `<option value="${esc(p.t + '|' + p.n)}">${esc(p.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-    <p class="err" id="a-err"></p><button class="btn" type="button" data-a="saveplayer">Opslaan</button>`);
+  openDlg('Ik ben speler', 'i-shield', `<p class="note">Typ je naam zoals op het wedstrijdblad en kies jezelf. Daarna vul je je profiel in (rugnummer, lengte, gewicht…). Je kunt niet op jezelf stemmen.</p>
+    <label class="fld">Jouw naam<input id="a-plq" type="search" autocomplete="name" placeholder="Voornaam en/of achternaam"></label>
+    <div id="a-plres" class="db" style="padding:0;gap:8px"></div><p class="err" id="a-err"></p>`);
+  setTimeout(() => { const i = $('#a-plq'); if (i) i.focus(); }, 50);
 }
+let PLQ_T = null;
+dlg.addEventListener('input', e => {
+  if (e.target.id !== 'a-plq') return;
+  clearTimeout(PLQ_T);
+  PLQ_T = setTimeout(async () => {
+    const q = e.target.value.trim(), box = $('#a-plres'); if (!box) return;
+    if (q.length < 3) { box.innerHTML = ''; return; }
+    box.innerHTML = '<p class="note">Zoeken…</p>';
+    const d = await loadIndex();
+    if (!d) { box.innerHTML = '<p class="note">Zoeken is nog niet beschikbaar.</p>'; return; }
+    const words = norm(q).split(/\s+/).filter(Boolean), hits = [];
+    for (const p of d.p) { if (words.every(w => norm(p[0]).includes(w))) { hits.push(p); if (hits.length > 30) break; } }
+    hits.sort((a, b) => b[2] - a[2]);
+    box.innerHTML = hits.length ? hits.slice(0, 12).map(p => { const t = d.t[p[1]], sr = d.s[t[2]]; return `<button class="mvp-r" type="button" style="grid-template-columns:minmax(0,1fr) auto;text-align:left;border:1px solid var(--line);cursor:pointer;color:inherit;font:inherit" data-a="pickme" data-p="${esc(sr[0] + '|' + t[0] + '|' + p[0])}"><span class="who"><b>${esc(p[0])}</b><span>${esc(t[1])} · ${esc(sr[1])}</span></span><span class="note">${p[2]} m</span></button>`; }).join('') : '<p class="note">Niemand gevonden. Typ een deel van je voor- of achternaam.</p>';
+  }, 250);
+});
 dlg.addEventListener('submit', async e => {
   if (e.target.id !== 'aform') return;
   e.preventDefault();
@@ -1330,8 +1348,8 @@ dlg.addEventListener('click', async e => {
     if (act === 'resend') { await M.resend(); showAccount('Mail opnieuw verstuurd.'); }
     if (act === 'verified') { await M.refresh(); if (M.user && M.user.emailVerified) { closeDlg(); afterLogin(); } else showAccount('Nog niet bevestigd. Klik op de link in de mail en probeer opnieuw.'); }
     if (act === 'logout') { await M.logout(); closeDlg(); }
-    if (act === 'player') showPlayerPick();
-    if (act === 'saveplayer') { const v = $('#a-pl').value; if (!v) return err('Kies je naam.'); const [t, ...n] = v.split('|'); await M.saveProfile({ name: userName() || n.join('|'), player: { k: v, n: n.join('|'), t, tn: S.tname(t), s: S.sid } }); showAccount('Opgeslagen.'); }
+    if (act === 'player') { const pl = M.profile && M.profile.player; if (pl && pl.s && pl.t && pl.n) { closeDlg(); openPlayer(pl.s, pl.t, pl.n); } else showPlayerPick(); }
+    if (act === 'pickme') { const [sid, t, ...n] = a.dataset.p.split('|'); closeDlg(); SP.autoClaim = pidOf(t, n.join('|')); openPlayer(sid, t, n.join('|')); }
     if (act === 'login') showAccount();
     if (act === 'vote') await submitVote(a.dataset.m);
   } catch (x) { err(fbErr(x)); }
