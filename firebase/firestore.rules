@@ -30,7 +30,7 @@ service cloud.firestore {
     }
 
     function validPlayer(d) {
-      return d.keys().hasOnly(['owner', 'n', 't', 's', 'tn', 'h', 'w', 'nr', 'pos', 'foot', 'at'])
+      return d.keys().hasOnly(['owner', 'n', 't', 's', 'tn', 'h', 'w', 'nr', 'pos', 'foot', 'bd', 'at'])
         && d.owner == request.auth.uid
         && d.n is string && d.n.size() > 0 && d.n.size() < 80
         && d.t is string && d.t.size() > 0 && d.t.size() < 20
@@ -41,6 +41,7 @@ service cloud.firestore {
         && (!('nr' in d) || (d.nr is int && d.nr >= 1 && d.nr <= 99))
         && (!('pos' in d) || d.pos in ['Doelman', 'Verdediger', 'Middenvelder', 'Aanvaller'])
         && (!('foot' in d) || d.foot in ['Rechts', 'Links', 'Beide'])
+        && (!('bd' in d) || (d.bd is string && d.bd.matches('^(19[4-9][0-9]|20[0-2][0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')))
         && d.at == request.time;
     }
 
