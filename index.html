@@ -2004,17 +2004,18 @@ async function cardMatch(c, md) {
   const d = new Date(md.start), o = md.o;
   cardBase(c, md.sname, `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} · ${String(md.start).slice(11, 16)}`);
   const [hi, ai] = await Promise.all([logoImg(md.h.logo), logoImg(md.a.logo)]);
-  const L = 250, xl = 120, xr = CW - 120 - L, y0 = 330;
+  const G = goalList(md), nG = Math.min(7, Math.max(G.h.length, G.a.length));
+  const L = 250, xl = 120, xr = CW - 120 - L, y0 = 300 + Math.max(0, Math.round((900 - (L + 170 + nG * 50)) / 2));
   drawLogo(c, hi, xl, y0, L); drawLogo(c, ai, xr, y0, L);
   c.textAlign = 'center'; c.fillStyle = '#fff'; const sc = `${o.homeTeamGoals}-${o.awayTeamGoals}`; fit(c, sc, 900, 168, 300, 90); c.fillText(sc, CW / 2, y0 + 185);
   c.fillStyle = C_MUTE; c.font = '700 24px Inter'; c.fillText('EINDE WEDSTRIJD', CW / 2, y0 + 240);
   c.fillStyle = '#fff'; c.font = '800 38px Archivo';
   wrapT(c, md.h.name.toUpperCase(), 330, 2).forEach((l, i) => c.fillText(l, xl + L / 2, y0 + L + 64 + i * 46));
   wrapT(c, md.a.name.toUpperCase(), 330, 2).forEach((l, i) => c.fillText(l, xr + L / 2, y0 + L + 64 + i * 46));
-  const G = goalList(md), top = y0 + L + 170;
+  const top = y0 + L + 170;
   if (G.h.length || G.a.length) {
     c.fillStyle = 'rgba(255,255,255,.09)'; c.fillRect(70, top - 52, CW - 140, 2);
-    c.font = '34px sans-serif'; c.fillText('⚽', CW / 2, top + 4);
+    const bx = CW / 2, by = top - 10; c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 16, 0, Math.PI * 2); c.fill(); c.fillStyle = '#0b1020'; c.beginPath(); for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; c.lineTo(bx + 7 * Math.cos(a), by + 7 * Math.sin(a)); } c.closePath(); c.fill();
     const line = (g, i, home) => { const y = top + i * 50, x = home ? CW / 2 - 50 : CW / 2 + 50, mt = '  ' + msTxt(g.ms);
       c.font = '600 31px Inter'; const mw = c.measureText(mt).width; c.font = '700 31px Inter';
       const nm = wrapT(c, g.n, 400 - mw, 1)[0];
