@@ -253,9 +253,11 @@ var Collector = (function () {
       `<meta property="og:title" content="${escH(o.title)}">\n<meta property="og:description" content="${escH(o.desc)}">\n<meta property="og:url" content="${escH(o.url)}">\n<link rel="icon" href="${ICON}">\n<style>${CSS}</style>\n</head>\n<body>\n` +
       `<header><a href="${o.home}">Matchday <span>Belgium</span></a></header>\n<main>\n${o.body}\n</main>\n<footer>Data: digitale wedstrijdbladen van de RBFA. Goals = gewone goals + penaltygoals. Bijgewerkt op ${escH(o.date)}.</footer>\n</body>\n</html>\n`;
   }
+  function careerKey(n) { return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function careerShard(k) { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h & 63).toString(16).padStart(2, '0'); }
   function buildPages(series, matchesBySeries, rankings, meta) {
     const base = meta.base.replace(/\/?$/, '/'), season = meta.season || '', date = new Date(meta.generated || Date.now()).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
-    const files = [], links = [], IDX = { v: 1, season, s: [], t: [], p: [] };
+    const files = [], links = [], IDX = { v: 1, season, s: [], t: [], p: [] }, CAR = {};
     series.forEach((s, si) => {
       const T = new Map();
       for (const m of matchesBySeries[si] || []) {
@@ -277,7 +279,8 @@ var Collector = (function () {
       const tfile = id => 'ploeg/' + (slug(tname(id)) || 'ploeg') + '-' + id + '.html';
       // spelersindex voor zoeken op naam
       IDX.s.push([s.id, name]);
-      teamIds.forEach(id => { const t = T.get(id); if (!t) return; const ti = IDX.t.push([id, tname(id), IDX.s.length - 1]) - 1; for (const p of t.P.values()) IDX.p.push([p.n, ti, p.mp, p.g]); });
+      teamIds.forEach(id => { const t = T.get(id); if (!t) return; const ti = IDX.t.push([id, tname(id), IDX.s.length - 1]) - 1;
+        for (const p of t.P.values()) { IDX.p.push([p.n, ti, p.mp, p.g]); const k = careerKey(p.n), sh = careerShard(k); (CAR[sh] = CAR[sh] || {}); (CAR[sh][k] = CAR[sh][k] || []).push([tname(id), name, s.lvl, s.id, id, p.mp, p.g]); } });
       const body = `<p class="kick">${escH(LV[s.lvl] || '')} · seizoen ${escH(season)}</p>\n<h1>${escH(name)}</h1>\n` +
         `<p>Klassement, topscorers en alle spelers van ${escH(name)}. Bijgewerkt op ${escH(date)}.</p>\n<a class="btn" href="../?reeks=${encodeURIComponent(s.id)}#r-ploeg">Bekijk alles live: uitslagen, scheidsrechters, schorsingen</a>\n` +
         (rk.length ? `<h2>Klassement</h2>\n<div class="scroll"><table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">W</th><th class="n">G</th><th class="n">V</th><th class="n">Doelsaldo</th><th class="n">Punten</th></tr></thead><tbody>` +
@@ -321,10 +324,14 @@ var Collector = (function () {
     files.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       [base, base + 'reeks/', ...links.map(l => l.url)].map(u => `  <url><loc>${escH(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n' });
     files.push({ path: 'spelers.json', content: JSON.stringify(IDX) });
+    // loopbaan: per seizoen 64 kleine bestanden, zodat een profiel maar één bestand per seizoen moet laden
+    for (let i = 0; i < 64; i++) { const sh = i.toString(16).padStart(2, '0'); files.push({ path: `loopbaan/${season}/${sh}.json`, content: JSON.stringify(CAR[sh] || {}) }); }
+    const seasons = [...new Set([season, ...((meta.seasons || []).filter(x => /^\d{4}-\d{4}$/.test(x)))])].sort().reverse();
+    files.push({ path: 'loopbaan/seizoenen.json', content: JSON.stringify(seasons) });
     files.push({ path: 'robots.txt', content: `User-agent: *\nAllow: /\nDisallow: /update.html\nSitemap: ${base}sitemap.xml\n` });
     return files;
   }
 
-  return { gql, season, classify, discoverSeries, compact, minutes, monday, collectAll, build, buildPages, slug };
+  return { gql, season, classify, discoverSeries, compact, minutes, monday, collectAll, build, buildPages, slug, careerKey, careerShard };
 })();
 if (typeof module !== 'undefined') module.exports = Collector;

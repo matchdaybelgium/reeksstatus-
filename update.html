@@ -127,7 +127,8 @@ $('#start').addEventListener('click', async () => {
     $('#dl').hidden = false;
     const sum = `${data.totals.matches} matchen, ${data.totals.goals} goals` + (r.failed ? `, ${r.failed} verzoeken mislukt` : '');
     if (token) {
-      const files = [{ path: 'data.js', content: text }, ...Collector.buildPages(r.series, r.matchesBySeries, r.rankings, { base, season: r.season, generated: data.generated })];
+      let seasons = []; try { const rs = await fetch('loopbaan/seizoenen.json', { cache: 'no-store' }); if (rs.ok) seasons = await rs.json(); } catch (e) { /* eerste keer */ }
+      const files = [{ path: 'data.js', content: text }, ...Collector.buildPages(r.series, r.matchesBySeries, r.rankings, { base, season: r.season, generated: data.generated, seasons })];
       await publishAll(token, files);
       $('#msg').textContent = `Klaar en gepubliceerd: ${sum}, plus ${files.length - 1} vindbare pagina's voor Google. De site is binnen 1 à 2 minuten bijgewerkt.`;
     } else {

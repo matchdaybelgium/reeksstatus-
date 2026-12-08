@@ -253,6 +253,16 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+ol.car{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.car>li{display:grid;grid-template-columns:44px 18px minmax(0,1fr);gap:10px;align-items:start;position:relative}
+ol.car>li:not(:last-child)::after{content:"";position:absolute;left:62px;top:24px;bottom:-14px;border-left:2px dashed var(--line)}
+.car-se{font:800 14px/1 Archivo,Inter,sans-serif;padding-top:12px;text-align:right}
+.car-dot{width:14px;height:14px;border-radius:50%;background:var(--gold);margin-top:12px;box-shadow:0 0 0 4px rgba(242,194,48,.18);position:relative;z-index:1}
+.car-items{display:grid;gap:8px}
+.car-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.car-it .tlogo{width:38px;height:38px;border-radius:10px;grid-row:1/3}
+.car-it .lvb{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;justify-self:end}
+.car-it .car-n{grid-column:3;justify-self:end;font-size:12.5px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,340px));gap:16px;align-items:start}
 .kbox{display:grid;gap:8px}
 .khead{display:flex;align-items:center;gap:9px}
@@ -1182,6 +1192,16 @@ function renderRank() {
 /* ---------- spelersprofielen ---------- */
 const pslug = n => String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pidOf = (t, n) => String(t) + '_' + pslug(n);
+const careerKey = n => String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const careerShard = k => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h & 63).toString(16).padStart(2, '0'); };
+const LVS = { 1: '1e Afd.', 2: '2e Afd.', 3: '3e Afd.', 4: 'P1', 5: 'P2', 6: 'P3', 7: 'P4' };
+async function loadCareer(n) {
+  const k = careerKey(n), sh = careerShard(k);
+  let seasons = []; try { const r = await fetch('loopbaan/seizoenen.json'); if (r.ok) seasons = await r.json(); } catch (e) { return null; }
+  const out = [];
+  await Promise.all(seasons.map(async se => { try { const r = await fetch(`loopbaan/${se}/${sh}.json`); if (!r.ok) return; const d = await r.json(); (d[k] || []).forEach(x => out.push({ se, tn: x[0], sn: x[1], lvl: x[2], sid: x[3], t: x[4], mp: x[5], g: x[6] })); } catch (e) { /* seizoen overslaan */ } }));
+  return out.sort((a, b) => b.se.localeCompare(a.se) || a.lvl - b.lvl);
+}
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 let IDX = null, IDXP = null;
 function loadIndex() { if (!IDXP) IDXP = fetch('spelers.json').then(r => r.ok ? r.json() : null).then(d => { IDX = d; return d; }).catch(() => null); return IDXP; }
@@ -1198,7 +1218,7 @@ async function playerSearch(q) {
 function openPlayer(sid, t, n) { go('speler/' + encodeURIComponent(sid) + '/' + encodeURIComponent(t) + '/' + encodeURIComponent(n)); }
 const PL = (t, n) => `<button class="plink" type="button" data-pl="${esc(t + '|' + n)}">${esc(n)}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b || !S.sid) return; const [t, ...n] = b.dataset.pl.split('|'); openPlayer(S.sid, t, n.join('|')); });
-const SP = { prof: null, pid: null, mvp: null, claim: null, autoClaim: null };
+const SP = { prof: null, pid: null, mvp: null, claim: null, autoClaim: null, car: undefined };
 function spParams() { const [, sid, t, n] = location.hash.slice(1).split('/').map(x => decodeURIComponent(x || '')); return { sid, t, n }; }
 function renderSpeler() {
   const { sid, t, n } = spParams();
@@ -1209,7 +1229,7 @@ function renderSpeler() {
     return;
   }
   const pid = pidOf(t, n);
-  if (SP.pid !== pid) { SP.pid = pid; SP.prof = undefined; SP.mvp = undefined; loadSpExtra(sid, t, n, pid); }
+  if (SP.pid !== pid) { SP.pid = pid; SP.prof = undefined; SP.mvp = undefined; SP.car = undefined; loadSpExtra(sid, t, n, pid); loadCareer(n).then(c => { if (SP.pid === pid) { SP.car = c; if (route() === 'speler') renderSpeler(); } }); }
   const r = S.players.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()) || { t, n, mp: 0, bs: 0, min: 0, g: 0, pen: 0, y: 0, yr: 0, r: 0 };
   const prof = SP.prof, M = mdb(), me = M && M.user, mine = prof && me && prof.owner === me.uid;
   const badge = (ic, v, l) => `<span class="sp-b">${ICO(ic)}${esc(v)}<small>${esc(l)}</small></span>`;
@@ -1229,12 +1249,25 @@ function renderSpeler() {
   const mvp = SP.mvp;
   $('#sp-body').innerHTML = `<h2 class="sec-t">${ICO('i-layers')}Statistieken</h2>
     <div class="sp-stats">${stat(r.mp, 'matchen')}${stat(r.bs, 'basisplaatsen')}${stat(r.g, r.pen ? `goals (${r.pen} pen.)` : 'goals')}${stat(r.min, 'minuten')}${stat(r.g ? Math.round(r.min / r.g) + "'" : '–', 'minuten per goal')}${stat(r.y, 'gele kaarten')}${stat(r.yr + r.r, 'rode kaarten')}${stat(mvp === undefined ? '…' : mvp ? mvp.p : 0, mvp && mvp.f ? `MVP-punten · ${mvp.f}× gekozen als nr. 1` : 'MVP-punten')}</div>
+    ${careerHtml(SP.car, t)}
     <h2 class="sec-t" style="margin-top:clamp(28px,4vw,44px)">${ICO('i-score')}Matchen van ${esc(n.split(' ')[0])}</h2>
     ${ms.length ? `<ol class="list">${ms.map(m => { const pl = m.p.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()), home = m.h[0] === String(t), opp = home ? m.a : m.h;
       const ev = pl.e.map(([ty, mi]) => ({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty] ? `<span title="${esc(mi)}'">${({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty]}</span>` : '').join(' ');
       const cm = S.cal.find(x => String(x.id) === String(m.id)), o = (cm && cm.outcome) || {};
       const sc = o.homeTeamGoals != null ? (home ? `${o.homeTeamGoals}-${o.awayTeamGoals}` : `${o.awayTeamGoals}-${o.homeTeamGoals}`) : '';
       return `<li class="sp-m"><span class="d">${esc(fmtDate(String(m.d).slice(0, 10)))}</span><span class="who"><b>${home ? 'tegen' : 'op'} <button class="tlink" type="button" data-team="${esc(opp[0])}">${esc(S.tname(opp[0]) || opp[1])}</button></b><span>${[sc, minutes(pl) + ' min' + (pl.s ? '' : ' (invaller)')].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ev">${ev}</span></li>`; }).join('')}</ol>` : empty('Nog geen matchen gespeeld dit seizoen.')}`;
+}
+function careerHtml(car, t) {
+  const head = `<h2 class="sec-t" style="margin-top:clamp(28px,4vw,44px)">${ICO('i-trophy')}Loopbaan</h2>`;
+  if (car === undefined) return head + '<p class="note">Loopbaan laden…</p>';
+  if (!car || !car.length) return head + '<p class="note">Nog geen loopbaan bekend.</p>';
+  const clubs = new Set(car.map(c => c.tn.replace(/\s+[A-H]$/, ''))).size, seas = new Set(car.map(c => c.se)).size;
+  const lv = car.map(c => c.lvl).filter(Boolean), hi = Math.min(...lv), lo = Math.max(...lv);
+  const stat = (v, l) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+  const bySe = []; car.forEach(c => { let g = bySe.find(x => x.se === c.se); if (!g) bySe.push(g = { se: c.se, items: [] }); g.items.push(c); });
+  return head + `<div class="tsum">${stat(clubs, clubs === 1 ? 'club' : 'clubs')}${stat(seas, seas === 1 ? 'seizoen' : 'seizoenen')}${stat(LVS[hi] || '–', 'hoogste niveau')}${stat(LVS[lo] || '–', 'laagste niveau')}</div>
+    <ol class="car">${bySe.map(g => `<li><span class="car-se">${esc(g.se.slice(2, 4) + '/' + g.se.slice(7, 9))}</span><span class="car-dot"></span><div class="car-items">${g.items.map(c => `<div class="car-it">${S.logo && S.logo(c.t) ? LOGO(c.t) : `<span class="tlogo ph">${ICO('i-shield')}</span>`}<div class="who"><b>${String(c.t) === String(t) ? esc(c.tn) : (S.sid === c.sid ? `<button class="tlink" type="button" data-team="${esc(c.t)}">${esc(c.tn)}</button>` : esc(c.tn))}</b><span>${esc(c.sn)}</span></div><span class="lvb">${esc(LVS[c.lvl] || '')}</span><span class="note car-n">${c.mp} m · ${c.g} g</span></div>`).join('')}</div></li>`).join('')}</ol>
+    <p class="note">Elk seizoen komt er automatisch bij (vanaf 2026-2027). Herkend op naam, dus bij spelers met dezelfde naam kan een ploeg van iemand anders verschijnen.</p>`;
 }
 async function loadSpExtra(sid, t, n, pid) {
   const M = mdb();
