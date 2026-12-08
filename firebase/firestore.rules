@@ -19,14 +19,42 @@ service cloud.firestore {
         && d.at == request.time;
     }
 
-    // Profielen: iedereen mag lezen, alleen jijzelf mag je eigen profiel aanpassen
+    function optNum(d, k, lo, hi) { return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi); }
+    function optStr(d, k, mx) { return !(k in d) || (d[k] is string && d[k].size() <= mx); }
+
+    // Profielen (spelers, trainers, staf): iedereen mag lezen, alleen jijzelf past je eigen profiel aan
     match /users/{uid} {
       allow read: if true;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'player', 'at'])
+        && request.resource.data.keys().hasOnly(['name', 'player', 'at', 'role', 'sub', 'club', 'team', 'sid', 'pid', 'photo', 'bio', 'nr', 'pos', 'h', 'w', 'foot', 'bd'])
         && request.resource.data.name is string
-        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40;
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && (!('role' in request.resource.data) || request.resource.data.role in ['Speler', 'Trainer', 'Staf'])
+        && optStr(request.resource.data, 'sub', 40) && optStr(request.resource.data, 'club', 80)
+        && optStr(request.resource.data, 'team', 20) && optStr(request.resource.data, 'sid', 40)
+        && optStr(request.resource.data, 'bio', 300)
+        && (!('pid' in request.resource.data) || (request.resource.data.pid is string
+            && get(/databases/$(database)/documents/players/$(request.resource.data.pid)).data.owner == uid))
+        && (!('photo' in request.resource.data) || (request.resource.data.photo is string
+            && request.resource.data.photo.size() <= 150000
+            && request.resource.data.photo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')))
+        && optNum(request.resource.data, 'nr', 1, 99) && optNum(request.resource.data, 'h', 120, 230) && optNum(request.resource.data, 'w', 35, 180)
+        && (!('pos' in request.resource.data) || request.resource.data.pos in ['Doelman', 'Verdediger', 'Middenvelder', 'Aanvaller'])
+        && (!('foot' in request.resource.data) || request.resource.data.foot in ['Rechts', 'Links', 'Beide'])
+        && (!('bd' in request.resource.data) || (request.resource.data.bd is string && request.resource.data.bd.matches('^(19[4-9][0-9]|20[0-2][0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')));
       allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Volgen: 'a' volgt 'b'
+    match /follows/{fid} {
+      allow read: if true;
+      allow create: if signedIn() && fid == request.auth.uid + '_' + request.resource.data.b
+        && request.resource.data.keys().hasOnly(['a', 'b', 'at'])
+        && request.resource.data.a == request.auth.uid && request.resource.data.b is string
+        && request.resource.data.b != request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.resource.data.b))
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && resource.data.a == request.auth.uid;
     }
 
     function validPlayer(d) {
