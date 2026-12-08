@@ -253,6 +253,24 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+#e-roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-av img.ph2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.avs{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#e0213a,#7d0d20);color:#fff;display:inline-grid;place-items:center;font:800 15px/1 Archivo,Inter,sans-serif;flex:none;overflow:hidden}
+.avs img{width:100%;height:100%;object-fit:cover}
+.acct .av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fol{display:flex;gap:18px;margin-top:12px}
+.fol button{background:none;border:0;color:var(--ink);cursor:pointer;padding:0;text-align:left}
+.fol b{display:block;font:800 22px/1 Archivo,Inter,sans-serif}.fol span{font-size:13px;color:var(--mute)}
+.rolb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;background:rgba(96,165,250,.14);color:#93c5fd}
+.rolb.Trainer{background:rgba(251,146,60,.14);color:#fdba74}.rolb.Staf{background:rgba(167,139,250,.16);color:#c4b5fd}
+.vbtn.follow{background:var(--gold);color:#1b1405}.vbtn.follow.on{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.ppick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.ppick .prev{width:84px;height:84px;border-radius:22px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--mute)}
+.ppick .prev img{width:100%;height:100%;object-fit:cover}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.bio{margin-top:12px;max-width:640px;color:var(--ink);white-space:pre-line}
+textarea.fldta{min-height:80px;border-radius:12px;border:1px solid var(--line);background:#0e1526;color:var(--ink);padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
 ol.car{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 ol.car>li{display:grid;grid-template-columns:44px 18px minmax(0,1fr);gap:10px;align-items:start;position:relative}
 ol.car>li:not(:last-child)::after{content:"";position:absolute;left:62px;top:24px;bottom:-14px;border-left:2px dashed var(--line)}
@@ -628,6 +646,12 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <section class="view" id="v-r-klassement"></section>
     <section class="view" id="v-r-mvp"></section>
   </div></div>
+</div>
+
+<!-- ============ PROFIEL (trainer/staf/speler met account) ============ -->
+<div class="page" id="p-profiel">
+  <section class="band hero"><div class="wrap" id="pf-head"></div></section>
+  <div class="band"><div class="wrap" id="pf-body"></div></div>
 </div>
 
 <!-- ============ SPELER ============ -->
@@ -1205,7 +1229,16 @@ async function loadCareer(n) {
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 let IDX = null, IDXP = null;
 function loadIndex() { if (!IDXP) IDXP = fetch('spelers.json').then(r => r.ok ? r.json() : null).then(d => { IDX = d; return d; }).catch(() => null); return IDXP; }
+let PEOPLE = null;
 async function playerSearch(q) {
+  const M = mdb();
+  if (M && !PEOPLE) { try { PEOPLE = await M.people(); } catch (e) { PEOPLE = []; } }
+  const qw = norm(q).split(/\s+/).filter(Boolean);
+  const ppl = (PEOPLE || []).filter(x => x.name && qw.every(w => norm(x.name).includes(w))).slice(0, 8);
+  const top = ppl.length ? '<h4>Met een profiel</h4>' + ppl.map(x => `<button type="button" data-openp="${esc(x.uid)}">${esc(x.name)} <small>${esc([x.role, x.sub, x.club].filter(Boolean).join(' · '))}</small></button>`).join('') : '';
+  return top + await playerSearchIdx(q);
+}
+async function playerSearchIdx(q) {
   const d = await loadIndex();
   if (!d) return '<p>Zoeken op spelers is nog niet beschikbaar. Probeer later opnieuw.</p>';
   const words = norm(q).split(/\s+/).filter(Boolean);
@@ -1213,7 +1246,7 @@ async function playerSearch(q) {
   for (const p of d.p) { const n = norm(p[0]); if (words.every(w => n.includes(w))) { hits.push(p); if (hits.length > 40) break; } }
   hits.sort((a, b) => b[2] - a[2]);
   if (!hits.length) return '<p>Geen speler gevonden. Typ een deel van de voor- of achternaam.</p>';
-  return '<h4>Kies de speler</h4>' + hits.slice(0, 25).map(p => { const t = d.t[p[1]], sr = d.s[t[2]]; return `<button type="button" data-player="${esc(sr[0] + '|' + t[0] + '|' + p[0])}">${esc(p[0])} <small>${esc(t[1])} · ${esc(sr[1])} · ${p[2]} matchen${p[3] ? ', ' + p[3] + ' goals' : ''}</small></button>`; }).join('');
+  return '<h4>Spelers op het wedstrijdblad</h4>' + hits.slice(0, 25).map(p => { const t = d.t[p[1]], sr = d.s[t[2]]; return `<button type="button" data-player="${esc(sr[0] + '|' + t[0] + '|' + p[0])}">${esc(p[0])} <small>${esc(t[1])} · ${esc(sr[1])} · ${p[2]} matchen${p[3] ? ', ' + p[3] + ' goals' : ''}</small></button>`; }).join('');
 }
 function openPlayer(sid, t, n) { go('speler/' + encodeURIComponent(sid) + '/' + encodeURIComponent(t) + '/' + encodeURIComponent(n)); }
 const PL = (t, n) => `<button class="plink" type="button" data-pl="${esc(t + '|' + n)}">${esc(n)}</button>`;
@@ -1229,20 +1262,21 @@ function renderSpeler() {
     return;
   }
   const pid = pidOf(t, n);
-  if (SP.pid !== pid) { SP.pid = pid; SP.prof = undefined; SP.mvp = undefined; SP.car = undefined; loadSpExtra(sid, t, n, pid); loadCareer(n).then(c => { if (SP.pid === pid) { SP.car = c; if (route() === 'speler') renderSpeler(); } }); }
+  if (SP.pid !== pid) { SP.pid = pid; SP.prof = undefined; SP.mvp = undefined; SP.car = undefined; SP.owner = undefined; loadSpExtra(sid, t, n, pid); loadCareer(n).then(c => { if (SP.pid === pid) { SP.car = c; if (route() === 'speler') renderSpeler(); } }); }
   const r = S.players.find(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase()) || { t, n, mp: 0, bs: 0, min: 0, g: 0, pen: 0, y: 0, yr: 0, r: 0 };
-  const prof = SP.prof, M = mdb(), me = M && M.user, mine = prof && me && prof.owner === me.uid;
+  const claim = SP.prof, prof = claim ? Object.assign({}, claim, SP.owner || {}) : claim, M = mdb(), me = M && M.user, mine = claim && me && claim.owner === me.uid;
   const badge = (ic, v, l) => `<span class="sp-b">${ICO(ic)}${esc(v)}<small>${esc(l)}</small></span>`;
   const badges = prof ? [prof.nr ? badge('i-shirt', '#' + prof.nr, 'rugnummer') : '', prof.pos ? badge('i-shield', prof.pos, 'positie') : '', prof.h ? badge('i-ruler', prof.h + ' cm', 'lengte') : '', prof.w ? badge('i-scale', prof.w + ' kg', 'gewicht') : '', prof.foot ? badge('i-boot', prof.foot, 'voet') : '', prof.bd ? badge('i-cake', ageOf(prof.bd) + ' jaar', 'geboren ' + bdTxt(prof.bd)) : ''].join('') : '';
   const claimed = prof ? `<span class="sp-b ok">${ICO('i-check2')}Profiel van de speler zelf</span>` : '';
   let acts = '';
   if (prof === undefined) acts = '<span class="note">Profiel laden…</span>';
   else if (mine) acts = `<button class="vbtn" type="button" data-sp="edit">${ICO('i-edit')}Profiel bewerken</button>`;
+  else if (claim) acts = followBtn(claim.owner);
   else if (!prof) acts = `<button class="vbtn" type="button" data-sp="claim">${ICO('i-user')}Dit ben ik: profiel aanmaken</button>`;
   const initials = (prof && prof.nr) ? String(prof.nr) : n.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
   $('#sp-head').innerHTML = `<p class="kick">Spelersprofiel · seizoen ${esc((D && D.season) || '')}</p>
-    <div class="sp-top"><div class="sp-av">${esc(initials)}<span class="club">${LOGO(t)}</span></div>
-      <div><h1 class="sp-name">${esc(n)}</h1><div class="sp-sub"><button class="tlink" type="button" data-team="${esc(t)}">${esc(S.tname(t))}</button><span>·</span><button class="plink" type="button" data-go2="r-ploeg">${esc(S.name)}</button></div></div></div>
+    <div class="sp-top"><div class="sp-av">${esc(initials)}${photoOk(prof && prof.photo) ? `<img class="ph2" src="${esc(prof.photo)}" alt="">` : ''}<span class="club">${LOGO(t)}</span></div>
+      <div><h1 class="sp-name">${esc(n)}</h1><div class="sp-sub"><button class="tlink" type="button" data-team="${esc(t)}">${esc(S.tname(t))}</button><span>·</span><button class="plink" type="button" data-go2="r-ploeg">${esc(S.name)}</button></div>${claim ? folHtml(claim.owner) : ''}</div></div>${prof && prof.bio ? `<p class="bio">${esc(prof.bio)}</p>` : ''}
     <div class="sp-badges">${claimed}${badges}</div><div class="sp-acts">${acts}</div>`;
   const ms = S.list.filter(m => m.p.some(p => String(p.t) === String(t) && p.n.toLowerCase() === n.toLowerCase() && minutes(p) !== null)).sort((a, b) => String(b.d).localeCompare(String(a.d)));
   const stat = (v, l) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
@@ -1273,6 +1307,7 @@ async function loadSpExtra(sid, t, n, pid) {
   const M = mdb();
   if (!M) { window.addEventListener('mdb-ready', () => { if (SP.pid === pid) { SP.pid = null; if (route() === 'speler') renderSpeler(); } }, { once: true }); return; }
   try { SP.prof = await M.getPlayer(pid); } catch (e) { SP.prof = null; }
+  if (SP.prof && SP.prof.owner) { try { SP.owner = await M.getUser(SP.prof.owner); } catch (e) { SP.owner = null; } loadFol(SP.prof.owner); }
   try { const tl = tally(await M.seriesVotes(sid)); SP.mvp = tl.find(x => String(x.t) === String(t) && x.n.toLowerCase() === n.toLowerCase()) || null; } catch (e) { SP.mvp = null; }
   if (SP.pid === pid && route() === 'speler') {
     renderSpeler();
@@ -1308,10 +1343,10 @@ document.addEventListener('click', async e => {
     if (act === 'claim') {
       let c = null; try { c = await M.myClaim(); } catch (x) { /* geen */ }
       if (c && c.p && c.p !== pid) { openDlg('Al gekoppeld', 'i-user', `<p>Je account is al gekoppeld aan een ander spelersprofiel. Elk account kan maar één speler zijn.</p><button class="vbtn ghost" type="button" data-sp="unclaim-other" data-pid="${esc(c.p)}">Ontkoppel dat profiel</button>`); return; }
-      openDlg('Ben jij ' + n + '?', 'i-user', `<p class="note">Je koppelt je account aan het profiel van <b>${esc(n)}</b> (${esc(S.tname(t))}). Maak alleen je eigen profiel aan: elk account kan maar één speler zijn.</p>` + spForm({}).replace('data-sp="save">Opslaan', 'data-sp="doclaim">Ja, dit ben ik'));
+      openEditor({ role: 'Speler', name: n, club: S.tname(t), team: String(t), sid, claim: { pid, n, t: String(t), s: String(sid), tn: S.tname(t) } }, 'Ben jij ' + n + '?');
       return;
     }
-    openDlg('Profiel bewerken', 'i-edit', spForm(SP.prof || {}) + `<button class="linkbtn" type="button" data-sp="unclaim" style="margin-top:4px">Profiel ontkoppelen van mijn account</button>`);
+    openEditor(Object.assign({}, SP.prof || {}, (M && M.profile) || {}, { role: 'Speler', name: (M.profile && M.profile.name) || n, pidEdit: pid }), 'Profiel bewerken');
     return;
   }
   try {
@@ -1322,10 +1357,11 @@ document.addEventListener('click', async e => {
       else await M.savePlayer(pid, data);
       closeDlg(); SP.pid = null; renderSpeler();
     }
-    if (act === 'unclaim') { await M.unclaimPlayer(pid); closeDlg(); SP.pid = null; renderSpeler(); }
+    if (act === 'unclaim') { await M.unclaimPlayer(pid); try { const pr = Object.assign({}, M.profile || {}); ['pid', 'sid', 'team'].forEach(k => delete pr[k]); await M.saveUser(pr); } catch (x) { /* niet erg */ } closeDlg(); SP.pid = null; renderSpeler(); }
     if (act === 'unclaim-other') { await M.unclaimPlayer(b.dataset.pid); closeDlg(); SP.pid = null; renderSpeler(); }
   } catch (x) { err(fbErr(x).replace('is het stemmen nog open en ', '')); }
 });
+
 
 /* ---------- accounts en MVP-stemmen (Firebase) ---------- */
 const MVP_PTS = [3, 2, 1];
@@ -1340,7 +1376,8 @@ let AMODE = 'login', AFTER = null;
 function userName() { const u = mdb() && mdb().user, p = mdb() && mdb().profile; return (p && p.name) || (u && u.displayName) || (u && u.email ? u.email.split('@')[0] : ''); }
 function renderAcctBtn() {
   const u = mdb() && mdb().user, n = userName();
-  $('#acct').innerHTML = u ? `<span class="av">${esc((n || '?').trim().charAt(0).toUpperCase())}</span><span class="nm2">${esc(n.split(' ')[0] || 'Account')}</span>` : `<span class="av">${ICO('i-user')}</span><span class="nm2">Inloggen</span>`;
+  const pp = mdb() && mdb().profile;
+  $('#acct').innerHTML = u ? `<span class="av">${photoOk(pp && pp.photo) ? `<img src="${esc(pp.photo)}" alt="">` : esc((n || '?').trim().charAt(0).toUpperCase())}</span><span class="nm2">${esc(n.split(' ')[0] || 'Account')}</span>` : `<span class="av">${ICO('i-user')}</span><span class="nm2">Inloggen</span>`;
 }
 function showAccount(msg) {
   const M = mdb();
@@ -1365,7 +1402,8 @@ function showAccount(msg) {
   openDlg('Mijn account', 'i-user', `<div><p style="font:800 20px/1.2 Archivo,Inter,sans-serif">${esc(userName())}</p><p class="note">${esc(u.email || '')}</p></div>
     ${u.emailVerified ? '' : `<div class="warnbox">Bevestig eerst je e-mailadres via de link in je mailbox (kijk ook bij spam). Daarna kun je stemmen.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="vbtn" type="button" data-a="verified">Ik heb bevestigd</button><button class="vbtn ghost" type="button" data-a="resend">${ICO('i-mail')}Mail opnieuw sturen</button></div>`}
-    <div class="mvp-r" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tlogo ph">${ICO('i-shield')}</span><span class="who"><b>${pl ? esc(pl.n) : 'Ben je zelf speler?'}</b><span>${pl ? esc(pl.tn || '') : 'Koppel je account aan je naam op het wedstrijdblad.'}</span></span><button class="vbtn ghost" type="button" data-a="player">${pl ? 'Mijn profiel' : 'Ik ben speler'}</button></div>
+    ${p.role ? `<button class="prow" type="button" data-a="myprofile">${AV(p)}<span class="who"><b>Mijn profiel</b><span>${esc([p.role, p.sub, p.club].filter(Boolean).join(' · '))}</span></span><span class="note">›</span></button>`
+      : `<div class="tcard"><h4>${ICO('i-user')}Maak je profiel</h4><p class="note">Met een profiel kunnen anderen je volgen en kun je een profielfoto plaatsen.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="vbtn" type="button" data-a="player">${ICO('i-shield')}Ik ben speler</button><button class="vbtn ghost" type="button" data-a="staff">${ICO('i-users')}Ik ben trainer of staf</button></div></div>`}
     <p class="ok" id="a-err">${esc(msg || '')}</p>
     <button class="vbtn ghost" type="button" data-a="logout">Uitloggen</button>`);
 }
@@ -1412,6 +1450,8 @@ dlg.addEventListener('click', async e => {
     if (act === 'resend') { await M.resend(); showAccount('Mail opnieuw verstuurd.'); }
     if (act === 'verified') { await M.refresh(); if (M.user && M.user.emailVerified) { closeDlg(); afterLogin(); } else showAccount('Nog niet bevestigd. Klik op de link in de mail en probeer opnieuw.'); }
     if (act === 'logout') { await M.logout(); closeDlg(); }
+    if (act === 'myprofile') { closeDlg(); const pr = M.profile || {}; if (pr.pid && pr.sid && pr.team && pr.player) openPlayer(pr.sid, pr.team, pr.player.n); else go('profiel/' + encodeURIComponent(M.user.uid)); }
+    if (act === 'staff') openEditor(Object.assign({ role: 'Trainer', name: userName() }, M.profile || {}, { role: 'Trainer' }), 'Profiel maken');
     if (act === 'player') { const pl = M.profile && M.profile.player; if (pl && pl.s && pl.t && pl.n) { closeDlg(); openPlayer(pl.s, pl.t, pl.n); } else showPlayerPick(); }
     if (act === 'pickme') { const [sid, t, ...n] = a.dataset.p.split('|'); closeDlg(); SP.autoClaim = pidOf(t, n.join('|')); openPlayer(sid, t, n.join('|')); }
     if (act === 'login') showAccount();
@@ -1500,18 +1540,155 @@ async function renderMvpRank() {
 }
 window.addEventListener('mdb-ready', () => { window.MDB.onUser(() => { renderAcctBtn(); if (route() === 'r-uitslagen') renderUitslagen(); }); });
 
+/* ---------- personen: profielen voor spelers, trainers en staf + volgen ---------- */
+const ROLES = { Speler: [], Trainer: ['T1 (hoofdtrainer)', 'T2', 'T3', 'Keeperstrainer', 'Jeugdtrainer', 'Fysiek trainer'], Staf: ['Afgevaardigde', 'Teammanager', 'Kinesist', 'Materiaalmeester', 'Bestuurslid', 'Andere'] };
+const photoOk = p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,');
+const initialsOf = n => String(n || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+const AV = (pr, cls) => `<span class="avs ${cls || ''}">${photoOk(pr && pr.photo) ? `<img src="${esc(pr.photo)}" alt="">` : esc(initialsOf(pr && pr.name))}</span>`;
+const FOL = new Map(); // uid -> { followers, following, me }
+async function loadFol(uid) {
+  const M = mdb(); if (!M || !uid) return;
+  try { const c = await M.followCounts(uid); const me = M.user ? await M.isFollowing(uid) : false; FOL.set(uid, Object.assign(c, { me })); } catch (e) { FOL.set(uid, { followers: 0, following: 0, me: false }); }
+  document.querySelectorAll(`[data-fol="${CSS.escape(uid)}"]`).forEach(el => { el.outerHTML = folHtml(uid); });
+  document.querySelectorAll(`[data-fbtn="${CSS.escape(uid)}"]`).forEach(el => { el.outerHTML = followBtn(uid); });
+}
+function folHtml(uid) { const f = FOL.get(uid); return `<div class="fol" data-fol="${esc(uid)}"><button type="button" data-flist="b" data-uid="${esc(uid)}"><b>${f ? f.followers : '…'}</b><span>Volgers</span></button><button type="button" data-flist="a" data-uid="${esc(uid)}"><b>${f ? f.following : '…'}</b><span>Volgend</span></button></div>`; }
+function followBtn(uid) { const M = mdb(), f = FOL.get(uid); if (M && M.user && M.user.uid === uid) return ''; return `<button class="vbtn follow${f && f.me ? ' on' : ''}" type="button" data-fbtn="${esc(uid)}">${ICO(f && f.me ? 'i-check2' : 'i-user')}${f && f.me ? 'Volgend' : 'Volgen'}</button>`; }
+const PF = { uid: null, pr: undefined };
+async function renderProfiel() {
+  const uid = decodeURIComponent(location.hash.slice(1).split('/')[1] || ''); if (!uid) { go('home'); return; }
+  const M = mdb();
+  if (!M) { $('#pf-head').innerHTML = '<p class="note">Profiel laden…</p>'; window.addEventListener('mdb-ready', () => { if (route() === 'profiel') renderProfiel(); }, { once: true }); return; }
+  if (PF.uid !== uid) { PF.uid = uid; PF.pr = undefined; $('#pf-head').innerHTML = '<p class="note">Profiel laden…</p>'; $('#pf-body').innerHTML = ''; try { PF.pr = await M.getUser(uid); } catch (e) { PF.pr = null; } loadFol(uid); if (PF.uid !== uid) return; }
+  const pr = PF.pr;
+  if (!pr || !pr.role) { $('#pf-head').innerHTML = `<h1>Profiel niet gevonden</h1><p class="note">Deze persoon heeft (nog) geen profiel.</p>`; return; }
+  // speler met statistieken: naar de spelerspagina
+  if (pr.pid && pr.sid && pr.team) { const cl = await M.getPlayer(pr.pid).catch(() => null); if (cl && cl.owner === uid) { location.replace('#speler/' + encodeURIComponent(pr.sid) + '/' + encodeURIComponent(pr.team) + '/' + encodeURIComponent(cl.n)); return; } }
+  const me = M.user && M.user.uid === uid;
+  const badge = (ic, v, l) => `<span class="sp-b">${ICO(ic)}${esc(v)}<small>${esc(l)}</small></span>`;
+  const badges = [pr.sub ? badge(pr.role === 'Speler' ? 'i-shield' : 'i-users', pr.sub, 'functie') : '', pr.club ? badge('i-shield', pr.club, 'club') : '', pr.nr ? badge('i-shirt', '#' + pr.nr, 'rugnummer') : '', pr.pos ? badge('i-shield', pr.pos, 'positie') : '', pr.h ? badge('i-ruler', pr.h + ' cm', 'lengte') : '', pr.w ? badge('i-scale', pr.w + ' kg', 'gewicht') : '', pr.foot ? badge('i-boot', pr.foot, 'voet') : '', pr.bd ? badge('i-cake', ageOf(pr.bd) + ' jaar', 'geboren ' + bdTxt(pr.bd)) : ''].join('');
+  $('#pf-head').innerHTML = `<p class="kick">Profiel</p>
+    <div class="sp-top"><div class="sp-av">${esc(initialsOf(pr.name))}${photoOk(pr.photo) ? `<img class="ph2" src="${esc(pr.photo)}" alt="">` : ''}</div>
+      <div><h1 class="sp-name">${esc(pr.name)}</h1><div class="sp-sub"><span class="rolb ${esc(pr.role)}">${esc(pr.role)}</span>${pr.club ? `<span>${esc(pr.club)}</span>` : ''}</div>${folHtml(uid)}</div></div>
+    ${pr.bio ? `<p class="bio">${esc(pr.bio)}</p>` : ''}<div class="sp-badges">${badges}</div>
+    <div class="sp-acts">${me ? `<button class="vbtn" type="button" data-pf="edit">${ICO('i-edit')}Profiel bewerken</button>` : followBtn(uid)}</div>`;
+  $('#pf-body').innerHTML = pr.role === 'Speler' && me ? `<div class="tcard"><h4>${ICO('i-layers')}Statistieken koppelen</h4><p class="note">Speel je in een reeks van 1e Afdeling tot 4e Provinciaal? Koppel je profiel aan je naam op het wedstrijdblad, dan zie je hier je goals, minuten en loopbaan.</p><button class="vbtn ghost" type="button" data-a="player">Zoek mezelf op het wedstrijdblad</button></div>` : '';
+}
+function openEditor(pr, title) {
+  const role = pr.role || 'Trainer', locked = !!(pr.claim || pr.pidEdit);
+  const num = (id, l, v, min, max, unit) => `<label class="fld">${l}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${v || ''}" placeholder="${unit}"></label>`;
+  const sel = (id, l, v, opts) => `<label class="fld">${l}<select id="${id}"><option value="">–</option>${opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  openDlg(title || 'Mijn profiel', 'i-user', `
+    <div class="ppick"><div class="prev" id="e-prev">${photoOk(pr.photo) ? `<img src="${esc(pr.photo)}" alt="">` : ICO('i-user')}</div><div style="display:grid;gap:6px"><label class="vbtn ghost" style="cursor:pointer">${ICO('i-edit')}Profielfoto kiezen<input id="e-photo" type="file" accept="image/*" hidden></label>${photoOk(pr.photo) ? '<button class="linkbtn" type="button" data-e="nophoto">Foto verwijderen</button>' : ''}<span class="note">Wordt verkleind tot een vierkant van 320 px.</span></div></div>
+    <label class="fld">Naam<input id="e-name" maxlength="60" value="${esc(pr.name || '')}" ${locked ? 'readonly' : ''}></label>
+    ${locked ? '' : `<div class="seg2" role="tablist" id="e-roles">${Object.keys(ROLES).map(r => `<button type="button" data-erole="${r}" aria-selected="${r === role}">${r === 'Staf' ? 'Staf' : r}</button>`).join('')}</div>`}
+    <div id="e-dyn"></div>
+    <label class="fld">Over mij<textarea class="fldta" id="e-bio" maxlength="300" placeholder="Kort iets over jezelf (optioneel)">${esc(pr.bio || '')}</textarea></label>
+    <p class="note">Alles behalve je naam is optioneel en zichtbaar voor iedereen.</p>
+    <p class="err" id="a-err"></p><button class="btn" type="button" data-e="save">${pr.claim ? 'Ja, dit ben ik' : 'Opslaan'}</button>
+    ${pr.pidEdit ? '<button class="linkbtn" type="button" data-sp="unclaim" style="margin-top:4px">Profiel ontkoppelen van mijn account</button>' : ''}`);
+  ED.pr = pr; ED.photo = photoOk(pr.photo) ? pr.photo : null; ED.role = role; edDyn();
+}
+const ED = { pr: null, photo: null, role: 'Speler' };
+function edDyn() {
+  const pr = ED.pr, role = ED.role, locked = !!(pr.claim || pr.pidEdit);
+  const num = (id, l, v, min, max, unit) => `<label class="fld">${l}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${v || ''}" placeholder="${unit}"></label>`;
+  const sel = (id, l, v, opts) => `<label class="fld">${l}<select id="${id}"><option value="">–</option>${opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  const bd = `<label class="fld">Geboortedatum<input id="f-bd" type="date" min="1940-01-01" max="${new Date().getFullYear() - 14}-12-31" value="${esc(pr.bd || '')}"></label>`;
+  $('#e-dyn').innerHTML = (role === 'Speler' ? `<div class="grid-f">${num('f-nr', 'Rugnummer', pr.nr, 1, 99, 'bv. 10')}${sel('f-pos', 'Positie', pr.pos, ['Doelman', 'Verdediger', 'Middenvelder', 'Aanvaller'])}${num('f-h', 'Lengte (cm)', pr.h, 120, 230, 'bv. 180')}${num('f-w', 'Gewicht (kg)', pr.w, 35, 180, 'bv. 75')}</div><div class="grid-f">${sel('f-foot', 'Beste voet', pr.foot, ['Rechts', 'Links', 'Beide'])}${bd}</div>`
+    : `<div class="grid-f">${sel('e-sub', 'Functie', pr.sub, ROLES[role])}${bd}</div>`) +
+    (locked ? '' : `<label class="fld">Club<input id="e-club" maxlength="80" list="e-clubs" value="${esc(pr.club || '')}" placeholder="Naam van je club of ploeg"><datalist id="e-clubs"></datalist></label>`);
+  if (!locked) loadIndex().then(d => { const dl = $('#e-clubs'); if (d && dl && !dl.children.length) dl.innerHTML = [...new Set(d.t.map(t => t[1]))].sort().map(n => `<option value="${esc(n)}">`).join(''); });
+}
+async function resizePhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const S2 = 320, c = document.createElement('canvas'); c.width = c.height = S2; const x = c.getContext('2d');
+    const m = Math.min(img.naturalWidth, img.naturalHeight); x.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S2, S2);
+    let q = 0.85, out = c.toDataURL('image/jpeg', q); while (out.length > 110000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+dlg.addEventListener('change', async e => {
+  if (e.target.id !== 'e-photo' || !e.target.files[0]) return;
+  try { ED.photo = await resizePhoto(e.target.files[0]); $('#e-prev').innerHTML = `<img src="${esc(ED.photo)}" alt="">`; } catch (x) { const el = $('#a-err'); if (el) el.textContent = 'Deze foto kon niet gelezen worden. Kies een JPG of PNG.'; }
+});
+dlg.addEventListener('click', async e => {
+  const r = e.target.closest('[data-erole]'); if (r) { ED.role = r.dataset.erole; document.querySelectorAll('[data-erole]').forEach(b => b.setAttribute('aria-selected', b === r ? 'true' : 'false')); edDyn(); return; }
+  const b = e.target.closest('[data-e]'); if (!b) return;
+  if (b.dataset.e === 'nophoto') { ED.photo = null; $('#e-prev').innerHTML = ICO('i-user'); b.remove(); return; }
+  if (b.dataset.e !== 'save') return;
+  const M = mdb(), err = t => { $('#a-err').textContent = t; }, pr = ED.pr;
+  const name = $('#e-name').value.trim(); if (name.length < 2) return err('Vul je naam in.');
+  const out = { name, role: ED.role }, errs = [];
+  const int = (id, k, min, max, l) => { const el = $(id); if (!el) return; const v = el.value.trim(); if (!v) return; const x = Number(v); if (!Number.isInteger(x) || x < min || x > max) errs.push(`${l} moet tussen ${min} en ${max} liggen.`); else out[k] = x; };
+  int('#f-nr', 'nr', 1, 99, 'Rugnummer'); int('#f-h', 'h', 120, 230, 'Lengte'); int('#f-w', 'w', 35, 180, 'Gewicht');
+  ['f-pos:pos', 'f-foot:foot', 'e-sub:sub'].forEach(x => { const [id, k] = x.split(':'), el = $('#' + id); if (el && el.value) out[k] = el.value; });
+  const bd = $('#f-bd') && $('#f-bd').value; if (bd) { const a = ageOf(bd); if (a === null || a < 14 || a > 86) errs.push('Kies een geldige geboortedatum.'); else out.bd = bd; }
+  const club = $('#e-club') ? $('#e-club').value.trim() : (pr.club || ''); if (club) out.club = club.slice(0, 80);
+  const bio = $('#e-bio').value.trim(); if (bio) out.bio = bio.slice(0, 300);
+  if (ED.photo) out.photo = ED.photo;
+  if (errs.length) return err(errs.join(' '));
+  b.disabled = true;
+  try {
+    const cur = M.profile || {};
+    if (cur.player) out.player = cur.player;
+    if (pr.claim) {
+      let c = null; try { c = await M.myClaim(); } catch (x) { /* geen */ }
+      if (c && c.p && c.p !== pr.claim.pid) { b.disabled = false; return err('Je account is al gekoppeld aan een ander spelersprofiel. Ontkoppel dat eerst.'); }
+      if (!c) await M.claimPlayer(pr.claim.pid, { n: pr.claim.n, t: pr.claim.t, s: pr.claim.s, tn: pr.claim.tn });
+      Object.assign(out, { pid: pr.claim.pid, sid: pr.claim.s, team: pr.claim.t, club: pr.claim.tn, player: { k: pr.claim.t + '|' + pr.claim.n, n: pr.claim.n, t: pr.claim.t, tn: pr.claim.tn, s: pr.claim.s } });
+    } else if (pr.pidEdit || cur.pid) { Object.assign(out, { pid: cur.pid || pr.pidEdit, sid: cur.sid || pr.sid, team: cur.team || pr.team }); if (cur.club && !out.club) out.club = cur.club; }
+    Object.keys(out).forEach(k => out[k] === undefined && delete out[k]);
+    await M.saveUser(out);
+    closeDlg(); SP.pid = null; PF.uid = null; renderAcctBtn();
+    if (route() === 'speler') renderSpeler(); else if (out.pid && out.sid && out.team && out.player) openPlayer(out.sid, out.team, out.player.n); else go('profiel/' + encodeURIComponent(M.user.uid));
+  } catch (x) { b.disabled = false; err(fbErr(x).replace('is het stemmen nog open en ', '')); }
+});
+document.addEventListener('click', async e => {
+  const pfe = e.target.closest('[data-pf=edit]'); if (pfe) { const M = mdb(); openEditor(Object.assign({}, M.profile || {}), 'Profiel bewerken'); return; }
+  const fb = e.target.closest('[data-fbtn]');
+  if (fb) {
+    const M = mdb(), uid = fb.dataset.fbtn;
+    if (!M || !M.user) { AFTER = () => loadFol(uid); AMODE = 'login'; showAccount(); return; }
+    if (!M.user.emailVerified) { showAccount(); return; }
+    const f = FOL.get(uid) || { followers: 0, following: 0, me: false };
+    fb.disabled = true;
+    try { if (f.me) { await M.unfollow(uid); f.me = false; f.followers = Math.max(0, f.followers - 1); } else { await M.follow(uid); f.me = true; f.followers++; } FOL.set(uid, f); }
+    catch (x) { alertDlg('Volgen lukte niet: ' + fbErr(x).replace('is het stemmen nog open en ', '')); }
+    document.querySelectorAll(`[data-fol="${CSS.escape(uid)}"]`).forEach(el => { el.outerHTML = folHtml(uid); });
+    document.querySelectorAll(`[data-fbtn="${CSS.escape(uid)}"]`).forEach(el => { el.outerHTML = followBtn(uid); });
+    return;
+  }
+  const fl = e.target.closest('[data-flist]');
+  if (fl) {
+    const M = mdb(), uid = fl.dataset.uid, dir = fl.dataset.flist; if (!M) return;
+    openDlg(dir === 'b' ? 'Volgers' : 'Volgend', 'i-users', '<p class="note">Laden…</p>');
+    try {
+      const list = await M.followList(uid, dir);
+      $('#dlg-b').innerHTML = list.length ? `<div class="plist">${list.map(x => `<button class="prow" type="button" ${x.role ? `data-openp="${esc(x.uid)}"` : 'disabled'}>${AV(x)}<span class="who"><b>${esc(x.name || 'Onbekend')}</b><span>${esc([x.role, x.sub, x.club].filter(Boolean).join(' · '))}</span></span><span class="note">›</span></button>`).join('')}</div>` : `<p class="note">${dir === 'b' ? 'Nog geen volgers.' : 'Volgt nog niemand.'}</p>`;
+    } catch (x) { $('#dlg-b').innerHTML = `<p class="err">${esc(fbErr(x))}</p>`; }
+    return;
+  }
+  const op = e.target.closest('[data-openp]'); if (op) { closeDlg(); go('profiel/' + encodeURIComponent(op.dataset.openp)); }
+});
+function alertDlg(t) { openDlg('Melding', 'i-warn', `<p>${esc(t)}</p>`); }
+
+
 /* ---------- routing ---------- */
 const OLDR = { 'r-schorsing': 'r-uitslagen', 'r-minuten': 'r-ploeg' };
-function route() { let h = location.hash.slice(1); if (OLDR[h]) h = OLDR[h]; return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : 'home'; }
+function route() { let h = location.hash.slice(1); if (OLDR[h]) h = OLDR[h]; return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : h.startsWith('profiel/') ? 'profiel' : 'home'; }
 function render() {
-  const r = route(), page = r === 'home' || r === 'belgie' || r === 'speler' ? r : 'reeks';
-  ['home', 'belgie', 'reeks', 'speler'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
+  const r = route(), page = ['home', 'belgie', 'speler', 'profiel'].includes(r) ? r : 'reeks';
+  ['home', 'belgie', 'reeks', 'speler', 'profiel'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
   document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', (b.dataset.go === 'home' ? 'home' : b.dataset.go === 'belgie' ? 'belgie' : 'reeks') === page ? 'page' : 'false'));
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', (b.dataset.tab === 'home' ? 'home' : b.dataset.tab === 'belgie' ? 'belgie' : b.dataset.tab === 'zoek' ? '-' : 'reeks') === page ? 'page' : 'false'));
   $('#reload').hidden = page !== 'reeks';
   if (page === 'home') { renderHome(); return; }
   if (page === 'belgie') return;
   if (page === 'speler') { renderSpeler(); return; }
+  if (page === 'profiel') { renderProfiel(); return; }
   if (!S.started) startReeks();
   document.querySelectorAll('#rtabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === r ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + r));
@@ -1642,6 +1819,7 @@ if (D) {
     RES = $(r);
     if (b.dataset.club) { openClub(b.dataset.club); return; }
     if (b.dataset.player) { hideAllResults(); $(i).value = ''; openPlayer(...b.dataset.player.split('|')); return; }
+    if (b.dataset.openp) { hideAllResults(); $(i).value = ''; go('profiel/' + encodeURIComponent(b.dataset.openp)); return; }
     if (b.dataset.sid) { hideAllResults(); $(i).value = ''; $('#h-hint').hidden = true; store.set('rs-sid', b.dataset.sid); if (S.started) load(b.dataset.sid, false, b.dataset.team); else startReeks(b.dataset.sid, b.dataset.team); const to = PENDING || 'r-ploeg'; PENDING = null; go(to); }
   });
 });
@@ -1698,7 +1876,7 @@ render();
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp, Timestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, getDocs, deleteDoc, collection, query, where, limit, serverTimestamp, Timestamp, writeBatch, getCountFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app = initializeApp({ apiKey: 'AIzaSyCe-gQ1L9osJwUU9wN3SY0jHVUtoqW0kEQ', authDomain: 'matchday-belgium.firebaseapp.com', projectId: 'matchday-belgium', storageBucket: 'matchday-belgium.firebasestorage.app', messagingSenderId: '646390215174', appId: '1:646390215174:web:1f727ced8f78f7895fc987' });
 const auth = getAuth(app); auth.languageCode = 'nl';
 const db = getFirestore(app);
@@ -1737,7 +1915,15 @@ window.MDB = {
   resend: () => sendEmailVerification(auth.currentUser),
   async refresh() { if (auth.currentUser) { await reload(auth.currentUser); await auth.currentUser.getIdToken(true); user = auth.currentUser; emit(); } },
   logout: () => signOut(auth),
-  async saveProfile(data) { const d = { name: String(data.name || 'Speler').slice(0, 40), at: serverTimestamp() }; if (data.player) d.player = data.player; await setDoc(doc(db, 'users', auth.currentUser.uid), d); profile = d; emit(); },
+  async saveProfile(data) { const d = Object.assign({}, profile || {}, { name: String((profile && profile.name) || data.name || 'Speler').slice(0, 60), at: serverTimestamp() }); if (data.player) d.player = data.player; await setDoc(doc(db, 'users', auth.currentUser.uid), d); profile = d; emit(); },
+  async getUser(uid) { const s = await getDoc(doc(db, 'users', uid)); return s.exists() ? s.data() : null; },
+  async saveUser(data) { const u = auth.currentUser, d = Object.assign({}, data, { at: serverTimestamp() }); await setDoc(doc(db, 'users', u.uid), d); profile = d; emit(); },
+  async people() { const s = await getDocs(query(collection(db, 'users'), where('role', 'in', ['Speler', 'Trainer', 'Staf']), limit(500))); return s.docs.map(d => Object.assign({ uid: d.id }, d.data())); },
+  async follow(uid) { const u = auth.currentUser; await setDoc(doc(db, 'follows', u.uid + '_' + uid), { a: u.uid, b: uid, at: serverTimestamp() }); },
+  async unfollow(uid) { const u = auth.currentUser; await deleteDoc(doc(db, 'follows', u.uid + '_' + uid)); },
+  async isFollowing(uid) { const u = auth.currentUser; if (!u) return false; const s = await getDoc(doc(db, 'follows', u.uid + '_' + uid)); return s.exists(); },
+  async followCounts(uid) { const [a, b] = await Promise.all([getCountFromServer(query(collection(db, 'follows'), where('b', '==', uid))), getCountFromServer(query(collection(db, 'follows'), where('a', '==', uid)))]); return { followers: a.data().count, following: b.data().count }; },
+  async followList(uid, dir) { const s = await getDocs(query(collection(db, 'follows'), where(dir, '==', uid), limit(100))); const ids = s.docs.map(d => d.data()[dir === 'b' ? 'a' : 'b']); const ps = await Promise.all(ids.map(async id => { const x = await getDoc(doc(db, 'users', id)); return Object.assign({ uid: id }, x.exists() ? x.data() : {}); })); return ps; },
   async getPlayer(pid) { const s = await getDoc(doc(db, 'players', pid)); return s.exists() ? s.data() : null; },
   async myClaim() { const u = auth.currentUser; if (!u) return null; const s = await getDoc(doc(db, 'claims', u.uid)); return s.exists() ? s.data() : null; },
   async claimPlayer(pid, data) { const u = auth.currentUser, b = writeBatch(db); b.set(doc(db, 'players', pid), Object.assign({}, data, { owner: u.uid, at: serverTimestamp() })); b.set(doc(db, 'claims', u.uid), { p: pid }); await b.commit(); },
