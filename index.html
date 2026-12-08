@@ -149,23 +149,41 @@ tr.mine td{background:var(--red-soft)}
 .res.click{cursor:pointer}.res.click:hover .sc{background:var(--red-soft);color:var(--red-dark)}
 .res .det{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}
 .res .evs{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14px}.res .eh{grid-column:1;text-align:right}.res .ea{grid-column:2}
-.res .evs .ball{width:14px;height:14px;vertical-align:-2px}.res .evs .tm{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
-.res .evs .lnk,.lu .lnk{color:inherit}.res .sw{display:inline-block;line-height:1.35}.res .so{color:var(--mute)}
-.li{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.li .ball{width:13px;height:13px}.li .card{margin-right:1px}
+.li{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}.li .card{margin-right:1px}
 .li.in{color:#3ccf7e}.li.out{color:#ff6b7a}.li.og{color:#ff8a96}
-.lu{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:10px;cursor:default}
-.luh b{display:flex;align-items:center;gap:7px;font:800 15px/1 Archivo,Inter,sans-serif}.luh .i{width:18px;height:18px;color:var(--red)}
-.lus button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 8px}.lus button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.lus .lg0,.lus img{flex:none}
-.lcols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.lt{display:none;gap:10px}.lt.on{display:grid}
-.lt h5{display:none;align-items:center;gap:8px;margin:0;font:800 15px/1.2 Archivo,Inter,sans-serif}
-.lg{display:grid;gap:4px}.lg>b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:2px 0}
-.lp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:6px 9px;min-height:38px}
-.lp.dim{opacity:.55}.lp .nr{font:800 14px/1 Archivo,Inter,sans-serif;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}.lp .nr .i{width:17px;height:17px}
-.lp .pn{min-width:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lp .pn .fn{display:block;width:100%;font-size:12px;color:var(--mute);font-weight:500}
-.lp .pe{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.cap{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#1b1405;font:800 11px/1 Inter,sans-serif}.gk{font-size:13px}
-.lleg{font-size:12px}
-@media(min-width:760px){.seg2.lus{display:none}.lcols{grid-template-columns:repeat(2,minmax(0,1fr))}.lt,.lt.on{display:grid;align-content:start}.lt h5{display:flex}}
+.cap{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#1b1405;font:800 11px/1 Inter,sans-serif;flex:none}.gk{font-size:13px;flex:none}
+.lleg{font-size:12px;margin-top:14px}
+.sp-m.click{cursor:pointer}.sp-m.click:hover{background:var(--soft)}
+/* wedstrijdpagina */
+.wd-back{background:none;border:0;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer;padding:4px 0;margin-bottom:10px}.wd-back:hover{color:var(--ink)}
+.wd-card{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,30px) clamp(10px,3vw,30px);box-shadow:var(--shadow);margin-top:6px}
+.wd-t{display:grid;justify-items:center;gap:10px;text-align:center;min-width:0}.wd-t .tlink{font:800 clamp(14px,2.2vw,22px)/1.2 Archivo,Inter,sans-serif;justify-content:center;text-transform:uppercase;letter-spacing:.01em}
+.tlogo.xl{width:clamp(58px,10vw,104px);height:clamp(58px,10vw,104px);border-radius:16px;padding:5px}.tlogo.xl .i{width:60%;height:60%}
+.wd-when .ws{display:none}@media(max-width:600px){.wd-when .wl{display:none}.wd-when .ws{display:inline}.wtl li{font-size:13px}}
+.wd-t .tlink,.wd-t .tlink span{word-break:normal;overflow-wrap:normal;hyphens:manual}
+.wd-mid{display:grid;justify-items:center;gap:6px;text-align:center}.wd-when{font-size:clamp(12px,1.6vw,16px);color:var(--mute);font-weight:600}
+.wd-sc{font:900 clamp(42px,8vw,84px)/1 Archivo,Inter,sans-serif;display:flex;gap:clamp(8px,1.5vw,18px);align-items:center;font-variant-numeric:tabular-nums}.wd-sc i{font-style:normal;color:var(--mute);font-weight:700}
+.wd-st2{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.wd-info{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:14px;font-size:14px;color:var(--mute)}.wd-info span{display:inline-flex;align-items:center;gap:6px}.wd-info .i{width:16px;height:16px}.wd-info b{color:var(--ink)}
+.wtl{list-style:none;margin:0;padding:0;display:grid;gap:2px;position:relative}
+.wtl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:var(--line)}
+.wtl li{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:center;gap:8px;min-height:36px;position:relative;font-size:14px}
+.wtl .tc:first-child{text-align:right;justify-self:end}.wtl .tm{justify-self:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 7px;font:800 12px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;z-index:1}
+.wtl .sw{display:inline-grid;gap:1px}.wtl .sw>span{display:flex;align-items:baseline;gap:4px}.wtl li.h .sw>span{justify-content:flex-end}.wtl .so{color:var(--mute)}.wtl .so .plink{color:var(--mute)}.wtl li.h .sw{justify-items:end}
+.wd-mvp{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.wd-st{margin:18px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wtab{display:grid;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wtab.top{border-radius:14px 14px 0 0;margin-top:4px}.wtab.top+.wd-st{margin-top:10px}
+.wr{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 30px;align-items:center;min-height:46px;border-top:1px solid var(--line)}.wr:first-child{border-top:0}.wr:nth-child(even){background:var(--soft)}
+.wtab.staff .wr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.wr.wh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft);min-height:56px}.wr.wh .wc{display:flex;align-items:center;gap:8px;font:800 14px/1.2 Archivo,Inter,sans-serif;padding:8px 10px;text-transform:uppercase}.wr.wh .wc+.wc{justify-content:flex-end;border-left:1px solid var(--line)}
+.wnr{text-align:center;font:800 14px/1 Archivo,Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.wc{display:grid;gap:3px;padding:6px 8px;min-width:0}.wr>.wc+.wc{text-align:right;border-left:1px solid var(--line)}
+.wc .wn{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;min-width:0;flex-wrap:wrap}.wr>.wc+.wc .wn{justify-content:flex-end}
+.wc .we{display:flex;gap:8px;flex-wrap:wrap}.wr>.wc+.wc .we{justify-content:flex-end}
+.wc .wf{font-size:12px;color:var(--mute)}.wc.dim{opacity:.5}
+.wtab .plink{text-align:inherit}
+@media(min-width:760px){.wr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px}.wc{padding:8px 12px}.wc .wn{font-size:15px}}
 .res .sc{font:800 21px/1 Archivo,Inter,sans-serif;background:var(--soft);border-radius:8px;padding:7px 11px;min-width:66px;text-align:center;white-space:nowrap}
 #limit{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
 /* welkomstpagina */
@@ -680,6 +698,12 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
   <div class="band"><div class="wrap" id="pf-body"></div></div>
 </div>
 
+<!-- ============ WEDSTRIJD ============ -->
+<div class="page" id="p-wedstrijd">
+  <section class="band hero"><div class="wrap" id="wd-head"></div></section>
+  <div class="band"><div class="wrap" id="wd-body"></div></div>
+</div>
+
 <!-- ============ SPELER ============ -->
 <div class="page" id="p-speler">
   <section class="band hero"><div class="wrap" id="sp-head"></div></section>
@@ -1069,93 +1093,116 @@ function refName(m) { // eerste aangeduide official = scheidsrechter
   const o = (m.officials || []).find(x => x && x.personAssigned && (x.lastName || x.firstName));
   return o ? `${o.firstName || ''} ${o.lastName || ''}`.trim() : '';
 }
-// wedstrijdblad: tijdlijn (goals, kaarten, wissels) + opstelling (basis, bank, trainer en staf)
-const LU = new Map(); // matchId -> null (laden) | 'err' | { p: Map(t|naam -> {nr, gk, c}), st: [{t, n, f, y, r, yr}] }
-const LUSIDE = new Map();
+// ---------- wedstrijdpagina (#wedstrijd/<id>): uitslag, verloop, opstellingen, wisselspelers, staf ----------
+const LU = new Map(); // matchId -> null (laden) | 'err' | model
+const WD = { from: null, y: 0, back: false };
 const nm2 = x => `${(x && x.firstName) || ''} ${(x && x.lastName) || ''}`.trim();
-async function loadLineup(id) {
+const CARD = { yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' };
+const staffFn = f => ({ T1: 'Hoofdtrainer (T1)', T2: 'Assistent-trainer (T2)', T3: 'Trainer (T3)', 'Officiële Team Afgevaardigde': 'Afgevaardigde' }[f] || f || 'Staf');
+function wdModel(d) {
+  const P = x => x && nm2(x) ? { nr: String(x.shirtNumber || ''), n: nm2(x), gk: /GK/i.test(x.badges || ''), c: /\(C\)/i.test(x.badges || ''), e: (x.events || []).map(e => [e.type, e.minute]) } : null;
+  const ST = x => x && nm2(x) ? { n: nm2(x), f: String(x.function || ''), y: x.minuteYellow, r: x.minuteRed, yr: x.minuteYellowRed } : null;
+  const T = t => ({ id: String(t.id), name: t.name, logo: t.logo || '' });
+  return { id: String(d.id), sid: d.series && d.series.id, sname: (d.series && d.series.name) || d.title || '', start: d.startTime, state: d.state, h: T(d.homeTeam), a: T(d.awayTeam), o: d.outcome || {},
+    loc: d.location || null, refs: (d.officials || []).filter(x => x && x.personAssigned && x.lastName).map(nm2),
+    base: (d.lineup || []).map(r => [P(r && r.home), P(r && r.away)]), bench: (d.substitutes || []).map(r => [P(r && r.home), P(r && r.away)]), staff: (d.staffLineup || []).map(r => [ST(r && r.home), ST(r && r.away)]) };
+}
+function wdFallback(id) { // zonder RBFA: uit de opgeslagen wedstrijdbladen van de reeks
+  const m = S.cal && S.cal.find(x => String(x.id) === id), c = S.byId && S.byId.get(id); if (!m || !c) return null;
+  const T = t => ({ id: String(t.id), name: t.name, logo: (S.logo && S.logo(t.id)) || t.logo || '' });
+  const pair = st => { const h = c.p.filter(p => p.t === String(m.homeTeam.id) && !!p.s === st), a = c.p.filter(p => p.t === String(m.awayTeam.id) && !!p.s === st), P = p => p ? { nr: '', n: p.n, e: p.e } : null;
+    return Array.from({ length: Math.max(h.length, a.length) }, (_, i) => [P(h[i]), P(a[i])]); };
+  return { id, sid: S.sid, sname: S.name, start: m.startTime, state: m.state, h: T(m.homeTeam), a: T(m.awayTeam), o: m.outcome || {}, loc: null, refs: (m.officials || []).filter(x => x && x.personAssigned && x.lastName).map(nm2), base: pair(true), bench: pair(false), staff: [], partial: true };
+}
+async function loadMatch(id) {
   id = String(id); if (LU.has(id)) return;
   LU.set(id, null);
-  try {
-    const d = (await gql('GetMatchDetail', { matchId: id, language: 'nl' }, H.md)).matchDetail;
-    const tid = side => String((side === 'home' ? d.homeTeam : d.awayTeam).id), p = new Map(), st = [];
-    ['lineup', 'substitutes'].forEach(k => (d[k] || []).forEach(r => ['home', 'away'].forEach(side => { const x = r && r[side]; if (!x) return; const b = String(x.badges || ''); p.set(tid(side) + '|' + nm2(x), { nr: String(x.shirtNumber || ''), gk: /GK/i.test(b), c: /\(C\)/i.test(b) }); })));
-    (d.staffLineup || []).forEach(r => ['home', 'away'].forEach(side => { const x = r && r[side]; if (!x || !nm2(x)) return; st.push({ t: tid(side), n: nm2(x), f: String(x.function || ''), y: x.minuteYellow, r: x.minuteRed, yr: x.minuteYellowRed }); }));
-    LU.set(id, { p, st });
-  } catch (e) { LU.set(id, 'err'); }
-  const m = S.cal.find(x => String(x.id) === id), box = document.querySelector(`[data-lu="${CSS.escape(id)}"]`);
-  if (m && box) box.outerHTML = lineupHtml(m);
+  try { const d = (await gql('GetMatchDetail', { matchId: id, language: 'nl' }, H.md)).matchDetail; LU.set(id, d ? wdModel(d) : 'err'); } catch (e) { LU.set(id, 'err'); }
+  if (route() === 'wedstrijd' && wdId() === id) renderWedstrijd();
 }
-const staffFn = f => ({ T1: 'Hoofdtrainer (T1)', T2: 'Assistent-trainer (T2)', T3: 'Trainer (T3)', 'Officiële Team Afgevaardigde': 'Afgevaardigde' }[f] || f || 'Staf');
-const CARD = { yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' };
-function evIcons(e) {
+const wdId = () => decodeURIComponent(location.hash.slice(1).split('/')[1] || '');
+const ULOGO = (u, cls) => u ? `<img class="tlogo ${cls || ''}" src="${esc(u)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('err')">` : `<span class="tlogo ph ${cls || ''}">${ICO('i-shield')}</span>`;
+function evLine(e) {
   return e.slice().sort((a, b) => (+a[1] || 0) - (+b[1] || 0)).map(([t, mi]) => {
     const m = mi != null && mi !== '' ? `${esc(mi)}'` : '';
-    if (t === 'goal') return `<span class="li g">⚽${m}</span>`;
-    if (t === 'penalty') return `<span class="li g">⚽${m} (pen.)</span>`;
-    if (t === 'owngoal') return `<span class="li og">⚽${m} (e.d.)</span>`;
+    if (t === 'goal') return `<span class="li">⚽${m}</span>`;
+    if (t === 'penalty') return `<span class="li">⚽${m} pen.</span>`;
+    if (t === 'owngoal') return `<span class="li og">⚽${m} e.d.</span>`;
     if (CARD[t]) return `<span class="li">${CARD[t]}${m}</span>`;
     if (t === 'in') return `<span class="li in">▲${m}</span>`;
     if (t === 'out') return `<span class="li out">▼${m}</span>`;
     return '';
   }).join('');
 }
-function lineupHtml(m) {
-  const id = String(m.id), c = S.byId.get(id); if (!c) return '';
-  const lu = LU.get(id), info = lu && lu !== 'err' ? lu : null;
-  const ids = [String(m.homeTeam.id), String(m.awayTeam.id)];
-  const sel = LUSIDE.has(id) ? LUSIDE.get(id) : ids[1] === String(S.team) ? 1 : 0;
-  const row = p => {
-    const x = info ? info.p.get(p.t + '|' + p.n) : null, played = p.s || p.e.some(e => e[0] === 'in');
-    return `<div class="lp${played ? '' : ' dim'}"><span class="nr">${esc((x && x.nr) || '')}</span><span class="pn">${PL(p.t, p.n)}${x && x.c ? '<span class="cap" title="Kapitein">C</span>' : ''}${x && x.gk ? '<span class="gk" title="Doelman">🧤</span>' : ''}</span><span class="pe">${evIcons(p.e)}</span></div>`;
-  };
-  const col = (t, i) => {
-    const ps = c.p.filter(p => p.t === t), base = ps.filter(p => p.s), bank = ps.filter(p => !p.s);
-    const staff = info ? info.st.filter(x => x.t === t) : [];
-    const stHtml = lu === null || lu === undefined ? '<p class="note">Trainer en staf laden…</p>' : lu === 'err' ? '<p class="note">Trainer en staf niet beschikbaar.</p>' : !staff.length ? '<p class="note">Geen trainer of staf op het wedstrijdblad.</p>' :
-      staff.map(x => `<div class="lp st"><span class="nr">${ICO(/^T\d/.test(x.f) ? 'i-users' : 'i-user')}</span><span class="pn"><b>${esc(x.n)}</b><span class="fn">${esc(staffFn(x.f))}</span></span><span class="pe">${x.y ? `<span class="li">${CARD.yellow}${esc(x.y)}'</span>` : ''}${x.yr ? `<span class="li">${CARD.yellowred}${esc(x.yr)}'</span>` : ''}${x.r ? `<span class="li">${CARD.red}${esc(x.r)}'</span>` : ''}</span></div>`).join('');
-    return `<div class="lt${i === sel ? ' on' : ''}" data-i="${i}"><h5>${LOGO(t)}<span>${esc(i ? m.awayTeam.name : m.homeTeam.name)}</span></h5>
-      <div class="lg"><b>Basis${base.length ? ` (${base.length})` : ''}</b>${base.map(row).join('') || '<p class="note">Geen basisspelers.</p>'}</div>
-      <div class="lg"><b>Bank${bank.length ? ` (${bank.length})` : ''}</b>${bank.map(row).join('') || '<p class="note">Geen wisselspelers.</p>'}</div>
-      <div class="lg"><b>Trainer en staf</b>${stHtml}</div></div>`;
-  };
-  return `<div class="lu" data-lu="${esc(id)}"><div class="luh"><b>${ICO('i-shirt')}Opstelling</b></div>
-    <div class="seg2 lus" role="tablist">${ids.map((t, i) => `<button type="button" role="tab" data-luside="${i}" aria-selected="${i === sel}">${LOGO(t)}<span>${esc(i ? m.awayTeam.name : m.homeTeam.name)}</span></button>`).join('')}</div>
-    <div class="lcols">${col(ids[0], 0)}${col(ids[1], 1)}</div>
-    <p class="note lleg"><span class="li in">▲</span> erin · <span class="li out">▼</span> eruit · <span class="cap">C</span> kapitein · 🧤 doelman</p></div>`;
-}
-function matchDetails(m) {
-  const c = S.byId.get(String(m.id));
-  if (!c) return '<div class="det note">Geen wedstrijdblad beschikbaar.</div>';
-  const ev = [], H0 = String(m.homeTeam.id);
-  for (const pl of c.p) for (const [t, mi] of pl.e) {
-    const icon = { goal: '⚽', penalty: '⚽ (pen.)', owngoal: '⚽ (e.d.)', yellow: CARD.yellow, yellowred: CARD.yellowred, red: CARD.red }[t];
-    if (icon) ev.push({ mi: +mi || 0, home: pl.t === H0, txt: `<span class="tm">${mi != null ? esc(mi) + "'" : ''}</span> ${icon} ${PL(pl.t, pl.n)}` });
+function wdTimeline(md) {
+  const ev = [], side = (p, home) => ({ p, home, t: home ? md.h.id : md.a.id });
+  const all = [...md.base, ...md.bench].flatMap(([h, a]) => [h && side(h, true), a && side(a, false)].filter(Boolean));
+  for (const { p, home, t } of all) for (const [ty, mi] of p.e) {
+    const icon = { goal: '⚽', penalty: '⚽ <small>pen.</small>', owngoal: '⚽ <small>e.d.</small>', yellow: CARD.yellow, yellowred: CARD.yellowred, red: CARD.red }[ty];
+    if (icon) ev.push({ mi: +mi || 0, home, html: `${icon} ${PL(t, p.n)}` });
   }
-  // wissels: per ploeg en minuut 'erin' en 'eruit' koppelen
   const subs = new Map();
-  for (const pl of c.p) for (const [t, mi] of pl.e) if (t === 'in' || t === 'out') { const k = pl.t + '|' + (+mi || 0); if (!subs.has(k)) subs.set(k, { t: pl.t, mi: +mi || 0, in: [], out: [] }); subs.get(k)[t].push(pl); }
-  subs.forEach(g => { for (let i = 0; i < Math.max(g.in.length, g.out.length); i++) {
-    const a = g.in[i], b = g.out[i];
-    ev.push({ mi: g.mi + 0.5, home: g.t === H0, txt: `<span class="tm">${esc(g.mi)}'</span> <span class="sw">${a ? `<span class="li in">▲</span>${PL(a.t, a.n)}` : ''}${a && b ? '<br>' : ''}${b ? `<span class="li out">▼</span><span class="so">${PL(b.t, b.n)}</span>` : ''}</span>` });
-  } });
+  for (const { p, home, t } of all) for (const [ty, mi] of p.e) if (ty === 'in' || ty === 'out') { const k = (home ? 'h' : 'a') + (+mi || 0); if (!subs.has(k)) subs.set(k, { home, t, mi: +mi || 0, in: [], out: [] }); subs.get(k)[ty].push(p); }
+  subs.forEach(g => { for (let i = 0; i < Math.max(g.in.length, g.out.length); i++) { const a = g.in[i], b = g.out[i];
+    ev.push({ mi: g.mi + 0.5, home: g.home, html: `<span class="sw">${a ? `<span><span class="li in">▲</span> ${PL(g.t, a.n)}</span>` : ''}${b ? `<span class="so"><span class="li out">▼</span> ${PL(g.t, b.n)}</span>` : ''}</span>` }); } });
   ev.sort((a, b) => a.mi - b.mi);
-  const ref = (m.officials || []).filter(x => x && x.personAssigned && x.lastName).map(x => `${x.firstName || ''} ${x.lastName}`.trim());
-  setTimeout(() => { loadMvp(m.id); loadLineup(m.id); }, 0);
-  return `<div class="det"><div class="evs">${ev.map(e => `<div class="${e.home ? 'eh' : 'ea'}">${e.txt}</div>`).join('') || '<div class="note">Geen goals, kaarten of wissels.</div>'}</div>
-    ${ref.length ? `<div class="note">Scheidsrechter: ${esc(ref[0])}${ref.length > 1 ? ' · assistenten: ' + esc(ref.slice(1).join(', ')) : ''}</div>` : ''}${lineupHtml(m)}<div class="mvp" data-mvp="${esc(m.id)}"><p class="note">MVP-stemmen laden…</p></div></div>`;
+  if (!ev.length) return '<p class="note">Geen goals, kaarten of wissels.</p>';
+  return `<ol class="wtl">${ev.map(e => `<li class="${e.home ? 'h' : 'a'}"><span class="tc">${e.home ? e.html : ''}</span><span class="tm">${Math.floor(e.mi)}'</span><span class="tc">${e.home ? '' : e.html}</span></li>`).join('')}</ol>`;
 }
+function wdTable(title, rows, md, kind) {
+  if (!rows.length) return '';
+  const cell = (x, home) => {
+    if (!x) return '<span class="wc"></span>';
+    const t = home ? md.h.id : md.a.id;
+    if (kind === 'staff') return `<span class="wc"><b class="wn">${esc(x.n)}</b><span class="wf">${esc(staffFn(x.f))}${x.y ? ` <span class="li">${CARD.yellow}${esc(x.y)}'</span>` : ''}${x.yr ? ` <span class="li">${CARD.yellowred}${esc(x.yr)}'</span>` : ''}${x.r ? ` <span class="li">${CARD.red}${esc(x.r)}'</span>` : ''}</span></span>`;
+    const played = kind === 'base' || x.e.some(e => e[0] === 'in'), ev = evLine(x.e);
+    const tags = `${x.c ? '<span class="cap" title="Kapitein">C</span>' : ''}${x.gk ? '<span class="gk" title="Doelman">🧤</span>' : ''}`;
+    return `<span class="wc${played ? '' : ' dim'}"><span class="wn">${home ? PL(t, x.n) + tags : tags + PL(t, x.n)}</span>${ev ? `<span class="we">${ev}</span>` : ''}</span>`;
+  };
+  return `<h3 class="wd-st">${esc(title)}</h3><div class="wtab ${kind}">${rows.map(([h, a]) => `<div class="wr">${kind === 'staff' ? '' : `<span class="wnr">${esc((h && h.nr) || '')}</span>`}${cell(h, true)}${cell(a, false)}${kind === 'staff' ? '' : `<span class="wnr">${esc((a && a.nr) || '')}</span>`}</div>`).join('')}</div>`;
+}
+function renderWedstrijd() {
+  const id = wdId(); if (!id) { go('home'); return; }
+  if (!LU.has(id)) loadMatch(id);
+  let md = LU.get(id);
+  if (md === 'err' || md === null || md === undefined) md = wdFallback(id) || md;
+  const back = `<button class="wd-back" type="button" data-wdback="1">← ${WD.from ? 'Terug' : 'Naar uitslagen'}</button>`;
+  if (!md || md === 'err') {
+    $('#wd-head').innerHTML = back + `<p class="kick">Wedstrijd</p><h1 class="sp-name">${md === 'err' ? 'Wedstrijd niet gevonden' : 'Wedstrijd laden…'}</h1>${md === 'err' ? '<p class="note">RBFA is niet bereikbaar of deze match bestaat niet.</p>' : ''}`;
+    $('#wd-body').innerHTML = ''; return;
+  }
+  // de reeks van deze match laden (voor MVP-stemmen en klikbare ploegen)
+  if (md.sid && S.sid !== md.sid) { if (S.started) load(md.sid, false, null, true); else startReeks(md.sid, null, true); }
+  const cm = S.cal && S.cal.find(x => String(x.id) === id);
+  const d = new Date(md.start), o = md.o && md.o.homeTeamGoals != null ? md.o : (cm && cm.outcome) || {}, fin = (md.state || (cm && cm.state)) === 'finished' && o.homeTeamGoals != null;
+  const when = `<span class="wl">${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</span><span class="ws">${DAYS[d.getDay()].slice(0, 2)} ${d.getDate()} ${MON_S[d.getMonth()]} ${d.getFullYear()}</span> · ${String(md.start).slice(11, 16)}`;
+  const team = (t, cls) => `<div class="wd-t ${cls}">${ULOGO(t.logo, 'xl')}<button class="tlink" type="button" data-team="${esc(t.id)}"><span>${esc(t.name)}</span></button></div>`;
+  const loc = md.loc ? [md.loc.name, md.loc.city].filter(Boolean).join(', ') + (md.loc.synthetic ? ' · kunstgras' : '') : '';
+  $('#wd-head').innerHTML = back + `<p class="kick">${esc(md.sname)}</p>
+    <div class="wd-card">${team(md.h, 'h')}<div class="wd-mid"><span class="wd-when">${when}</span><span class="wd-sc">${fin ? `${esc(o.homeTeamGoals)}<i>-</i>${esc(o.awayTeamGoals)}` : esc(String(md.start).slice(11, 16))}</span><span class="wd-st2">${fin ? 'Einde wedstrijd' : 'Nog te spelen'}</span></div>${team(md.a, 'a')}</div>
+    <div class="wd-info">${md.refs.length ? `<span>${ICO('i-flag')}Scheidsrechter: <b>${esc(md.refs[0])}</b>${md.refs.length > 1 ? ' · ' + esc(md.refs.slice(1).join(', ')) : ''}</span>` : ''}${loc ? `<span>${ICO('i-home')}${esc(loc)}</span>` : ''}</div>`;
+  const hdr = `<div class="wr wh"><span class="wc">${ULOGO(md.h.logo)}<b>${esc(md.h.name)}</b></span><span class="wc"><b>${esc(md.a.name)}</b>${ULOGO(md.a.logo)}</span></div>`;
+  const mvp = fin && cm && S.byId && S.byId.get(id) ? `<div class="mvp wd-mvp" data-mvp="${esc(id)}"><p class="note">MVP-stemmen laden…</p></div>` : '';
+  $('#wd-body').innerHTML = (fin ? `<h2 class="sec-t">${ICO('i-clock')}Verloop</h2>${wdTimeline(md)}` : (cm ? suspBox(cm) : '')) + mvp +
+    `<h2 class="sec-t" style="margin-top:clamp(26px,4vw,40px)">${ICO('i-shirt')}Opstellingen</h2>` +
+    (md.base.length || md.bench.length ? `<div class="wtab top">${hdr}</div>${wdTable('Basis', md.base, md, 'base')}${wdTable('Wisselspelers', md.bench, md, 'bench')}` : '<p class="note">Nog geen opstelling bekend.</p>') +
+    (md.staff.length ? wdTable('Staf', md.staff, md, 'staff') : LU.get(id) === null ? '<p class="note">Staf laden…</p>' : '') +
+    (md.partial ? '<p class="note">Rugnummers en staf konden niet bij RBFA opgehaald worden.</p>' : '') +
+    `<p class="note lleg"><span class="li in">▲</span> erin · <span class="li out">▼</span> eruit · <span class="cap">C</span> kapitein · 🧤 doelman · lichtgrijs = niet ingevallen</p>`;
+  if (mvp) setTimeout(() => loadMvp(id), 0);
+}
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-match]')) { e.preventDefault(); e.target.click(); } });
+function openMatch(id) { WD.from = location.hash.slice(1) || 'home'; WD.y = scrollY; go('wedstrijd/' + id); }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-luside]'); if (!b) return;
-  const box = b.closest('.lu'), i = +b.dataset.luside; LUSIDE.set(box.dataset.lu, i);
-  box.querySelectorAll('[data-luside]').forEach(x => x.setAttribute('aria-selected', String(+x.dataset.luside === i)));
-  box.querySelectorAll('.lt').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+  if (e.target.closest('[data-wdback]')) { if (WD.from) { WD.back = true; history.back(); } else go('r-uitslagen'); return; }
+  const mt = e.target.closest('[data-match]'); if (!mt || e.target.closest('[data-team]') || e.target.closest('[data-pl]') || e.target.closest('[data-vote]')) return;
+  openMatch(mt.dataset.match);
 });
 function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
-  return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
+  return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="link" tabindex="0"` : ''}>
     <span class="t h"><button class="tlink" type="button" data-team="${esc(m.homeTeam && m.homeTeam.id)}">${esc(m.homeTeam && m.homeTeam.name)}</button>${LOGO(m.homeTeam && m.homeTeam.id)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${LOGO(m.awayTeam && m.awayTeam.id)}<button class="tlink" type="button" data-team="${esc(m.awayTeam && m.awayTeam.id)}">${esc(m.awayTeam && m.awayTeam.name)}</button></span>
-    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · tik voor opstelling, goals, kaarten en MVP' : ''}${fin && voteWindow(m).open ? ` · <span class="vbadge">${ICO('i-vote')}MVP-stemmen open</span>` : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
+    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · tik voor het wedstrijdblad' : ''}${fin && voteWindow(m).open ? ` · <span class="vbadge">${ICO('i-vote')}MVP-stemmen open</span>` : ''}</span>${fin ? '' : suspBox(m)}</li>`;
 }
 function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgende match na de kaart)
   const L = (S.susByMatch && S.susByMatch.get(String(m.id))) || [];
@@ -1383,7 +1430,7 @@ function renderSpeler() {
       const ev = pl.e.map(([ty, mi]) => ({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty] ? `<span title="${esc(mi)}'">${({ goal: '⚽', penalty: '⚽ pen.', owngoal: '⚽ e.d.', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' })[ty]}</span>` : '').join(' ');
       const cm = S.cal.find(x => String(x.id) === String(m.id)), o = (cm && cm.outcome) || {};
       const sc = o.homeTeamGoals != null ? (home ? `${o.homeTeamGoals}-${o.awayTeamGoals}` : `${o.awayTeamGoals}-${o.homeTeamGoals}`) : '';
-      return `<li class="sp-m"><span class="d">${esc(fmtDate(String(m.d).slice(0, 10)))}</span><span class="who"><b>${home ? 'tegen' : 'op'} <button class="tlink" type="button" data-team="${esc(opp[0])}">${esc(S.tname(opp[0]) || opp[1])}</button></b><span>${[sc, minutes(pl) + ' min' + (pl.s ? '' : ' (invaller)')].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ev">${ev}</span></li>`; }).join('')}</ol>` : empty('Nog geen matchen gespeeld dit seizoen.')}`;
+      return `<li class="sp-m click" data-match="${esc(m.id)}" role="link" tabindex="0"><span class="d">${esc(fmtDate(String(m.d).slice(0, 10)))}</span><span class="who"><b>${home ? 'tegen' : 'op'} <button class="tlink" type="button" data-team="${esc(opp[0])}">${esc(S.tname(opp[0]) || opp[1])}</button></b><span>${[sc, minutes(pl) + ' min' + (pl.s ? '' : ' (invaller)')].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ev">${ev}</span></li>`; }).join('')}</ol>` : empty('Nog geen matchen gespeeld dit seizoen.')}`;
 }
 function careerHtml(car, t) {
   const head = `<h2 class="sec-t" style="margin-top:clamp(28px,4vw,44px)">${ICO('i-trophy')}Loopbaan</h2>`;
@@ -1850,10 +1897,11 @@ function alertDlg(t) { openDlg('Melding', 'i-warn', `<p>${esc(t)}</p>`); }
 
 /* ---------- routing ---------- */
 const OLDR = { 'r-schorsing': 'r-uitslagen', 'r-minuten': 'r-ploeg' };
-function route() { let h = location.hash.slice(1); if (OLDR[h]) h = OLDR[h]; return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : h.startsWith('profiel/') ? 'profiel' : 'home'; }
+function route() { let h = location.hash.slice(1); if (OLDR[h]) h = OLDR[h]; return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : h.startsWith('profiel/') ? 'profiel' : h.startsWith('wedstrijd/') ? 'wedstrijd' : 'home'; }
 function render() {
-  const r = route(), page = ['home', 'belgie', 'speler', 'profiel'].includes(r) ? r : 'reeks';
-  ['home', 'belgie', 'reeks', 'speler', 'profiel'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
+  if (WD.back) { WD.back = false; const y = WD.y; setTimeout(() => scrollTo(0, y), 30); }
+  const r = route(), page = ['home', 'belgie', 'speler', 'profiel', 'wedstrijd'].includes(r) ? r : 'reeks';
+  ['home', 'belgie', 'reeks', 'speler', 'profiel', 'wedstrijd'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
   document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', (b.dataset.go === 'home' ? 'home' : b.dataset.go === 'belgie' ? 'belgie' : 'reeks') === page ? 'page' : 'false'));
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', (b.dataset.tab === 'home' ? 'home' : b.dataset.tab === 'belgie' ? 'belgie' : b.dataset.tab === 'zoek' ? '-' : 'reeks') === page ? 'page' : 'false'));
   $('#reload').hidden = page !== 'reeks';
@@ -1861,6 +1909,7 @@ function render() {
   if (page === 'belgie') return;
   if (page === 'speler') { renderSpeler(); return; }
   if (page === 'profiel') { renderProfiel(); return; }
+  if (page === 'wedstrijd') { renderWedstrijd(); return; }
   if (!S.started) startReeks();
   document.querySelectorAll('#rtabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === r ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + r));
@@ -2030,8 +2079,7 @@ $('#v-r-uitslagen').addEventListener('click', e => {
   if (st) { const keys = [...new Set(S.cal.filter(m => m.startTime).map(m => monday(m.startTime)))].sort(), n = keys[keys.indexOf(S.uper) + +st.dataset.us]; if (n) { S.uper = n; renderUitslagen(); } return; }
   if (e.target.closest('.mvp') || e.target.closest('.lu') || e.target.closest('[data-pl]')) return;
   const li = e.target.closest('li.res.click'); if (!li) return;
-  const id = li.dataset.mid; if (S.open.has(id)) S.open.delete(id); else S.open.add(id);
-  renderUitslagen();
+  openMatch(li.dataset.mid);
 });
 $('#v-r-uitslagen').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li.res.click')) { e.preventDefault(); e.target.click(); } });
 $('#v-r-schorsing').addEventListener('change', e => { if (e.target.id === 'limit') { try { localStorage.setItem('rs-limit', e.target.value); } catch (x) { /* niets */ } renderSchorsing(); } });
