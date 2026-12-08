@@ -253,6 +253,29 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.rank-wrap{max-width:820px}
+table.rank{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+table.rank th{background:transparent;color:var(--mute);font-size:12.5px;font-weight:700;padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.rank td{padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rank tr:last-child td{border-bottom:0}
+table.rank .n{text-align:center;font-variant-numeric:tabular-nums;min-width:26px}
+table.rank .c{text-align:center;width:30px}
+table.rank .pos2{color:var(--mute);font-weight:700}
+table.rank .name{white-space:normal;width:40%}
+table.rank .name .tlink{font-weight:700}
+table.rank .pts2{font:800 16px/1 Archivo,Inter,sans-serif;color:#fff}
+table.rank .ds{color:var(--mute)}
+table.rank tr.mine td{background:var(--red-soft)}
+table.rank tr.mine .pos2{color:var(--red)}
+.frh{text-align:center!important}
+.fr{display:inline-flex;align-items:center;gap:4px}
+.fi{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;flex:none}
+.fi svg{width:13px;height:13px}
+.fi.W{background:#1f9d57}.fi.V{background:#d22c3c}.fi.G{background:#6b7280}
+.fi.last{width:24px;height:24px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px currentColor}
+.fi.last.W{color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 4px #1f9d57}.fi.last.V{box-shadow:0 0 0 2px var(--card),0 0 0 4px #d22c3c}.fi.last.G{box-shadow:0 0 0 2px var(--card),0 0 0 4px #6b7280}
+.fi.last svg{width:15px;height:15px}
+@media(max-width:640px){table.rank .hm{display:none}table.rank{font-size:14px}table.rank td{padding:7px 4px}.fi{width:16px;height:16px}.fi svg{width:11px;height:11px}.fi.last{width:19px;height:19px}.fr{gap:3px}table.rank .name .tlink img{width:18px;height:18px}table.rank .name .tlink{gap:6px}}
 .susp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .sc-col{background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:6px;align-content:start;text-align:left;border-left:4px solid var(--red-fill)}
 .sc-col.none{border-left-color:var(--line);opacity:.75}
@@ -1109,10 +1132,22 @@ function renderMin() {
     `<div class="scroll"><table><thead><tr><th>#</th><th>Speler</th><th>Ploeg</th><th class="n">Minuten</th><th class="n">Matchen</th><th class="n hide-s">Basis</th></tr></thead><tbody>` +
     rows.map((r, i) => `<tr${mineCls(r)}><td class="rkc">${i + 1}</td><td class="name">${PL(r.t, r.n)}</td><td>${TEAM(r.t, 'sm')}</td><td class="n">${r.min}</td><td class="n">${r.mp}</td><td class="n hide-s">${r.bs}</td></tr>`).join('') + '</tbody></table></div>';
 }
+function teamForm(id, n) {
+  id = String(id);
+  return S.cal.filter(m => m.state === 'finished' && m.outcome && m.outcome.homeTeamGoals != null && [m.homeTeam && m.homeTeam.id, m.awayTeam && m.awayTeam.id].map(String).includes(id))
+    .sort((a, b) => a.startTime.localeCompare(b.startTime)).slice(-n).map(m => {
+      const h = String(m.homeTeam.id) === id, gf = h ? m.outcome.homeTeamGoals : m.outcome.awayTeamGoals, ga = h ? m.outcome.awayTeamGoals : m.outcome.homeTeamGoals;
+      return { r: gf > ga ? 'W' : gf < ga ? 'V' : 'G', tip: `${gf > ga ? 'Gewonnen' : gf < ga ? 'Verloren' : 'Gelijk'} ${gf}-${ga} ${h ? 'tegen' : 'op'} ${(h ? m.awayTeam : m.homeTeam).name} (${fmtDate(m.startTime.slice(0, 10))})` };
+    });
+}
+const FORM_IC = { W: '<path d="M7 12.5l3.2 3.2L17 9"/>', V: '<path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>', G: '<path d="M8 12h8"/>' };
 function renderRank() {
-  $('#v-r-klassement').innerHTML = !S.ranking.length ? empty('Geen klassement beschikbaar.') :
-    `<div class="scroll"><table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">W</th><th class="n">G</th><th class="n">V</th><th class="n">+/−</th><th class="n">Ptn</th></tr></thead><tbody>` +
-    S.ranking.map(t => `<tr class="rowlink${String(t.teamId) === S.team ? ' mine' : ''}" data-team="${esc(t.teamId)}"><td class="rkc">${esc(t.position)}</td><td class="name"><span class="tn">${TL(t.teamId, '', t.name)}</span></td><td class="n">${esc(t.matchesPlayed)}</td><td class="n">${esc(t.matchesWon)}</td><td class="n">${esc(t.matchesDrawn)}</td><td class="n">${esc(t.matchesLost)}</td><td class="n">${esc(t.goalsFor)}-${esc(t.goalsAgainst)}</td><td class="n"><b>${esc(t.points)}</b></td></tr>`).join('') + '</tbody></table></div>';
+  if (!S.ranking.length) { $('#v-r-klassement').innerHTML = empty('Geen klassement beschikbaar.'); return; }
+  const form = id => { const f = teamForm(id, 5); return `<span class="fr">${f.map((x, i) => `<span class="fi ${x.r}${i === f.length - 1 ? ' last' : ''}" title="${esc(x.tip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FORM_IC[x.r]}</svg></span>`).join('')}</span>`; };
+  $('#v-r-klassement').innerHTML = `<div class="rank-wrap"><table class="rank"><thead><tr><th class="c">#</th><th>Ploeg</th><th class="n">M</th><th class="n hm">W</th><th class="n hm">G</th><th class="n hm">V</th><th class="n hm">+</th><th class="n hm">−</th><th class="n">DS</th><th class="n">Ptn</th><th class="frh">Laatste 5</th></tr></thead><tbody>` +
+    S.ranking.map(t => { const ds = (+t.goalsFor || 0) - (+t.goalsAgainst || 0);
+      return `<tr class="rowlink${String(t.teamId) === S.team ? ' mine' : ''}" data-team="${esc(t.teamId)}"><td class="c pos2">${esc(t.position)}</td><td class="name"><span class="tn">${TL(t.teamId, 'sm', t.name)}</span></td><td class="n">${esc(t.matchesPlayed)}</td><td class="n hm">${esc(t.matchesWon)}</td><td class="n hm">${esc(t.matchesDrawn)}</td><td class="n hm">${esc(t.matchesLost)}</td><td class="n hm">${esc(t.goalsFor)}</td><td class="n hm">${esc(t.goalsAgainst)}</td><td class="n ds">${ds > 0 ? '+' + ds : ds}</td><td class="n pts2">${esc(t.points)}</td><td class="frc">${form(t.teamId)}</td></tr>`; }).join('') +
+    `</tbody></table><p class="note">M = gespeeld · W/G/V = gewonnen/gelijk/verloren · + / − = goals voor/tegen · DS = doelsaldo. Tik op een ploeg voor alle info.</p></div>`;
 }
 
 
