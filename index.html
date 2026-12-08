@@ -253,6 +253,14 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:130px}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip .i{width:18px;height:18px}
 .tabbar{display:none}
+.susp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sc-col{background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:6px;align-content:start;text-align:left;border-left:4px solid var(--red-fill)}
+.sc-col.none{border-left-color:var(--line);opacity:.75}
+.sc-team{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sc-team span{overflow-wrap:anywhere;line-height:1.25}
+.sp2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
+.sp2 .cds{grid-row:1/3;display:flex;gap:2px}.sp2 .card{margin:0}
+.sp2 b{font-size:15px;color:var(--ink);line-height:1.2}.sp2 small{color:var(--mute);font-size:12.5px}
 .tlink{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}
 .tlink>span{overflow-wrap:anywhere}
 .tlink:hover>span,.tlink:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
@@ -985,8 +993,9 @@ function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgend
   const L = (S.susByMatch && S.susByMatch.get(String(m.id))) || [];
   if (!L.length) return '';
   const cards = x => x.red ? '<span class="card cr"></span>' : /2× geel/.test(x.why) ? '<span class="card cy"></span><span class="card cr"></span>' : '<span class="card cy"></span>';
-  const side = (t, home) => L.filter(x => x.t === String(t && t.id)).map(x => `<span class="sp"><b>${home ? '' : cards(x)}${esc(x.n)}${home ? cards(x) : ''}</b><small>${esc(x.why)}</small></span>`).join('');
-  return `<div class="susp"><div class="susp-t">${ICO('i-ban')}Geschorst</div><div class="susp-g"><div class="sh">${side(m.homeTeam, true)}</div><div>${side(m.awayTeam, false)}</div></div></div>`;
+  const col = t => { const ps = L.filter(x => x.t === String(t && t.id));
+    return `<div class="sc-col${ps.length ? '' : ' none'}"><div class="sc-team">${LOGO(t && t.id, 'sm')}<span>${esc(t && t.name)}</span></div>${ps.length ? ps.map(x => `<div class="sp2"><span class="cds">${cards(x)}</span><b>${esc(x.n)}</b><small>${esc(x.why)}</small></div>`).join('') : '<div class="note">Niemand geschorst</div>'}</div>`; };
+  return `<div class="susp"><div class="susp-t">${ICO('i-ban')}Geschorst voor deze match</div><div class="susp-g">${col(m.homeTeam)}${col(m.awayTeam)}</div></div>`;
 }
 function dayList(list) {
   let lastDay = '', html = '';
