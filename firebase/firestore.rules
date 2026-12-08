@@ -107,5 +107,39 @@ service cloud.firestore {
         && request.time < resource.data.closes;
       allow delete: if false;
     }
+
+    // Seizoensinstellingen (enkel via de Firebase-console): open en close = start en einde van 'speler van het seizoen'
+    match /config/{se} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Standaard: van 15 maart t.e.m. 15 juni (na de eindronde) van het eindjaar van het seizoen, tenzij config/<seizoen> iets anders zegt
+    function seasonOpen(se) {
+      let y = int(se.split('-')[1]);
+      let cfg = exists(/databases/$(database)/documents/config/$(se))
+        ? get(/databases/$(database)/documents/config/$(se)).data
+        : {};
+      return request.time >= cfg.get('open', timestamp.date(y, 3, 15))
+        && request.time < cfg.get('close', timestamp.date(y, 6, 16));
+    }
+
+    // Speler van het seizoen: 1 stem (top 3) per account per reeks per seizoen, wijzigen mag zolang het stemmen open is
+    match /seasonvotes/{vid} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['se', 's', 'u', 'p', 'at'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.se is string && request.resource.data.se.matches('^20[0-9]{2}-20[0-9]{2}$')
+        && request.resource.data.s is string && request.resource.data.s.size() > 0 && request.resource.data.s.size() < 40
+        && vid == request.resource.data.se + '_' + request.resource.data.s + '_' + request.auth.uid
+        && request.resource.data.p is list && request.resource.data.p.size() == 3
+        && request.resource.data.p[0] is string && request.resource.data.p[1] is string && request.resource.data.p[2] is string
+        && request.resource.data.p[0].size() < 120 && request.resource.data.p[1].size() < 120 && request.resource.data.p[2].size() < 120
+        && request.resource.data.p[0] != request.resource.data.p[1] && request.resource.data.p[0] != request.resource.data.p[2] && request.resource.data.p[1] != request.resource.data.p[2]
+        && request.resource.data.at == request.time
+        && seasonOpen(request.resource.data.se);
+      allow delete: if false;
+    }
   }
 }

@@ -97,7 +97,7 @@ section.blk{scroll-margin-top:130px}
 .rcard h3{font-size:18px;margin:0 0 6px}.rcard h3 .lnk{text-decoration:none}
 .rrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .mini{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 Archivo,Inter,sans-serif;color:#1b1405}
-.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
+.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}.mini.m0{background:var(--line);color:var(--ink)}
 .rcard .none{color:var(--mute);font-size:14px;padding:8px 0 10px;border-top:1px solid var(--line)}
 .rcard .extra{color:var(--mute);font-size:13px;padding:0 0 8px 40px}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:18px}
@@ -399,6 +399,15 @@ dialog.dlg::backdrop{background:rgba(5,8,16,.72);-webkit-backdrop-filter:blur(3p
 .vbtn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .vbadge{display:inline-flex;align-items:center;gap:4px;color:var(--gold);font-weight:700}
 .vbadge .i{width:14px;height:14px}
+.sos{background:linear-gradient(135deg,light-dark(#fff7e0,#2a2108),var(--card));border:1px solid light-dark(#f0d48a,#5a4613);border-radius:18px;padding:16px;display:grid;gap:12px;margin-bottom:22px}
+.sos .mvp-h b{font-size:17px}.sos .mvp-h b .i{width:22px;height:22px}
+.sos .when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sos .when div{background:var(--soft);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.sos .when b{font-size:15px}.sos .when span{font-size:13px;color:var(--mute)}
+.sos .podium{margin-top:4px}.sos .pod .g{font-size:clamp(34px,4vw,48px)}.sos .r1 .g{font-size:clamp(40px,5vw,60px)}
+.sv-res{display:grid;gap:6px}.sv-res button{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:inherit;font:inherit;cursor:pointer}
+.sv-res button b{font-size:15px;color:var(--ink)}.sv-res button span{font-size:13px;color:var(--mute);font-weight:500}
+.sosban{display:flex;align-items:center;gap:10px;background:light-dark(#fff7e0,#2a2108);border:1px solid light-dark(#f0d48a,#5a4613);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-weight:600;color:var(--ink);cursor:pointer;width:100%;text-align:left;font-size:15px}
+.sosban .i{color:var(--gold);width:22px;height:22px;flex:none}
 @media(max-width:720px){.acct .nm2{display:none}.acct{padding:5px;margin-left:auto}.logo{margin-right:0}}
 .results{position:static;margin-top:8px;max-height:min(60vh,460px)}
 .top{background:rgba(14,21,36,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
@@ -975,7 +984,7 @@ function teamSummary() {
   const form = last5.length ? `<div class="tcard"><h4>${ICO('i-score')}${last5.length === 1 ? 'Laatste match' : 'Laatste ' + last5.length + ' matchen'}</h4><div class="form">${last5.map(m => { const r = res(m), h = String(m.homeTeam.id) === id, opp = h ? m.awayTeam : m.homeTeam; return `<span class="fm ${r}" title="${esc((h ? 'tegen ' : 'op ') + opp.name + ' ' + m.outcome.homeTeamGoals + '-' + m.outcome.awayTeamGoals)}">${r}</span>`; }).join('')}</div>
     <div class="note">${last5.slice().reverse().slice(0, 3).map(m => `${esc(m.homeTeam.name)} <b>${esc(m.outcome.homeTeamGoals)}-${esc(m.outcome.awayTeamGoals)}</b> ${esc(m.awayTeam.name)}`).join('<br>')}</div></div>` : '';
   const nx = next ? `<div class="tcard"><h4>${ICO('i-cal')}Volgende match · ${esc(fmtWhen(tms(next)))}</h4><div class="nextm"><span>${TL(next.homeTeam.id, 'sm', next.homeTeam.name)}</span><span class="when">${esc(next.startTime.slice(11, 16))}</span><span>${TL(next.awayTeam.id, 'sm', next.awayTeam.name)}</span></div>${suspBox(next)}${refName(next) ? `<div class="note">Scheidsrechter: ${esc(refName(next))}</div>` : ''}</div>` : '';
-  return sum + (form || nx ? `<div class="tcards">${form}${nx}</div>` : '');
+  return seasonBanner() + sum + (form || nx ? `<div class="tcards">${form}${nx}</div>` : '');
 }
 function renderPloeg() {
   const cols = [['n', 'Speler'], ['mp', 'Matchen'], ['bs', 'Basis'], ['min', 'Minuten'], ['g', 'Goals'], ['y', 'Geel'], ['rr', 'Rood']];
@@ -1456,6 +1465,8 @@ dlg.addEventListener('click', async e => {
     if (act === 'pickme') { const [sid, t, ...n] = a.dataset.p.split('|'); closeDlg(); SP.autoClaim = pidOf(t, n.join('|')); openPlayer(sid, t, n.join('|')); }
     if (act === 'login') showAccount();
     if (act === 'vote') await submitVote(a.dataset.m);
+    if (act === 'svote') await submitSeason();
+    if (act === 'svpick') { const i = +a.dataset.i; SOS.pick[i] = a.dataset.k; const q = dlg.querySelector(`.sv-q[data-i="${i}"]`); if (q) q.value = svLabel(a.dataset.k); a.parentNode.innerHTML = ''; }
   } catch (x) { err(fbErr(x)); }
 });
 function afterLogin() { const f = AFTER; AFTER = null; if (f) f(); }
@@ -1520,25 +1531,101 @@ async function submitVote(id) {
 }
 document.addEventListener('click', e => { const v = e.target.closest('[data-vote]'); if (v) voteDialog(v.dataset.vote); });
 
+// Speler van het seizoen: stemmen opent de laatste maand van de competitie (30 dagen voor de laatste match van de reeks)
+// en sluit na de eindronde: standaard t.e.m. 15 juni. Per seizoen aanpasbaar via Firestore config/<seizoen> (velden open, close).
+const SOS = { cfg: undefined, votes: null, sid: null, pick: ['', '', ''] };
+function seasonWindow() {
+  const t = new Date(), se = String((D && D.season) || (t.getMonth() >= 6 ? `${t.getFullYear()}-${t.getFullYear() + 1}` : `${t.getFullYear() - 1}-${t.getFullYear()}`)), y = +se.split('-')[1];
+  const last = Math.max(0, ...S.cal.filter(m => m.startTime).map(tms));
+  let opens = Math.max(last ? last - 30 * 864e5 : 0, Date.UTC(y, 2, 15)), closes = Date.UTC(y, 5, 16);
+  const c = SOS.cfg; if (c) { if (c.open) opens = c.open; if (c.close) closes = c.close; }
+  const now = Date.now();
+  return { se, last, opens, closes, open: now >= opens && now < closes, closed: now >= closes, soon: now < opens };
+}
+const fmtDay = ms => { const d = new Date(ms); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const lastDay = ms => fmtDay(ms - 6 * 3600e3); // laatste stemdag (sluit om middernacht)
+const svLabel = k => { const [t, ...n] = String(k).split('|'); return n.join('|') + ' · ' + S.tname(t); };
+async function loadSeason(M) {
+  if (SOS.cfg === undefined) { try { SOS.cfg = await M.seasonConfig(seasonWindow().se); } catch (e) { SOS.cfg = null; } }
+  if (SOS.sid !== S.sid || !SOS.votes) { SOS.votes = null; SOS.sid = S.sid; try { const se = seasonWindow().se; SOS.votes = (await M.seasonVotes(S.sid)).filter(v => v.se === se); } catch (e) { SOS.votes = []; } }
+}
+function seasonHtml() {
+  const w = seasonWindow(), M = mdb(), votes = SOS.votes || [], mine = M && M.user ? votes.find(v => v.u === M.user.uid) : null;
+  const rank = tally(votes), n = votes.length, cnt = `${n} ${n === 1 ? 'stem' : 'stemmen'}`;
+  const when = `<div class="when"><div><span>Stemmen opent</span><b>${esc(fmtDay(w.opens))}</b></div><div><span>Stemmen sluit (na de eindronde)</span><b>t.e.m. ${esc(lastDay(w.closes))}</b></div></div>`;
+  const row = (r, i) => `<div class="mvp-r"><span class="mini ${i < 3 ? 'm' + (i + 1) : 'm0'}">${i + 1}</span><span class="who"><b>${PL(r.t, r.n)}</b><span class="tn">${TL(r.t, 'sm')}</span></span><span class="pts">${r.p} ptn</span></div>`;
+  let body;
+  if (w.soon) body = `<p class="note">Op het einde van het seizoen kiest iedereen met een account de beste speler van de reeks: top 3 met 3, 2 en 1 punt. Stemmen kan tijdens de laatste maand van de competitie tot na de eindronde.</p>${when}`;
+  else if (w.open) {
+    const btn = !M ? '' : !M.user ? `<button class="vbtn" type="button" data-sos="1">${ICO('i-vote')}Log in om te stemmen</button>` : `<button class="vbtn${mine ? ' ghost' : ''}" type="button" data-sos="1">${ICO('i-vote')}${mine ? 'Wijzig je stem' : 'Stem voor speler van het seizoen'}</button>`;
+    body = `<p class="note">Kies je top 3 van de hele reeks: de eerste krijgt 3 punten, de tweede 2 en de derde 1. Je kunt je stem wijzigen tot het stemmen sluit.</p>${when}${btn}` +
+      (SOS.votes === null ? '<p class="note">Stand laden…</p>' : rank.length ? `<div class="mvp-l">${rank.slice(0, 5).map(row).join('')}</div><p class="note">Tussenstand · ${esc(cnt)}</p>` : '<p class="note">Nog geen stemmen. Wees de eerste!</p>');
+  } else {
+    const top = rank.slice(0, 3);
+    body = SOS.votes === null ? '<p class="note">Uitslag laden…</p>' : !top.length ? '<p class="note">Er werd niet gestemd in deze reeks.</p>' :
+      `<div class="podium">${top.map((r, i) => `<article class="pod r${i + 1}"><div class="medal">${i + 1}</div><div class="nm">${PL(r.t, r.n)}</div><div class="cl">${TL(r.t, 'sm')}</div><div class="g">${r.p}<small>punten</small></div></article>`).join('')}</div>` +
+      (rank.length > 3 ? `<div class="mvp-l">${rank.slice(3, 10).map((r, i) => row(r, i + 3)).join('')}</div>` : '') + `<p class="note">Stemmen gesloten · ${esc(cnt)}</p>`;
+  }
+  return `<section class="sos" id="sos"><div class="mvp-h"><b>${ICO('i-trophy')}Speler van het seizoen ${esc(w.se)}</b><span class="note">${w.open ? 'Stemmen is open' : w.closed ? 'Uitslag' : 'Binnenkort'}</span></div>${body}</section>`;
+}
+function seasonDialog() {
+  const M = mdb(); if (!M) return;
+  if (!M.user) { AFTER = seasonDialog; AMODE = 'login'; showAccount(); return; }
+  if (!M.user.emailVerified) { AFTER = seasonDialog; showAccount(); return; }
+  const w = seasonWindow(); if (!w.open) { renderMvpRank(); return; }
+  const mine = (SOS.votes || []).find(v => v.u === M.user.uid);
+  SOS.pick = mine ? mine.p.slice(0, 3) : ['', '', ''];
+  const slot = (i, lbl) => `<div class="fld">${lbl}<input class="sv-q" data-i="${i}" type="search" autocomplete="off" placeholder="Typ een naam of ploeg" value="${esc(SOS.pick[i] ? svLabel(SOS.pick[i]) : '')}"><div class="sv-res" data-i="${i}"></div></div>`;
+  openDlg('Speler van het seizoen', 'i-trophy', `<p class="note">${esc(S.name || '')} · seizoen ${esc(w.se)}. Kies je top 3: de eerste krijgt 3 punten, de tweede 2 en de derde 1. Je kunt je stem wijzigen t.e.m. ${esc(lastDay(w.closes))}.</p>
+    ${slot(0, '🥇 1e plaats · 3 punten')}${slot(1, '🥈 2e plaats · 2 punten')}${slot(2, '🥉 3e plaats · 1 punt')}<p class="err" id="a-err"></p><button class="btn" type="button" data-a="svote">Stem versturen</button>`);
+}
+dlg.addEventListener('input', e => {
+  const q = e.target.closest && e.target.closest('.sv-q'); if (!q) return;
+  const i = +q.dataset.i, box = dlg.querySelector(`.sv-res[data-i="${i}"]`); SOS.pick[i] = '';
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  if (!words.length || q.value.trim().length < 2) { box.innerHTML = ''; return; }
+  const M = mdb(), me = M && M.profile && M.profile.player && M.profile.player.k;
+  const hits = S.players.filter(p => p.mp > 0 && p.t + '|' + p.n !== me && words.every(w => norm(p.n + ' ' + S.tname(p.t)).includes(w))).sort((a, b) => b.mp - a.mp || a.n.localeCompare(b.n)).slice(0, 6);
+  box.innerHTML = hits.length ? hits.map(p => `<button type="button" data-a="svpick" data-i="${i}" data-k="${esc(p.t + '|' + p.n)}"><b>${esc(p.n)}</b><span>${esc(S.tname(p.t))} · ${p.mp} ${p.mp === 1 ? 'match' : 'matchen'} · ${p.g} ${p.g === 1 ? 'goal' : 'goals'}</span></button>`).join('') : '<p class="note">Geen speler gevonden.</p>';
+});
+async function submitSeason() {
+  const M = mdb(), err = t => { $('#a-err').textContent = t; }, picks = SOS.pick.slice();
+  if (picks.some(x => !x)) return err('Kies 3 spelers uit de lijst.');
+  if (new Set(picks).size < 3) return err('Kies 3 verschillende spelers.');
+  const w = seasonWindow(); if (!w.open) return err('Het stemmen is gesloten.');
+  await M.seasonVote(w.se, S.sid, picks);
+  SOS.votes = null;
+  openDlg('Bedankt!', 'i-vote', `<p>Je stem voor speler van het seizoen is opgeslagen.</p><button class="btn" type="button" id="v-ok">Sluiten</button>`);
+  $('#v-ok').addEventListener('click', closeDlg);
+  if (route() === 'r-mvp') renderMvpRank();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-sos]')) { if (route() !== 'r-mvp') go('r-mvp'); seasonDialog(); } });
+function seasonBanner() {
+  const w = seasonWindow(); if (!w.open) return '';
+  return `<button class="sosban" type="button" data-sos="1">${ICO('i-trophy')}<span>Stem nu voor de speler van het seizoen! Kan t.e.m. ${esc(lastDay(w.closes))}.</span></button>`;
+}
+
 async function renderMvpRank() {
   const view = $('#v-r-mvp'), M = mdb();
   const openM = S.cal.filter(m => m.state === 'finished' && voteWindow(m).open).sort((a, b) => b.startTime.localeCompare(a.startTime));
   const intro = `<div class="head"><p class="note">Na elke match kan iedereen met een account stemmen op de beste speler: 3, 2 en 1 punt. Stemmen kan tot de volgende match begint.</p></div>` +
     (openM.length ? `<h3 class="shead open">${ICO('i-vote')}<span>Nu stemmen</span><span class="cnt">${openM.length}</span></h3><ol class="list">${openM.map(m => `<li class="res"><span class="t h"><button class="tlink" type="button" data-team="${esc(m.homeTeam.id)}">${esc(m.homeTeam.name)}</button>${LOGO(m.homeTeam.id)}</span><span class="sc">${esc(m.outcome && m.outcome.homeTeamGoals)} - ${esc(m.outcome && m.outcome.awayTeamGoals)}</span><span class="t">${LOGO(m.awayTeam.id)}<button class="tlink" type="button" data-team="${esc(m.awayTeam.id)}">${esc(m.awayTeam.name)}</button></span><span class="meta">tot ${esc(fmtWhen(voteWindow(m).closes))}</span><span style="grid-column:1/-1;display:flex;justify-content:center"><button class="vbtn" type="button" data-vote="${esc(m.id)}">${ICO('i-vote')}Stem voor de MVP</button></span></li>`).join('')}</ol>` : '');
-  if (!M) { view.innerHTML = intro + '<p class="note">MVP-stemmen laden…</p>'; window.addEventListener('mdb-ready', () => { if (route() === 'r-mvp') renderMvpRank(); }, { once: true }); return; }
-  view.innerHTML = intro + '<p class="note">Ranking laden…</p>';
+  if (!M) { view.innerHTML = seasonHtml() + intro + '<p class="note">MVP-stemmen laden…</p>'; window.addEventListener('mdb-ready', () => { if (route() === 'r-mvp') renderMvpRank(); }, { once: true }); return; }
+  view.innerHTML = seasonHtml() + intro + '<p class="note">Ranking laden…</p>';
   let votes = [];
-  try { votes = await M.seriesVotes(S.sid); } catch (e) { view.innerHTML = intro + empty('MVP-ranking niet beschikbaar.'); return; }
+  await loadSeason(M);
+  try { votes = await M.seriesVotes(S.sid); } catch (e) { view.innerHTML = seasonHtml() + intro + empty('MVP-ranking niet beschikbaar.'); return; }
   if (route() !== 'r-mvp') return;
   const byMatch = new Map(); votes.forEach(v => { if (!byMatch.has(v.m)) byMatch.set(v.m, []); byMatch.get(v.m).push(v); });
   const mvps = new Map(); // aantal keer MVP (nr. 1 van een afgesloten match)
   byMatch.forEach((vs, mid) => { const m = S.cal.find(x => String(x.id) === mid); if (m && voteWindow(m).closed) { const t = tally(vs)[0]; if (t) mvps.set(t.k, (mvps.get(t.k) || 0) + 1); } });
   const rank = tally(votes);
   const rk = r => 1 + rank.filter(x => x.p > r.p).length;
-  view.innerHTML = intro + `<h3 class="shead past" style="margin-top:26px">${ICO('i-trophy')}<span>MVP-ranking van het seizoen</span><span class="cnt">${rank.length}</span></h3>` +
+  view.innerHTML = seasonHtml() + intro + `<h3 class="shead past" style="margin-top:26px">${ICO('i-trophy')}<span>MVP-ranking van het seizoen</span><span class="cnt">${rank.length}</span></h3>` +
     (!rank.length ? empty('Nog geen stemmen in deze reeks.') : `<ol class="list">${rank.map(r => `<li${String(r.t) === String(S.team) ? ' style="background:var(--red-soft)"' : ''}><span class="pos">${rk(r)}</span><span class="who"><b>${PL(r.t, r.n)}</b><span class="tn">${TL(r.t, 'sm')}${mvps.get(r.k) ? ` · <span class="vbadge">${ICO('i-star')}${mvps.get(r.k)}× MVP</span>` : ''}</span></span><span class="gpill" style="color:var(--gold)">${r.p} ptn</span></li>`).join('')}</ol>`);
 }
 window.addEventListener('mdb-ready', () => { window.MDB.onUser(() => { renderAcctBtn(); if (route() === 'r-uitslagen') renderUitslagen(); }); });
+window.addEventListener('mdb-ready', () => { Promise.resolve().then(() => window.MDB.seasonConfig(seasonWindow().se)).then(c => { SOS.cfg = c; }, () => { SOS.cfg = null; }).then(() => { if (route() === 'r-ploeg' && S.cal.length) renderPloeg(); }); });
 
 /* ---------- personen: profielen voor spelers, trainers en staf + volgen ---------- */
 const ROLES = { Speler: [], Trainer: ['T1 (hoofdtrainer)', 'T2', 'T3', 'Keeperstrainer', 'Jeugdtrainer', 'Fysiek trainer'], Staf: ['Afgevaardigde', 'Teammanager', 'Kinesist', 'Materiaalmeester', 'Bestuurslid', 'Andere'] };
@@ -1931,6 +2018,9 @@ window.MDB = {
   async unclaimPlayer(pid) { const u = auth.currentUser, b = writeBatch(db); b.delete(doc(db, 'players', pid)); b.delete(doc(db, 'claims', u.uid)); await b.commit(); },
   async matchVotes(m) { const s = await getDocs(query(collection(db, 'votes'), where('m', '==', String(m)))); return s.docs.map(d => d.data()); },
   async seriesVotes(sid) { const s = await getDocs(query(collection(db, 'votes'), where('s', '==', String(sid)))); return s.docs.map(d => d.data()); },
+  async seasonConfig(se) { const s = await getDoc(doc(db, 'config', se)); if (!s.exists()) return null; const d = s.data(), ms = v => v && v.toMillis ? v.toMillis() : null; return { open: ms(d.open), close: ms(d.close) }; },
+  async seasonVotes(sid) { const s = await getDocs(query(collection(db, 'seasonvotes'), where('s', '==', String(sid)))); return s.docs.map(d => d.data()); },
+  async seasonVote(se, sid, picks) { const u = auth.currentUser; await setDoc(doc(db, 'seasonvotes', se + '_' + sid + '_' + u.uid), { se, s: String(sid), u: u.uid, p: picks, at: serverTimestamp() }); },
   async vote(m, sid, picks, closesMs) {
     const u = auth.currentUser, ref = doc(db, 'votes', m + '_' + u.uid);
     let closes = Timestamp.fromMillis(Math.round(closesMs));
