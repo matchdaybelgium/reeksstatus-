@@ -149,6 +149,23 @@ tr.mine td{background:var(--red-soft)}
 .res.click{cursor:pointer}.res.click:hover .sc{background:var(--red-soft);color:var(--red-dark)}
 .res .det{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}
 .res .evs{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14px}.res .eh{grid-column:1;text-align:right}.res .ea{grid-column:2}
+.res .evs .ball{width:14px;height:14px;vertical-align:-2px}.res .evs .tm{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.res .evs .lnk,.lu .lnk{color:inherit}.res .sw{display:inline-block;line-height:1.35}.res .so{color:var(--mute)}
+.li{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.li .ball{width:13px;height:13px}.li .card{margin-right:1px}
+.li.in{color:#3ccf7e}.li.out{color:#ff6b7a}.li.og{color:#ff8a96}
+.lu{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:10px;cursor:default}
+.luh b{display:flex;align-items:center;gap:7px;font:800 15px/1 Archivo,Inter,sans-serif}.luh .i{width:18px;height:18px;color:var(--red)}
+.lus button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 8px}.lus button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.lus .lg0,.lus img{flex:none}
+.lcols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.lt{display:none;gap:10px}.lt.on{display:grid}
+.lt h5{display:none;align-items:center;gap:8px;margin:0;font:800 15px/1.2 Archivo,Inter,sans-serif}
+.lg{display:grid;gap:4px}.lg>b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:2px 0}
+.lp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:6px 9px;min-height:38px}
+.lp.dim{opacity:.55}.lp .nr{font:800 14px/1 Archivo,Inter,sans-serif;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}.lp .nr .i{width:17px;height:17px}
+.lp .pn{min-width:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lp .pn .fn{display:block;width:100%;font-size:12px;color:var(--mute);font-weight:500}
+.lp .pe{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.cap{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#1b1405;font:800 11px/1 Inter,sans-serif}.gk{font-size:13px}
+.lleg{font-size:12px}
+@media(min-width:760px){.seg2.lus{display:none}.lcols{grid-template-columns:repeat(2,minmax(0,1fr))}.lt,.lt.on{display:grid;align-content:start}.lt h5{display:flex}}
 .res .sc{font:800 21px/1 Archivo,Inter,sans-serif;background:var(--soft);border-radius:8px;padding:7px 11px;min-width:66px;text-align:center;white-space:nowrap}
 #limit{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
 /* welkomstpagina */
@@ -1052,25 +1069,93 @@ function refName(m) { // eerste aangeduide official = scheidsrechter
   const o = (m.officials || []).find(x => x && x.personAssigned && (x.lastName || x.firstName));
   return o ? `${o.firstName || ''} ${o.lastName || ''}`.trim() : '';
 }
+// wedstrijdblad: tijdlijn (goals, kaarten, wissels) + opstelling (basis, bank, trainer en staf)
+const LU = new Map(); // matchId -> null (laden) | 'err' | { p: Map(t|naam -> {nr, gk, c}), st: [{t, n, f, y, r, yr}] }
+const LUSIDE = new Map();
+const nm2 = x => `${(x && x.firstName) || ''} ${(x && x.lastName) || ''}`.trim();
+async function loadLineup(id) {
+  id = String(id); if (LU.has(id)) return;
+  LU.set(id, null);
+  try {
+    const d = (await gql('GetMatchDetail', { matchId: id, language: 'nl' }, H.md)).matchDetail;
+    const tid = side => String((side === 'home' ? d.homeTeam : d.awayTeam).id), p = new Map(), st = [];
+    ['lineup', 'substitutes'].forEach(k => (d[k] || []).forEach(r => ['home', 'away'].forEach(side => { const x = r && r[side]; if (!x) return; const b = String(x.badges || ''); p.set(tid(side) + '|' + nm2(x), { nr: String(x.shirtNumber || ''), gk: /GK/i.test(b), c: /\(C\)/i.test(b) }); })));
+    (d.staffLineup || []).forEach(r => ['home', 'away'].forEach(side => { const x = r && r[side]; if (!x || !nm2(x)) return; st.push({ t: tid(side), n: nm2(x), f: String(x.function || ''), y: x.minuteYellow, r: x.minuteRed, yr: x.minuteYellowRed }); }));
+    LU.set(id, { p, st });
+  } catch (e) { LU.set(id, 'err'); }
+  const m = S.cal.find(x => String(x.id) === id), box = document.querySelector(`[data-lu="${CSS.escape(id)}"]`);
+  if (m && box) box.outerHTML = lineupHtml(m);
+}
+const staffFn = f => ({ T1: 'Hoofdtrainer (T1)', T2: 'Assistent-trainer (T2)', T3: 'Trainer (T3)', 'Officiële Team Afgevaardigde': 'Afgevaardigde' }[f] || f || 'Staf');
+const CARD = { yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' };
+function evIcons(e) {
+  return e.slice().sort((a, b) => (+a[1] || 0) - (+b[1] || 0)).map(([t, mi]) => {
+    const m = mi != null && mi !== '' ? `${esc(mi)}'` : '';
+    if (t === 'goal') return `<span class="li g">⚽${m}</span>`;
+    if (t === 'penalty') return `<span class="li g">⚽${m} (pen.)</span>`;
+    if (t === 'owngoal') return `<span class="li og">⚽${m} (e.d.)</span>`;
+    if (CARD[t]) return `<span class="li">${CARD[t]}${m}</span>`;
+    if (t === 'in') return `<span class="li in">▲${m}</span>`;
+    if (t === 'out') return `<span class="li out">▼${m}</span>`;
+    return '';
+  }).join('');
+}
+function lineupHtml(m) {
+  const id = String(m.id), c = S.byId.get(id); if (!c) return '';
+  const lu = LU.get(id), info = lu && lu !== 'err' ? lu : null;
+  const ids = [String(m.homeTeam.id), String(m.awayTeam.id)];
+  const sel = LUSIDE.has(id) ? LUSIDE.get(id) : ids[1] === String(S.team) ? 1 : 0;
+  const row = p => {
+    const x = info ? info.p.get(p.t + '|' + p.n) : null, played = p.s || p.e.some(e => e[0] === 'in');
+    return `<div class="lp${played ? '' : ' dim'}"><span class="nr">${esc((x && x.nr) || '')}</span><span class="pn">${PL(p.t, p.n)}${x && x.c ? '<span class="cap" title="Kapitein">C</span>' : ''}${x && x.gk ? '<span class="gk" title="Doelman">🧤</span>' : ''}</span><span class="pe">${evIcons(p.e)}</span></div>`;
+  };
+  const col = (t, i) => {
+    const ps = c.p.filter(p => p.t === t), base = ps.filter(p => p.s), bank = ps.filter(p => !p.s);
+    const staff = info ? info.st.filter(x => x.t === t) : [];
+    const stHtml = lu === null || lu === undefined ? '<p class="note">Trainer en staf laden…</p>' : lu === 'err' ? '<p class="note">Trainer en staf niet beschikbaar.</p>' : !staff.length ? '<p class="note">Geen trainer of staf op het wedstrijdblad.</p>' :
+      staff.map(x => `<div class="lp st"><span class="nr">${ICO(/^T\d/.test(x.f) ? 'i-users' : 'i-user')}</span><span class="pn"><b>${esc(x.n)}</b><span class="fn">${esc(staffFn(x.f))}</span></span><span class="pe">${x.y ? `<span class="li">${CARD.yellow}${esc(x.y)}'</span>` : ''}${x.yr ? `<span class="li">${CARD.yellowred}${esc(x.yr)}'</span>` : ''}${x.r ? `<span class="li">${CARD.red}${esc(x.r)}'</span>` : ''}</span></div>`).join('');
+    return `<div class="lt${i === sel ? ' on' : ''}" data-i="${i}"><h5>${LOGO(t)}<span>${esc(i ? m.awayTeam.name : m.homeTeam.name)}</span></h5>
+      <div class="lg"><b>Basis${base.length ? ` (${base.length})` : ''}</b>${base.map(row).join('') || '<p class="note">Geen basisspelers.</p>'}</div>
+      <div class="lg"><b>Bank${bank.length ? ` (${bank.length})` : ''}</b>${bank.map(row).join('') || '<p class="note">Geen wisselspelers.</p>'}</div>
+      <div class="lg"><b>Trainer en staf</b>${stHtml}</div></div>`;
+  };
+  return `<div class="lu" data-lu="${esc(id)}"><div class="luh"><b>${ICO('i-shirt')}Opstelling</b></div>
+    <div class="seg2 lus" role="tablist">${ids.map((t, i) => `<button type="button" role="tab" data-luside="${i}" aria-selected="${i === sel}">${LOGO(t)}<span>${esc(i ? m.awayTeam.name : m.homeTeam.name)}</span></button>`).join('')}</div>
+    <div class="lcols">${col(ids[0], 0)}${col(ids[1], 1)}</div>
+    <p class="note lleg"><span class="li in">▲</span> erin · <span class="li out">▼</span> eruit · <span class="cap">C</span> kapitein · 🧤 doelman</p></div>`;
+}
 function matchDetails(m) {
   const c = S.byId.get(String(m.id));
   if (!c) return '<div class="det note">Geen wedstrijdblad beschikbaar.</div>';
-  const ev = [];
+  const ev = [], H0 = String(m.homeTeam.id);
   for (const pl of c.p) for (const [t, mi] of pl.e) {
-    const icon = { goal: '⚽', penalty: '⚽ (pen.)', owngoal: '⚽ (e.d.)', yellow: '<span class="card cy"></span>', yellowred: '<span class="card cy"></span><span class="card cr"></span>', red: '<span class="card cr"></span>' }[t];
-    if (icon) ev.push({ mi: +mi || 0, home: pl.t === String(m.homeTeam.id), txt: `${mi != null ? esc(mi) + "' " : ''}${icon} ${esc(pl.n)}` });
+    const icon = { goal: '⚽', penalty: '⚽ (pen.)', owngoal: '⚽ (e.d.)', yellow: CARD.yellow, yellowred: CARD.yellowred, red: CARD.red }[t];
+    if (icon) ev.push({ mi: +mi || 0, home: pl.t === H0, txt: `<span class="tm">${mi != null ? esc(mi) + "'" : ''}</span> ${icon} ${PL(pl.t, pl.n)}` });
   }
+  // wissels: per ploeg en minuut 'erin' en 'eruit' koppelen
+  const subs = new Map();
+  for (const pl of c.p) for (const [t, mi] of pl.e) if (t === 'in' || t === 'out') { const k = pl.t + '|' + (+mi || 0); if (!subs.has(k)) subs.set(k, { t: pl.t, mi: +mi || 0, in: [], out: [] }); subs.get(k)[t].push(pl); }
+  subs.forEach(g => { for (let i = 0; i < Math.max(g.in.length, g.out.length); i++) {
+    const a = g.in[i], b = g.out[i];
+    ev.push({ mi: g.mi + 0.5, home: g.t === H0, txt: `<span class="tm">${esc(g.mi)}'</span> <span class="sw">${a ? `<span class="li in">▲</span>${PL(a.t, a.n)}` : ''}${a && b ? '<br>' : ''}${b ? `<span class="li out">▼</span><span class="so">${PL(b.t, b.n)}</span>` : ''}</span>` });
+  } });
   ev.sort((a, b) => a.mi - b.mi);
   const ref = (m.officials || []).filter(x => x && x.personAssigned && x.lastName).map(x => `${x.firstName || ''} ${x.lastName}`.trim());
-  setTimeout(() => loadMvp(m.id), 0);
-  return `<div class="det"><div class="evs">${ev.map(e => `<div class="${e.home ? 'eh' : 'ea'}">${e.txt}</div>`).join('') || '<div class="note">Geen goals of kaarten.</div>'}</div>
-    ${ref.length ? `<div class="note">Scheidsrechter: ${esc(ref[0])}${ref.length > 1 ? ' · assistenten: ' + esc(ref.slice(1).join(', ')) : ''}</div>` : ''}<div class="mvp" data-mvp="${esc(m.id)}"><p class="note">MVP-stemmen laden…</p></div></div>`;
+  setTimeout(() => { loadMvp(m.id); loadLineup(m.id); }, 0);
+  return `<div class="det"><div class="evs">${ev.map(e => `<div class="${e.home ? 'eh' : 'ea'}">${e.txt}</div>`).join('') || '<div class="note">Geen goals, kaarten of wissels.</div>'}</div>
+    ${ref.length ? `<div class="note">Scheidsrechter: ${esc(ref[0])}${ref.length > 1 ? ' · assistenten: ' + esc(ref.slice(1).join(', ')) : ''}</div>` : ''}${lineupHtml(m)}<div class="mvp" data-mvp="${esc(m.id)}"><p class="note">MVP-stemmen laden…</p></div></div>`;
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-luside]'); if (!b) return;
+  const box = b.closest('.lu'), i = +b.dataset.luside; LUSIDE.set(box.dataset.lu, i);
+  box.querySelectorAll('[data-luside]').forEach(x => x.setAttribute('aria-selected', String(+x.dataset.luside === i)));
+  box.querySelectorAll('.lt').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+});
 function matchRow(m) {
   const o = m.outcome || {}, fin = m.state === 'finished' && o.homeTeamGoals != null, ref = refName(m), open = S.open.has(String(m.id));
   return `<li class="res${fin ? ' click' : ''}" data-mid="${esc(m.id)}"${isMine(m) ? ' style="background:var(--red-soft)"' : ''}${fin ? ` role="button" tabindex="0" aria-expanded="${open}"` : ''}>
     <span class="t h"><button class="tlink" type="button" data-team="${esc(m.homeTeam && m.homeTeam.id)}">${esc(m.homeTeam && m.homeTeam.name)}</button>${LOGO(m.homeTeam && m.homeTeam.id)}</span><span class="sc">${fin ? `${esc(o.homeTeamGoals)} - ${esc(o.awayTeamGoals)}` : esc(m.startTime.slice(11, 16))}</span><span class="t">${LOGO(m.awayTeam && m.awayTeam.id)}<button class="tlink" type="button" data-team="${esc(m.awayTeam && m.awayTeam.id)}">${esc(m.awayTeam && m.awayTeam.name)}</button></span>
-    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · tik voor goals, kaarten en MVP' : ''}${fin && voteWindow(m).open ? ` · <span class="vbadge">${ICO('i-vote')}MVP-stemmen open</span>` : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
+    <span class="meta">${ref ? 'Scheidsrechter: ' + esc(ref) : 'Scheidsrechter nog niet aangeduid'}${fin ? ' · tik voor opstelling, goals, kaarten en MVP' : ''}${fin && voteWindow(m).open ? ` · <span class="vbadge">${ICO('i-vote')}MVP-stemmen open</span>` : ''}</span>${fin ? '' : suspBox(m)}${open ? matchDetails(m) : ''}</li>`;
 }
 function suspBox(m) { // spelers die deze match geschorst zijn (hun eerstvolgende match na de kaart)
   const L = (S.susByMatch && S.susByMatch.get(String(m.id))) || [];
@@ -1943,7 +2028,7 @@ $('#v-r-uitslagen').addEventListener('click', e => {
   const um = e.target.closest('[data-um]'); if (um) { S.umode = um.dataset.um; renderUitslagen(); return; }
   const st = e.target.closest('[data-us]');
   if (st) { const keys = [...new Set(S.cal.filter(m => m.startTime).map(m => monday(m.startTime)))].sort(), n = keys[keys.indexOf(S.uper) + +st.dataset.us]; if (n) { S.uper = n; renderUitslagen(); } return; }
-  if (e.target.closest('.mvp')) return;
+  if (e.target.closest('.mvp') || e.target.closest('.lu') || e.target.closest('[data-pl]')) return;
   const li = e.target.closest('li.res.click'); if (!li) return;
   const id = li.dataset.mid; if (S.open.has(id)) S.open.delete(id); else S.open.add(id);
   renderUitslagen();
