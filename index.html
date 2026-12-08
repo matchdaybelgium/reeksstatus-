@@ -493,14 +493,14 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
     <h2 class="sec-t"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Wat wil je zien?</h2>
     <div class="tiles">
       <button class="tl main wide" type="button" data-tile="r-mvp"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-vote"/></svg></span><b>MVP-stemmen</b><small>Stem voor de beste speler</small></button>
-      <button class="tl" type="button" data-tile="r-uitslagen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg></span><b>Uitslagen</b><small>Alle matchen met scheidsrechter</small></button>
+      <button class="tl" type="button" data-tile="r-ploeg"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><b>Mijn ploeg</b><small>Spelers, minuten en vorm</small></button>
+      <button class="tl" type="button" data-tile="r-uitslagen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg></span><b>Uitslagen</b><small>Matchen, scheidsrechters en schorsingen</small></button>
       <button class="tl" type="button" data-tile="r-top"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg></span><b>Topscorers</b><small>Wie scoort het meest</small></button>
       <button class="tl" type="button" data-tile="r-week"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><b>Speler van de week</b><small>Top 3 op goals</small></button>
       <button class="tl" type="button" data-tile="r-maand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calstar"/></svg></span><b>Speler van de maand</b><small>Top 3 van de maand</small></button>
       <button class="tl" type="button" data-tile="r-klassement"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-podium"/></svg></span><b>Klassement</b><small>De stand van je reeks</small></button>
-      <button class="tl" type="button" data-tile="r-schorsing"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg></span><b>Schorsingen</b><small>Wie mag niet spelen</small></button>
       <button class="tl" type="button" data-tile="r-kaarten"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg></span><b>Kaarten</b><small>Geel en rood</small></button>
-      <button class="tl" type="button" data-tile="r-minuten"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><b>Minuten</b><small>Speeltijd per speler</small></button>
+      <button class="tl" type="button" data-tile="zoekspeler"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><b>Spelers zoeken</b><small>Profielen van alle spelers</small></button>
       <button class="tl" type="button" data-tile="belgie"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Topscorers België</b><small>Alle reeksen samen</small></button>
     </div>
     <h2 class="sec-t" style="margin-top:clamp(36px,5vw,56px)"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Uitgelicht</h2>
@@ -582,8 +582,6 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
       <button class="chip" data-go="r-week" type="button"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Spelers van de week</button>
       <button class="chip" data-go="r-maand" type="button"><svg class="i" aria-hidden="true"><use href="#i-calstar"/></svg>Spelers van de maand</button>
       <button class="chip" data-go="r-kaarten" type="button"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Kaarten</button>
-      <button class="chip" data-go="r-schorsing" type="button"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>Schorsingen</button>
-      <button class="chip" data-go="r-minuten" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Minuten</button>
       <button class="chip" data-go="r-mvp" type="button"><svg class="i" aria-hidden="true"><use href="#i-vote"/></svg>MVP</button>
       <button class="chip" data-go="r-klassement" type="button"><svg class="i" aria-hidden="true"><use href="#i-podium"/></svg>Klassement</button>
     </div>
@@ -1437,7 +1435,8 @@ async function renderMvpRank() {
 window.addEventListener('mdb-ready', () => { window.MDB.onUser(() => { renderAcctBtn(); if (route() === 'r-uitslagen') renderUitslagen(); }); });
 
 /* ---------- routing ---------- */
-function route() { const h = location.hash.slice(1); return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : 'home'; }
+const OLDR = { 'r-schorsing': 'r-uitslagen', 'r-minuten': 'r-ploeg' };
+function route() { let h = location.hash.slice(1); if (OLDR[h]) h = OLDR[h]; return RVIEWS[h] ? h : h === 'belgie' ? 'belgie' : h.startsWith('speler/') ? 'speler' : 'home'; }
 function render() {
   const r = route(), page = r === 'home' || r === 'belgie' || r === 'speler' ? r : 'reeks';
   ['home', 'belgie', 'reeks', 'speler'].forEach(p => $('#p-' + p).classList.toggle('on', p === page));
@@ -1583,7 +1582,7 @@ if (D) {
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 document.addEventListener('click', e => {
   const tl = e.target.closest('[data-tile]');
-  if (tl) { const v = tl.dataset.tile; if (v === 'belgie' || store.get('rs-sid')) { go(v); return; } PENDING = v; askSearch(tl.querySelector('b').textContent.toLowerCase()); return; }
+  if (tl) { const v = tl.dataset.tile; if (v === 'zoekspeler') { PENDING = null; askSearch(''); setMode('player'); return; } if (v === 'belgie' || store.get('rs-sid')) { go(v); return; } PENDING = v; askSearch(tl.querySelector('b').textContent.toLowerCase()); return; }
   const tb = e.target.closest('[data-tab]');
   if (tb) { const v = tb.dataset.tab; if (v === 'zoek') { PENDING = null; askSearch(''); return; } go(v); }
 });
