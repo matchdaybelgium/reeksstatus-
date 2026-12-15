@@ -49,6 +49,7 @@ code{background:var(--line);padding:1px 6px;border-radius:6px}
     <h2>2. Bijwerken</h2>
     <p class="mute">De eerste keer in deze browser duurt het ongeveer 70 minuten (RBFA laat 200 verzoeken per minuut toe). Daarna onthoudt de browser de oude matchen en duurt het enkele minuten. Laat dit tabblad open staan.</p>
     <button id="start" type="button">Bijwerken en publiceren</button>
+    <button id="export" type="button" class="ghost">Alleen gegevens downloaden (zonder sleutel)</button>
     <div class="bar"><i id="prog"></i></div>
     <p id="msg" role="status">Klaar om te starten.</p>
     <p id="dl" hidden><a class="btn" id="dla" download="data.js">data.js downloaden</a></p>
@@ -127,6 +128,40 @@ async function publishAll(token, files) {
   const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Data bijgewerkt ' + new Date().toISOString().slice(0, 10), tree, parents: [parent] }) });
   await gh('/git/refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
 }
+
+async function makeCache() {
+  try {
+    const db = await openDb();
+    return {
+      get: id => new Promise(res => { const q = db.transaction('m').objectStore('m').get(id); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }),
+      set: (id, v) => new Promise(res => { const tx = db.transaction('m', 'readwrite'); tx.objectStore('m').put(v, id); tx.oncomplete = () => res(); tx.onerror = () => res(); })
+    };
+  } catch (e) { return null; }
+}
+// Zonder GitHub-sleutel: alle gegevens ophalen en als één gecomprimeerd bestand downloaden (wordt daarna elders gepubliceerd)
+$('#export').addEventListener('click', async () => {
+  $('#export').disabled = true; $('#start').disabled = true;
+  const t0 = Date.now(); window.__export = { busy: true };
+  try {
+    const r = await Collector.collectAll({ concurrency: 4, cache: await makeCache(), progress: i => {
+      const frac = i.phase === 'kalenders' ? 0.05 * i.seriesDone / Math.max(i.series, 1) : i.phase === 'klassementen' ? 0.95 : 0.05 + 0.9 * i.matchesDone / Math.max(i.matches, 1);
+      $('#prog').style.width = Math.round(frac * 100) + '%';
+      const min = Math.round((Date.now() - t0) / 60000);
+      $('#msg').textContent = i.phase === 'kalenders' ? `Kalenders: ${i.seriesDone} van ${i.series} reeksen…` : i.phase === 'klassementen' ? 'Klassementen ophalen…'
+        : `Wedstrijdbladen: ${i.matchesDone} van ${i.matches}` + (i.cached ? ` (${i.cached} al bekend)` : '') + (i.failed ? `, ${i.failed} mislukt` : '') + ` · ${min} min bezig`;
+    } });
+    const n = r.matchesBySeries.reduce((t, l) => t + l.length, 0);
+    if (!n) throw new Error('geen matchen gevonden');
+    $('#msg').textContent = 'Bestand maken…';
+    const json = JSON.stringify({ v: 1, made: new Date().toISOString(), r });
+    const gz = await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(gz); a.download = 'matchday-export.json.gz'; document.body.appendChild(a); a.click(); a.remove();
+    window.__export = { done: true, size: gz.size, matches: n, failed: r.failed, min: Math.round((Date.now() - t0) / 60000) };
+    $('#prog').style.width = '100%';
+    $('#msg').textContent = `Klaar: matchday-export.json.gz (${(gz.size / 1e6).toFixed(1)} MB, ${n} matchen) is gedownload.`;
+  } catch (e) { window.__export = { error: e.message }; $('#msg').textContent = 'Fout: ' + e.message; }
+  $('#export').disabled = false; $('#start').disabled = false;
+});
 
 $('#start').addEventListener('click', async () => {
   const token = $('#tok').value.trim();
