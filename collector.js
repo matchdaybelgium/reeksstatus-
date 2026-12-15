@@ -322,7 +322,7 @@ var Collector = (function () {
     files.push({ path: 'reeks/index.html', content: shell({ title: `Alle reeksen ${season}: klassementen en topscorers | Matchday Belgium`, desc: `Klassementen, topscorers en spelers van alle ${series.length} Belgische reeksen van 1e Afdeling tot 4e Provinciaal.`, url: base + 'reeks/', home: '../', date, body: ovBody }) });
     const today = new Date(meta.generated || Date.now()).toISOString().slice(0, 10);
     files.push({ path: 'sitemap.xml', content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      [base, base + 'reeks/', ...links.map(l => l.url)].map(u => `  <url><loc>${escH(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n' });
+      [base, base + 'reeks/', ...links.map(l => l.url), ...(meta.extraUrls || [])].map(u => `  <url><loc>${escH(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n' });
     files.push({ path: 'spelers.json', content: JSON.stringify(IDX) });
     // loopbaan: per seizoen 64 kleine bestanden, zodat een profiel maar één bestand per seizoen moet laden
     for (let i = 0; i < 64; i++) { const sh = i.toString(16).padStart(2, '0'); files.push({ path: `loopbaan/${season}/${sh}.json`, content: JSON.stringify(CAR[sh] || {}) }); }
@@ -332,6 +332,6 @@ var Collector = (function () {
     return files;
   }
 
-  return { gql, season, classify, discoverSeries, compact, minutes, monday, collectAll, build, buildPages, slug, careerKey, careerShard };
+  return { gql, season, classify, discoverSeries, compact, minutes, monday, collectAll, build, buildPages, slug, careerKey, careerShard, LV, ICON };
 })();
 if (typeof module !== 'undefined') module.exports = Collector;

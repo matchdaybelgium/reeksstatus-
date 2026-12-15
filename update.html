@@ -54,6 +54,7 @@ code{background:var(--line);padding:1px 6px;border-radius:6px}
     <p id="dl" hidden><a class="btn" id="dla" download="data.js">data.js downloaden</a></p>
   </div>
 </main>
+<script src="nieuws.js"></script>
 <script src="collector.js"></script>
 <script>
 {
@@ -79,6 +80,28 @@ function toBase64(text) {
   return btoa(bin);
 }
 // Alle bestanden in één commit op GitHub zetten (Git Data API)
+// Nieuws: per match een verslag en per reeks een weekoverzicht. Nieuwe weken + de laatste 3 weken worden (opnieuw) gemaakt.
+function buildNews(r, base, generated, manifest) {
+  const today = new Date(generated || Date.now()).toISOString().slice(0, 10);
+  const recent = News.monday(new Date(Date.parse(today) - 14 * 864e5).toISOString());
+  const date = new Date(generated || Date.now()).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const files = [], urls = [], list = [], man = {};
+  r.series.forEach((s, si) => {
+    const ms = (r.matchesBySeries[si] || []).filter(m => m.sc && m.sc[0] != null && m.d);
+    if (!ms.length) return;
+    const rankNames = new Map(((r.rankings && r.rankings[si]) || []).map(t => [String(t.teamId), t.name]));
+    const done = new Set(((manifest[s.id] || {}).w) || []), all = News.weeks(ms);
+    const want = all.filter(w => !done.has(w) || w >= recent);
+    const out = News.buildSeries(s, ms, { base, season: r.season, date, rankNames, todayIso: today, levelName: Collector.LV[s.lvl], weeks: want, icon: Collector.ICON });
+    files.push(...out.files); urls.push(...out.urls); man[s.id] = { s: out.slug, w: all };
+    list.push({ series: s, latest: out.latest, slug: out.slug });
+  });
+  const idx = News.buildIndex(list, { base, season: r.season, date, levels: Collector.LV, icon: Collector.ICON });
+  files.push({ path: idx.path, content: idx.content }, { path: 'nieuws/nieuws.css', content: News.CSS }, { path: 'nieuws/manifest.json', content: JSON.stringify(man) });
+  urls.unshift(idx.url);
+  return { files, urls };
+}
+
 async function publishAll(token, files) {
   const head = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   const gh = async (path, opts) => {
@@ -89,10 +112,16 @@ async function publishAll(token, files) {
   };
   const ref = await gh('/git/ref/heads/main'), parent = ref.object.sha;
   let tree = (await gh('/git/commits/' + parent)).tree.sha;
-  for (let i = 0; i < files.length; i += 25) {
-    $('#msg').textContent = `Publiceren op GitHub… ${Math.min(i + 25, files.length)} van ${files.length} bestanden`;
-    const t = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: tree, tree: files.slice(i, i + 25).map(f => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })) }) });
-    tree = t.sha;
+  // in pakketten van hoogstens 120 bestanden of 1,5 MB, met een korte pauze (GitHub houdt niet van te veel verzoeken na elkaar)
+  for (let i = 0; i < files.length;) {
+    let j = i, size = 0;
+    while (j < files.length && j - i < 120 && (size + files[j].content.length < 1500000 || j === i)) { size += files[j].content.length; j++; }
+    $('#msg').textContent = `Publiceren op GitHub… ${j} van ${files.length} bestanden`;
+    const body = JSON.stringify({ base_tree: tree, tree: files.slice(i, j).map(f => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })) });
+    let t = null;
+    for (let k = 0; k < 4 && !t; k++) { try { t = await gh('/git/trees', { method: 'POST', body }); } catch (e) { if (k === 3 || /sleutel/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 5000 * (k + 1))); } }
+    tree = t.sha; i = j;
+    await new Promise(r => setTimeout(r, 400));
   }
   const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Data bijgewerkt ' + new Date().toISOString().slice(0, 10), tree, parents: [parent] }) });
   await gh('/git/refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
@@ -128,7 +157,10 @@ $('#start').addEventListener('click', async () => {
     const sum = `${data.totals.matches} matchen, ${data.totals.goals} goals` + (r.failed ? `, ${r.failed} verzoeken mislukt` : '');
     if (token) {
       let seasons = []; try { const rs = await fetch('loopbaan/seizoenen.json', { cache: 'no-store' }); if (rs.ok) seasons = await rs.json(); } catch (e) { /* eerste keer */ }
-      const files = [{ path: 'data.js', content: text }, ...Collector.buildPages(r.series, r.matchesBySeries, r.rankings, { base, season: r.season, generated: data.generated, seasons })];
+      $('#msg').textContent = 'Nieuwsverslagen maken…';
+      let manifest = {}; try { const rm = await fetch('nieuws/manifest.json', { cache: 'no-store' }); if (rm.ok) manifest = await rm.json(); } catch (e) { /* eerste keer */ }
+      const news = buildNews(r, base, data.generated, manifest);
+      const files = [{ path: 'data.js', content: text }, ...Collector.buildPages(r.series, r.matchesBySeries, r.rankings, { base, season: r.season, generated: data.generated, seasons, extraUrls: news.urls }), ...news.files];
       await publishAll(token, files);
       $('#msg').textContent = `Klaar en gepubliceerd: ${sum}, plus ${files.length - 1} vindbare pagina's voor Google. De site is binnen 1 à 2 minuten bijgewerkt.`;
     } else {
