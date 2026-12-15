@@ -41,7 +41,7 @@ var News = (function () {
   const minOf = mi => Math.max(0, +mi || 0);
 
   // ---------- klassement uit de uitslagen ----------
-  function standings(matches, until, teamsHint) {
+  function standings(matches, until, teamsHint, adjust) {
     const S = new Map(), get = id => { let r = S.get(id); if (!r) S.set(id, r = { id, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }); return r; };
     (teamsHint || []).forEach(id => get(String(id)));
     for (const m of matches) {
@@ -50,9 +50,25 @@ var News = (function () {
       h.mp++; a.mp++; h.gf += hg; h.ga += ag; a.gf += ag; a.ga += hg;
       if (hg > ag) { h.w++; a.l++; h.pts += 3; } else if (hg < ag) { a.w++; h.l++; a.pts += 3; } else { h.d++; a.d++; h.pts++; a.pts++; }
     }
+    // correcties (bv. forfait of puntenaftrek die niet als uitslag in de kalender staan), vanaf de datum waarop ze gelden
+    for (const c of adjust || []) { if (String(c.from) > until) continue; const r = get(c.id); ['mp', 'w', 'd', 'l', 'gf', 'ga', 'pts'].forEach(k => { r[k] += c[k] || 0; }); }
     const L = [...S.values()].sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || String(x.id).localeCompare(String(y.id)));
     L.forEach((r, i) => { r.pos = i > 0 && L[i - 1].pts === r.pts && (L[i - 1].gf - L[i - 1].ga) === (r.gf - r.ga) && L[i - 1].gf === r.gf ? L[i - 1].pos : i + 1; });
     return L;
+  }
+  // verschil tussen het officiële klassement en de uitslagen; openPast: matchen in het verleden zonder uitslag ({ d, h, a })
+  function adjustments(matches, official, openPast) {
+    if (!official || !official.length) return [];
+    const comp = standings(matches, '9999', official.map(r => String(r.teamId))), out = [];
+    for (const o of official) {
+      const id = String(o.teamId), c = comp.find(r => r.id === id) || { mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+      const d = { id, mp: (+o.matchesPlayed || 0) - c.mp, w: (+o.matchesWon || 0) - c.w, d: (+o.matchesDrawn || 0) - c.d, l: (+o.matchesLost || 0) - c.l,
+        gf: o.goalsFor == null ? 0 : +o.goalsFor - c.gf, ga: o.goalsAgainst == null ? 0 : +o.goalsAgainst - c.ga, pts: (+o.points || 0) - c.pts };
+      if (!d.mp && !d.pts && !d.gf && !d.ga) continue;
+      const op = (openPast || []).filter(m => m.h === id || m.a === id).map(m => String(m.d)).sort()[0];
+      d.from = op || '0000'; out.push(d);
+    }
+    return out;
   }
   function streak(matches, team, untilD) {
     const own = matches.filter(m => m.sc && m.sc[0] != null && m.d && String(m.d) <= untilD && (m.h[0] === team || m.a[0] === team)).sort((a, b) => String(b.d).localeCompare(String(a.d)));
@@ -185,8 +201,8 @@ var News = (function () {
   // ---------- één week in een reeks ----------
   function week(mon, matches, ctx) {
     const sun = addDays(mon, 6), inWeek = matches.filter(m => m.d && monday(m.d) === mon && m.sc && m.sc[0] != null).sort((a, b) => String(a.d).localeCompare(String(b.d)));
-    const beforeT = standings(ctx.all, addDays(mon, -1) + 'T99', ctx.teams), afterT = standings(ctx.all, sun + 'T99', ctx.teams);
-    const actx = Object.assign({}, ctx, { before: m => standings(ctx.all, String(m.d).slice(0, 10) + 'T00', ctx.teams), after: m => standings(ctx.all, String(m.d).slice(0, 10) + 'T99', ctx.teams) });
+    const beforeT = standings(ctx.all, addDays(mon, -1) + 'T99', ctx.teams, ctx.adjust), afterT = standings(ctx.all, sun + 'T99', ctx.teams, ctx.adjust);
+    const actx = Object.assign({}, ctx, { before: m => standings(ctx.all, String(m.d).slice(0, 10) + 'T00', ctx.teams, ctx.adjust), after: m => standings(ctx.all, String(m.d).slice(0, 10) + 'T99', ctx.teams, ctx.adjust) });
     const items = inWeek.map(m => article(m, actx));
     const goals = items.reduce((s, x) => s + x.hg + x.ag, 0);
     const lb = beforeT.find(r => r.mp > 0) ? beforeT[0] : null, la = afterT[0];
@@ -251,7 +267,7 @@ var News = (function () {
     const teams = [...new Set(matches.flatMap(m => [m.h[0], m.a[0]]))];
     const fallback = new Map(); matches.forEach(m => { fallback.set(m.h[0], m.h[1]); fallback.set(m.a[0], m.a[1]); });
     const name = (id, fb) => nm(id, fb || fallback.get(id));
-    const ctx = { name, all: matches, teams, reeks: series.name, reeksShort: series.name, reeksSlug: rsl };
+    const ctx = { name, all: matches, teams, reeks: series.name, reeksShort: series.name, reeksSlug: rsl, adjust: opt.adjust || [] };
     const prof = (t, n) => `${base}#speler/${encodeURIComponent(series.id)}/${encodeURIComponent(t)}/${encodeURIComponent(n)}`;
     const teamFile = id => `${base}ploeg/${slug(full.get(String(id)) || fallback.get(id) || 'ploeg') || 'ploeg'}-${id}.html`;
     const link = { p: (t, n) => `<a href="${escH(prof(t, n))}">${escH(n)}</a>`, team: id => `<a href="${escH(teamFile(id))}">${escH(name(id))}</a>` };
@@ -291,7 +307,7 @@ var News = (function () {
         `<h2>Alle matchen</h2>\n` + w.items.map(a => `<div class="card"><h3><a href="${escH(base + a.path)}">${escH(txt(a.headline))}</a></h3><p><b>${escH(name(a.h))} ${a.hg}-${a.ag} ${escH(name(a.a))}</b></p><p>${render(a.lead, link)}</p></div>`).join('\n') +
         (w.topW.length ? `\n<h2>Doelpuntenmakers van de week</h2>\n<ul>${w.topW.slice(0, 20).map(r => `<li>${link.p(r.t, r.n)} (${escH(name(r.t))}): ${r.g} ${r.g === 1 ? 'goal' : 'goals'}</li>`).join('')}</ul>` : '') +
         `\n<h2>Klassement na deze week</h2>\n<table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">Ptn</th><th class="n">DS</th></tr></thead><tbody>${w.table.filter(r => r.mp).map(r => { const pp = w.prevPos.get(r.id), d = pp && pp !== r.pos ? (pp > r.pos ? ` <span class="note">▲${pp - r.pos}</span>` : ` <span class="note">▼${r.pos - pp}</span>`) : ''; return `<tr><td>${r.pos}${d}</td><td>${link.team(r.id)}</td><td class="n">${r.mp}</td><td class="n"><b>${r.pts}</b></td><td class="n">${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td></tr>`; }).join('')}</tbody></table>\n` +
-        `<p class="note">Klassement berekend uit de uitslagen (3 punten per zege). Het officiële klassement kan afwijken door bv. puntenaftrek.</p>\n` +
+        `<p class="note">Klassement berekend uit de uitslagen (3 punten per zege), aangevuld met wat het officiële klassement extra telt (bv. forfaits).</p>\n` +
         (w.tags.length ? `<h2>Spelers in dit overzicht</h2>\n<div class="tags">${w.tags.map(p => link.p(p.t, p.n)).join('')}</div>\n` : '') +
         `<p><a class="btn" href="${escH(base)}?reeks=${encodeURIComponent(series.id)}#r-nieuws">Bekijk alles live op Matchday Belgium</a></p>`;
       files.push({ path: w.path, content: page({ title: `${title} | Matchday Belgium`, desc: plain(w.intro.join(' '), id => name(id)).slice(0, 300) || title, url, home: base, icon: opt.icon, date: '', body, keywords: [series.name, ...w.tags.slice(0, 20).map(p => p.n)].join(', ') }) });
@@ -313,6 +329,6 @@ var News = (function () {
     return { path: 'nieuws/index.html', url: base + 'nieuws/', content: page({ title: `Voetbalnieuws amateurvoetbal België ${opt.season}: verslagen per reeks | Matchday Belgium`, desc: 'Automatische matchverslagen en weekoverzichten van alle Belgische reeksen van 1e Afdeling tot 4e Provinciaal.', url: base + 'nieuws/', home: base, icon: opt.icon, date: opt.date, body }) };
   }
 
-  return { teamName, standings, article, week, weeks, monday, weekLabel, dateLong, dayOf, render, plain, slug, buildSeries, buildIndex, CSS };
+  return { teamName, standings, adjustments, article, week, weeks, monday, weekLabel, dateLong, dayOf, render, plain, slug, buildSeries, buildIndex, CSS };
 })();
 if (typeof module !== 'undefined') module.exports = News;

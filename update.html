@@ -92,7 +92,8 @@ function buildNews(r, base, generated, manifest) {
     const rankNames = new Map(((r.rankings && r.rankings[si]) || []).map(t => [String(t.teamId), t.name]));
     const done = new Set(((manifest[s.id] || {}).w) || []), all = News.weeks(ms);
     const want = all.filter(w => !done.has(w) || w >= recent);
-    const out = News.buildSeries(s, ms, { base, season: r.season, date, rankNames, todayIso: today, levelName: Collector.LV[s.lvl], weeks: want, icon: Collector.ICON });
+    const adjust = News.adjustments(ms, (r.rankings && r.rankings[si]) || [], (r.openPast || [])[si] || []);
+    const out = News.buildSeries(s, ms, { base, season: r.season, date, rankNames, todayIso: today, levelName: Collector.LV[s.lvl], weeks: want, icon: Collector.ICON, adjust });
     files.push(...out.files); urls.push(...out.urls); man[s.id] = { s: out.slug, w: all };
     list.push({ series: s, latest: out.latest, slug: out.slug });
   });

@@ -129,12 +129,14 @@ var Collector = (function () {
     for (let i = 0; i < series.length; i += conc) {
       const part = await Promise.all(series.slice(i, i + conc).map(s =>
         gql('GetSeriesCalendar', { seriesId: s.id, startDate: from, endDate: to, language: 'nl' }, H.cal)
-          .then(d => (d.seriesCalendar || []).filter(m => m.state === 'finished')).catch(() => { st.failed++; return []; })));
+          .then(d => d.seriesCalendar || []).catch(() => { st.failed++; return []; })));
       cals.push(...part);
       st.seriesDone = cals.length; progress(Object.assign({ phase: 'kalenders' }, st));
     }
+    // matchen in het verleden zonder uitslag (bv. forfait): nodig om het klassement per week te kunnen corrigeren
+    const openPast = cals.map(list => list.filter(m => m.state !== 'finished' && m.startTime && Date.parse(m.startTime) < Date.now() - 3 * 3600e3).map(m => ({ d: m.startTime, h: String(m.homeTeam.id), a: String(m.awayTeam.id) })));
     const jobs = [];
-    cals.forEach((list, si) => list.forEach(m => jobs.push({ si, id: m.id })));
+    cals.forEach((list, si) => list.filter(m => m.state === 'finished').forEach(m => jobs.push({ si, id: m.id })));
     st.matches = jobs.length;
     const out = series.map(() => []);
     let next = 0;
@@ -168,7 +170,7 @@ var Collector = (function () {
           }).catch(() => []))));
       }
     }
-    return { series, matchesBySeries: out, rankings, season: label, failed: st.failed };
+    return { series, matchesBySeries: out, rankings, openPast, season: label, failed: st.failed };
   }
 
   // België-overzichten berekenen
