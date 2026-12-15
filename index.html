@@ -746,7 +746,7 @@ details.uitleg{margin-top:8px;font-size:14px;color:var(--mute)}details.uitleg su
   <p><button class="more" style="margin:0" id="reload" type="button">Reeks opnieuw ophalen</button></p>
 </div></footer>
 
-<script src="nieuws.js"></script>
+<script src="nieuws.js?v=3"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -1206,7 +1206,7 @@ function newsCtx() {
   const ref = m => { const c = S.cal.find(x => String(x.id) === m.id), r = c && (c.officials || []).find(o => o && o.function === 'referee' && o.personAssigned && o.lastName); return r ? `${r.firstName || ''} ${r.lastName}`.trim() : ''; };
   const man = NEWSMAN && NEWSMAN[S.sid];
   const openPast = S.cal.filter(c => c.state !== 'finished' && c.startTime && Date.parse(c.startTime) < Date.now() - 3 * 3600e3).map(c => ({ d: c.startTime, h: String(c.homeTeam.id), a: String(c.awayTeam.id) }));
-  const adjust = News.adjustments(all, S.ranking || [], openPast);
+  const adjust = News.adjustments ? News.adjustments(all, S.ranking || [], openPast) : [];
   return { all, man, ctx: { name, all, teams: (S.teams || []).map(t => String(t.id)), reeks: S.name, reeksShort: S.name, reeksSlug: (man && man.s) || News.slug(S.name), ref, adjust } };
 }
 function loadNewsMan() {
