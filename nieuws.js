@@ -192,7 +192,7 @@ var News = (function () {
     };
     const tags = []; const seen = new Set();
     const tag = p => { const k = p.t + '|' + p.n; if (!seen.has(k) && p.n) { seen.add(k); tags.push({ t: p.t, n: p.n }); } };
-    goals.forEach(g => tag(g)); m.p.filter(p => p.s || p.e.some(e => e[0] === 'in')).forEach(tag);
+    goals.forEach(g => tag(g)); reds.forEach(tag);
     const path = `nieuws/${ctx.reeksSlug}/${String(m.d).slice(0, 10)}-${slug(ctx.name(H, m.h[1]))}-${slug(ctx.name(A, m.a[1]))}-${m.id}.html`;
     return { id: m.id, d: m.d, h: H, a: A, hg, ag, headline, lead, paras, goals, reds, lineup: { h: line(H), a: line(A) }, tags, kind, hero, path, week: monday(m.d) };
   }
@@ -268,12 +268,14 @@ var News = (function () {
     const fallback = new Map(); matches.forEach(m => { fallback.set(m.h[0], m.h[1]); fallback.set(m.a[0], m.a[1]); });
     const name = (id, fb) => nm(id, fb || fallback.get(id));
     const ctx = { name, all: matches, teams, reeks: series.name, reeksShort: series.name, reeksSlug: rsl, adjust: opt.adjust || [] };
-    const prof = (t, n) => `${base}#speler/${encodeURIComponent(series.id)}/${encodeURIComponent(t)}/${encodeURIComponent(n)}`;
-    const teamFile = id => `${base}ploeg/${slug(full.get(String(id)) || fallback.get(id) || 'ploeg') || 'ploeg'}-${id}.html`;
+    const rel = '../../'; // pagina's staan in nieuws/<reeks>/
+    const prof = (t, n) => `${rel}#speler/${encodeURIComponent(series.id)}/${encodeURIComponent(t)}/${encodeURIComponent(n)}`;
+    const teamFile = id => `${rel}ploeg/${slug(full.get(String(id)) || fallback.get(id) || 'ploeg') || 'ploeg'}-${id}.html`;
     const link = { p: (t, n) => `<a href="${escH(prof(t, n))}">${escH(n)}</a>`, team: id => `<a href="${escH(teamFile(id))}">${escH(name(id))}</a>` };
     const txt = s => plain(s, id => name(id));
     const all = weeks(matches), want = new Set(opt.weeks || all);
-    const crumb = `<div class="crumb"><a href="${escH(base)}nieuws/">Nieuws</a> › <a href="${escH(base)}nieuws/${rsl}/">${escH(series.name)}</a></div>`;
+    const crumb = `<div class="crumb"><a href="../">Nieuws</a> › <a href="./">${escH(series.name)}</a></div>`;
+    const fileOf = p => p.split('/').pop();
     const out = { weeks: [] };
     for (const mon of all) {
       const w = week(mon, matches, ctx);
@@ -293,30 +295,30 @@ var News = (function () {
           (a.goals.length ? `\n<h2>Doelpunten</h2>\n<ol>${a.goals.map(g => `<li>${g.mi}' · ${g.st} · ${link.p(g.t, g.n)}${g.pen ? ' (penalty)' : ''}${g.og ? ' (eigen doelpunt)' : ''}</li>`).join('')}</ol>` : '') +
           `\n<h2>Opstellingen</h2>\n<div class="lu">${ln('h')}${ln('a')}</div>\n` +
           (a.tags.length ? `<h2>Spelers in dit verslag</h2>\n<div class="tags">${a.tags.map(p => link.p(p.t, p.n)).join('')}</div>\n` : '') +
-          `<p><a class="btn" href="${escH(base)}#wedstrijd/${encodeURIComponent(a.id)}">Bekijk het volledige wedstrijdblad</a></p>\n<p><a href="${escH(base + w.path)}">Alle uitslagen van de week van ${escH(w.label)}</a> · <a href="${escH(base)}reeks/${rsl}.html">Klassement en topscorers ${escH(series.name)}</a></p>`;
+          `<p><a class="btn" href="${rel}#wedstrijd/${encodeURIComponent(a.id)}">Bekijk het volledige wedstrijdblad</a></p>\n<p><a href="${escH(fileOf(w.path))}">Alle uitslagen van de week van ${escH(w.label)}</a> · <a href="${rel}reeks/${rsl}.html">Klassement en topscorers ${escH(series.name)}</a></p>`;
         const names = a.tags.map(p => p.n);
-        files.push({ path: a.path, content: page({ title: `${title} | Matchday Belgium`, desc, url, home: base, icon: opt.icon, date: '', article: String(a.d).slice(0, 19), keywords: [name(a.h), name(a.a), series.name, ...names.slice(0, 20)].join(', '), body,
+        files.push({ path: a.path, content: page({ title: `${title} | Matchday Belgium`, desc, url, home: base, icon: opt.icon, date: '', article: String(a.d).slice(0, 19), keywords: [name(a.h), name(a.a), series.name, ...names.slice(0, 12)].join(', '), body,
           ld: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, datePublished: String(a.d).slice(0, 19), dateModified: String(a.d).slice(0, 19), inLanguage: 'nl-BE', mainEntityOfPage: url,
             author: { '@type': 'Organization', name: 'Matchday Belgium', url: base }, publisher: { '@type': 'Organization', name: 'Matchday Belgium', url: base },
             about: { '@type': 'SportsEvent', name: `${name(a.h)} - ${name(a.a)}`, startDate: String(a.d).slice(0, 19), homeTeam: { '@type': 'SportsTeam', name: name(a.h) }, awayTeam: { '@type': 'SportsTeam', name: name(a.a) } },
-            mentions: a.tags.slice(0, 40).map(p => ({ '@type': 'Person', name: p.n })) } }) });
+            mentions: a.tags.slice(0, 20).map(p => ({ '@type': 'Person', name: p.n })) } }) });
       }
       // weekoverzicht
       const url = base + w.path, title = `${txt(w.headline)}: ${series.name}, week van ${w.label}`;
       const body = crumb + `<p class="kick">${escH(series.name)} · week van ${escH(w.label)}</p>\n<h1>${render(w.headline, link)}</h1>\n<p class="lead">${w.intro.map(s => render(s, link)).join(' ')}</p>\n` +
-        `<h2>Alle matchen</h2>\n` + w.items.map(a => `<div class="card"><h3><a href="${escH(base + a.path)}">${escH(txt(a.headline))}</a></h3><p><b>${escH(name(a.h))} ${a.hg}-${a.ag} ${escH(name(a.a))}</b></p><p>${render(a.lead, link)}</p></div>`).join('\n') +
+        `<h2>Alle matchen</h2>\n` + w.items.map(a => `<div class="card"><h3><a href="${escH(fileOf(a.path))}">${escH(txt(a.headline))}</a></h3><p><b>${escH(name(a.h))} ${a.hg}-${a.ag} ${escH(name(a.a))}</b></p><p>${render(a.lead, link)}</p></div>`).join('\n') +
         (w.topW.length ? `\n<h2>Doelpuntenmakers van de week</h2>\n<ul>${w.topW.slice(0, 20).map(r => `<li>${link.p(r.t, r.n)} (${escH(name(r.t))}): ${r.g} ${r.g === 1 ? 'goal' : 'goals'}</li>`).join('')}</ul>` : '') +
         `\n<h2>Klassement na deze week</h2>\n<table><thead><tr><th>#</th><th>Ploeg</th><th class="n">M</th><th class="n">Ptn</th><th class="n">DS</th></tr></thead><tbody>${w.table.filter(r => r.mp).map(r => { const pp = w.prevPos.get(r.id), d = pp && pp !== r.pos ? (pp > r.pos ? ` <span class="note">▲${pp - r.pos}</span>` : ` <span class="note">▼${r.pos - pp}</span>`) : ''; return `<tr><td>${r.pos}${d}</td><td>${link.team(r.id)}</td><td class="n">${r.mp}</td><td class="n"><b>${r.pts}</b></td><td class="n">${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td></tr>`; }).join('')}</tbody></table>\n` +
         `<p class="note">Klassement berekend uit de uitslagen (3 punten per zege), aangevuld met wat het officiële klassement extra telt (bv. forfaits).</p>\n` +
         (w.tags.length ? `<h2>Spelers in dit overzicht</h2>\n<div class="tags">${w.tags.map(p => link.p(p.t, p.n)).join('')}</div>\n` : '') +
-        `<p><a class="btn" href="${escH(base)}?reeks=${encodeURIComponent(series.id)}#r-nieuws">Bekijk alles live op Matchday Belgium</a></p>`;
+        `<p><a class="btn" href="${rel}?reeks=${encodeURIComponent(series.id)}#r-nieuws">Bekijk alles live op Matchday Belgium</a></p>`;
       files.push({ path: w.path, content: page({ title: `${title} | Matchday Belgium`, desc: plain(w.intro.join(' '), id => name(id)).slice(0, 300) || title, url, home: base, icon: opt.icon, date: '', body, keywords: [series.name, ...w.tags.slice(0, 20).map(p => p.n)].join(', ') }) });
     }
     // overzicht van de reeks
     const iurl = `${base}nieuws/${rsl}/`;
     files.push({ path: `nieuws/${rsl}/index.html`, content: page({ title: `Nieuws ${series.name} ${opt.season}: verslagen per week | Matchday Belgium`, desc: `Alle matchverslagen en weekoverzichten van ${series.name} (${opt.levelName || ''}) in seizoen ${opt.season}.`, url: iurl, home: base, icon: opt.icon, date: opt.date,
-      body: `<div class="crumb"><a href="${escH(base)}nieuws/">Nieuws</a></div><p class="kick">${escH(opt.levelName || '')} · seizoen ${escH(opt.season)}</p>\n<h1>Nieuws ${escH(series.name)}</h1>\n` +
-        out.weeks.map(w => `<div class="card"><p class="note">Week van ${escH(weekLabel(w.mon))} · ${w.n} ${w.n === 1 ? 'match' : 'matchen'}</p><h3><a href="${escH(base + w.path)}">${escH(w.headline)}</a></h3></div>`).join('\n') }) });
+      body: `<div class="crumb"><a href="../">Nieuws</a></div><p class="kick">${escH(opt.levelName || '')} · seizoen ${escH(opt.season)}</p>\n<h1>Nieuws ${escH(series.name)}</h1>\n` +
+        out.weeks.map(w => `<div class="card"><p class="note">Week van ${escH(weekLabel(w.mon))} · ${w.n} ${w.n === 1 ? 'match' : 'matchen'}</p><h3><a href="${escH(fileOf(w.path))}">${escH(w.headline)}</a></h3></div>`).join('\n') }) });
     urls.push(iurl);
     out.files = files; out.urls = urls; out.slug = rsl; out.latest = out.weeks[0] || null;
     return out;
@@ -325,7 +327,7 @@ var News = (function () {
     const base = opt.base, byLv = {};
     list.filter(x => x.latest).forEach(x => (byLv[x.series.lvl] = byLv[x.series.lvl] || []).push(x));
     const body = `<p class="kick">Seizoen ${escH(opt.season)}</p>\n<h1>Nieuws uit alle reeksen</h1>\n<p>Elke week automatisch: per match een verslag met de doelpuntenmakers, en per reeks een weekoverzicht met het klassement.</p>\n` +
-      Object.keys(byLv).sort().map(l => `<h2>${escH(opt.levels[l] || '')}</h2>\n` + byLv[l].map(x => `<div class="card"><p class="note"><a href="${escH(base)}nieuws/${x.slug}/">${escH(x.series.name)}</a> · week van ${escH(weekLabel(x.latest.mon))}</p><h3><a href="${escH(base + x.latest.path)}">${escH(x.latest.headline)}</a></h3></div>`).join('\n')).join('\n');
+      Object.keys(byLv).sort().map(l => `<h2>${escH(opt.levels[l] || '')}</h2>\n` + byLv[l].map(x => `<div class="card"><p class="note"><a href="${x.slug}/">${escH(x.series.name)}</a> · week van ${escH(weekLabel(x.latest.mon))}</p><h3><a href="${escH(x.latest.path.replace(/^nieuws\//, ''))}">${escH(x.latest.headline)}</a></h3></div>`).join('\n')).join('\n');
     return { path: 'nieuws/index.html', url: base + 'nieuws/', content: page({ title: `Voetbalnieuws amateurvoetbal België ${opt.season}: verslagen per reeks | Matchday Belgium`, desc: 'Automatische matchverslagen en weekoverzichten van alle Belgische reeksen van 1e Afdeling tot 4e Provinciaal.', url: base + 'nieuws/', home: base, icon: opt.icon, date: opt.date, body }) };
   }
 
